@@ -48,7 +48,9 @@ const _HELDOUT = Dict{String, HeldOut}()
 const HELDOUT_CACHE_VERSION = 1
 
 # Accurate enough that the prediction error is the image's, not the NUFFT's.
-_heldout_plan(traj, n) = Ristretto.NFFT.plan_nfft(Ristretto.NFFT.backend(), Float64.(reshape(traj, 2, :)), n; m = 4, σ = 2.0)
+# Window width W = 8 (m = 4 in half-width notation) and σ = 2: an NFFT error near 1e-7, far below
+# the scores it computes.
+_heldout_plan(traj, n) = Ristretto.NFFT.plan_nfft(Ristretto.NFFT.backend(), Float64.(reshape(traj, 2, :)), n; W = 8, σ = 2.0)
 
 """
     heldout(c) -> HeldOut

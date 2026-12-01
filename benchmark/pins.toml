@@ -1,0 +1,54 @@
+# The toolbox versions and machines the published results measure. `merge_results.jl` keeps a
+# result row only when the versions its run recorded match the ones below, and lists every row that
+# no valid run has measured yet in `results/comparison/todo_<machine>.csv`.
+
+[ristretto]
+# Commit of the Ristretto submodule the results describe.
+pin = "629245a9"
+# Commits whose package source differs from the pin only where the note says. Rows measured at one
+# of them stand for the pin.
+#   2249e9f7: the pin before a rebase; identical package source.
+#   e95ffce3: lacks the pin's L1-wavelet margin solve on padded images and its FFTL calls outside the
+#             operators (gradient-delay estimation, mask point-spread functions, SPARKLING meshes).
+#             Its rows count on synthetic cases only.
+same_source = ["2249e9f7"]
+synthetic_only = ["e95ffce3"]
+
+# Version strings as the harness records them (`toolkit_versions` of a run file), per backend.
+[toolkits.cpu]
+BART = "v1.0.01"
+SigPy = "0.1.27"
+MRpro = "0.261015"
+PyTorch = "2.15.0+cpu"
+MRIReco = "0.9.2"
+MIRT = "0.18.3"
+
+[toolkits.cuda]
+BART = "v1.0.01"
+SigPy = "0.1.27"
+CuPy = "14.2.0"
+MRpro = "0.261015"
+PyTorch = "2.15.0+cu132"
+MRIReco = "0.9.2"
+
+[harness]
+# Regularized rows (sparsity, dynamic, accuracy race) of real cases count from this run timestamp
+# on: the first run with every real case's own λ calibration (`comparison/results/lambda/real_*.json`).
+real_valid_from = "20261117-113000"
+
+# One entry per machine. `hosts` is a regular expression over the hostname a run file records;
+# `backends` maps each backend to the thread counts a complete result set has.
+[machines.komondor]
+description = "Komondor HPC: 2× AMD EPYC 7763 per CPU node (one 16-core NUMA domain per run); NVIDIA A100 40 GB GPU nodes"
+hosts = '^x\d+c'
+backends = { openblas = [1, 2, 4, 8, 16], cuda = [1] }
+
+[machines.workstation]
+description = "Workstation: Intel Xeon W-2245 (8 cores, 16 threads), Windows"
+hosts = '^fj-thakkel-n$'
+backends = { openblas = [1, 2, 4, 8, 16] }
+
+[machines.laptop]
+description = "Laptop: Intel Core i5-5300U (2 cores, 4 threads), Linux"
+hosts = '^tamas-laptop$'
+backends = { openblas = [1, 2, 4] }
