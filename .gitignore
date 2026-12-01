@@ -16,3 +16,5 @@ Manifest.toml
 /benchmark/comparison/results/case_files/
 /benchmark/comparison/results/mrireco_jobs/
 /docs/build/
+# figures docs/figures.jl draws from results/ at build time
+/docs/src/assets/figures/
