@@ -29,10 +29,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (NRMSE≤0.05859, 8 it)",
-            "nrmse_gt": 0.05495797097682953,
+            "nrmse_gt": 0.05310964956879616,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 12.803154000000001
+            "time_ms": 12.116069999999999
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -65,7 +65,7 @@
             "nrmse_gt": 0.021928248926997185,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 78.70988600000001
+            "time_ms": 78.453902
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -142,7 +142,7 @@
             "nrmse_gt": 0.18595871329307556,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 36.957338
+            "time_ms": 37.441566
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -183,10 +183,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (NRMSE≤0.02509, 30 it)",
-            "nrmse_gt": 0.02280610240995884,
+            "nrmse_gt": 0.022819118574261665,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 266.623294
+            "time_ms": 268.436279
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -238,10 +238,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.09241, 8 it)",
-            "nrmse_gt": 0.05607805401086807,
+            "nrmse_gt": 0.05608063563704491,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 13.183751
+            "time_ms": 12.350914
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -263,7 +263,7 @@
             "nrmse_gt": 0.05527791008353233,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 82.627896
+            "time_ms": 82.843158
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -373,7 +373,7 @@
             "nrmse_gt": 0.36340394616127014,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 0.132877
+            "time_ms": 0.143508
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -425,10 +425,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.010876142419874668,
+            "nrmse_gt": 0.010889891535043716,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 32.424396
+            "time_ms": 30.82495
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -483,7 +483,7 @@
             "nrmse_gt": 0.008680910803377628,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 104.343807
+            "time_ms": 103.669465
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -549,7 +549,7 @@
             "nrmse_gt": 0.18595871329307556,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 37.122899000000004
+            "time_ms": 37.659728
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -590,10 +590,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.03227665275335312,
+            "nrmse_gt": 0.031713660806417465,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 176.473736
+            "time_ms": 175.75032199999998
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -623,10 +623,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.015660975128412247,
+            "nrmse_gt": 0.015640415251255035,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 32.195904
+            "time_ms": 30.979298
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -681,7 +681,7 @@
             "nrmse_gt": 0.027725152671337128,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 109.997309
+            "time_ms": 110.017641
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -744,10 +744,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (NRMSE≤0.04141, 8 it)",
-            "nrmse_gt": 0.040892332792282104,
+            "nrmse_gt": 0.04086225852370262,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 32.061504
+            "time_ms": 34.599145
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -780,7 +780,7 @@
             "nrmse_gt": 0.021906593814492226,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 460.864181
+            "time_ms": 418.40498399999996
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -835,7 +835,7 @@
             "nrmse_gt": 0.2302989512681961,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 74.25359300000001
+            "time_ms": 74.91859
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -876,10 +876,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (NRMSE≤0.0168, 30 it)",
-            "nrmse_gt": 0.015271983109414577,
+            "nrmse_gt": 0.015286625362932682,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 331.624331
+            "time_ms": 338.02916100000004
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -920,10 +920,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.08046, 8 it)",
-            "nrmse_gt": 0.07178778946399689,
+            "nrmse_gt": 0.07167686522006989,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 31.036386999999998
+            "time_ms": 32.180183
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -978,7 +978,7 @@
             "nrmse_gt": 0.03573501110076904,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 240.764668
+            "time_ms": 191.395363
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1066,7 +1066,7 @@
             "nrmse_gt": 0.48063069581985474,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 1.0923459999999998
+            "time_ms": 1.151048
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1143,7 +1143,7 @@
             "nrmse_gt": 0.3773038387298584,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 4.975268
+            "time_ms": 5.5775950000000005
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1195,10 +1195,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.00882843416184187,
+            "nrmse_gt": 0.008831087499856949,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 90.60469
+            "time_ms": 102.62325
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1253,7 +1253,7 @@
             "nrmse_gt": 0.09662668406963348,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 243.83712
+            "time_ms": 305.51327
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1319,7 +1319,7 @@
             "nrmse_gt": 0.27718159556388855,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 51.912651
+            "time_ms": 51.797139
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1360,10 +1360,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.02390172705054283,
+            "nrmse_gt": 0.023770224303007126,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 231.410616
+            "time_ms": 242.13960400000002
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1393,10 +1393,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.014622773043811321,
+            "nrmse_gt": 0.01462237536907196,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 82.08595700000001
+            "time_ms": 73.226033
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1451,7 +1451,7 @@
             "nrmse_gt": 0.02088039182126522,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 211.227053
+            "time_ms": 275.611887
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1473,7 +1473,7 @@
             "nrmse_gt": 0.04115716367959976,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 12.70861
+            "time_ms": 11.111165
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian__regular",
@@ -1484,7 +1484,7 @@
             "nrmse_gt": 0.038344092667102814,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 12.146861999999999
+            "time_ms": 12.230391000000001
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1514,10 +1514,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.1138, 5 it)",
-            "nrmse_gt": 0.09567113220691681,
+            "nrmse_gt": 0.09565425664186478,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 42.463886
+            "time_ms": 40.67837
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1591,10 +1591,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.2694930136203766,
+            "nrmse_gt": 0.2694939076900482,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 19.121775
+            "time_ms": 16.513661
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1671,7 +1671,7 @@
             "nrmse_gt": 0.39291271567344666,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 2.3748110000000002
+            "time_ms": 2.493716
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1723,10 +1723,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.020115796476602554,
+            "nrmse_gt": 0.02009369060397148,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 152.928731
+            "time_ms": 131.813105
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1781,7 +1781,7 @@
             "nrmse_gt": 0.016272693872451782,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 1046.148633
+            "time_ms": 1005.0325600000001
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1844,10 +1844,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.277574747800827,
+            "nrmse_gt": 0.2775747776031494,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 74.322857
+            "time_ms": 73.852036
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1888,10 +1888,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.02740045264363289,
+            "nrmse_gt": 0.02740921825170517,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 133.442611
+            "time_ms": 142.49522000000002
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1943,10 +1943,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.031087711453437805,
+            "nrmse_gt": 0.031087713316082954,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 1084.532083
+            "time_ms": 978.1785659999999
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1976,10 +1976,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.1516, 5 it)",
-            "nrmse_gt": 0.11895683407783508,
+            "nrmse_gt": 0.11891857534646988,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 4782.661846
+            "time_ms": 5108.575511999999
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2067,7 +2067,7 @@
             "nrmse_gt": 0.43823301792144775,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 207.230301
+            "time_ms": 213.213399
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2144,7 +2144,7 @@
             "nrmse_gt": 0.2935792803764343,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 935.2403879999999
+            "time_ms": 928.695064
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2196,10 +2196,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.007447429466992617,
+            "nrmse_gt": 0.007414689753204584,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 19262.419601
+            "time_ms": 18100.13507
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2243,7 +2243,7 @@
             "nrmse_gt": 0.08036807179450989,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 47344.391139
+            "time_ms": 48353.298989
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2276,7 +2276,7 @@
             "nrmse_gt": 0.21675331890583038,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 3904.806541
+            "time_ms": 3798.3914520000003
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2306,10 +2306,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.020856156945228577,
+            "nrmse_gt": 0.02086419239640236,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 18942.219152
+            "time_ms": 18803.543368
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2364,7 +2364,7 @@
             "nrmse_gt": 0.03472905606031418,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 47487.879341
+            "time_ms": 48648.023899
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2416,10 +2416,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.1033, 8 it)",
-            "nrmse_gt": 0.07764104753732681,
+            "nrmse_gt": 0.07754578441381454,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 110.48276999999999
+            "time_ms": 90.536597
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2485,7 +2485,7 @@
             "nrmse_gt": 0.48553046584129333,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 3.9589090000000002
+            "time_ms": 8.419405
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2562,7 +2562,7 @@
             "nrmse_gt": 0.4009600877761841,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 25.610826
+            "time_ms": 25.770176999999997
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2614,10 +2614,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.013413907960057259,
+            "nrmse_gt": 0.013469267636537552,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 224.80371699999998
+            "time_ms": 227.926515
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2672,7 +2672,7 @@
             "nrmse_gt": 0.14403755962848663,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 559.807335
+            "time_ms": 509.992625
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2738,7 +2738,7 @@
             "nrmse_gt": 0.28323307633399963,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 83.137895
+            "time_ms": 80.720399
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2779,10 +2779,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.03544674068689346,
+            "nrmse_gt": 0.03573331981897354,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 1033.992231
+            "time_ms": 1014.4667999999999
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2812,10 +2812,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.0164632610976696,
+            "nrmse_gt": 0.01650157757103443,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 253.68807500000003
+            "time_ms": 255.781367
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2870,7 +2870,7 @@
             "nrmse_gt": 0.018138203769922256,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 585.9692180000001
+            "time_ms": 492.700988
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2892,7 +2892,7 @@
             "nrmse_gt": 0.05411969870328903,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 44.409916
+            "time_ms": 53.599739
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian__regular",
@@ -2903,7 +2903,7 @@
             "nrmse_gt": 0.07874540984630585,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 35.013152
+            "time_ms": 31.753426
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -2977,10 +2977,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (NRMSE≤0.07498, 5 it)",
-            "nrmse_gt": 0.07346498221158981,
+            "nrmse_gt": 0.07333154231309891,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 928.188416
+            "time_ms": 1104.5615719999998
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3035,7 +3035,7 @@
             "nrmse_gt": 0.17354607582092285,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 287.58858
+            "time_ms": 296.85956200000004
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3065,10 +3065,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Locally Low-Rank (NRMSE≤0.06021, 20 it)",
-            "nrmse_gt": 0.05735716223716736,
+            "nrmse_gt": 0.05723164603114128,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 2170.93378
+            "time_ms": 2162.531359
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3098,10 +3098,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (NRMSE≤0.01589, 10 it)",
-            "nrmse_gt": 0.011158304288983345,
+            "nrmse_gt": 0.012517173774540424,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 1036.284081
+            "time_ms": 1169.029134
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3156,7 +3156,7 @@
             "nrmse_gt": 0.007833948358893394,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 4193.997617
+            "time_ms": 4124.471547
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3255,7 +3255,7 @@
             "nrmse_gt": 0.26091456413269043,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 10.744015000000001
+            "time_ms": 9.657011
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3332,7 +3332,7 @@
             "nrmse_gt": 0.18579241633415222,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 65.708347
+            "time_ms": 67.993567
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3406,10 +3406,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.06502601504325867,
+            "nrmse_gt": 0.06502615660429001,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 4011.5701269999995
+            "time_ms": 3760.553519
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3475,7 +3475,7 @@
             "nrmse_gt": 0.17354607582092285,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 307.347189
+            "time_ms": 322.083731
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3527,10 +3527,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.05735716223716736,
+            "nrmse_gt": 0.05723164603114128,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 2207.176122
+            "time_ms": 2211.69387
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3560,10 +3560,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.006111411843448877,
+            "nrmse_gt": 0.006208849139511585,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 2232.582412
+            "time_ms": 2246.2522950000002
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3618,7 +3618,7 @@
             "nrmse_gt": 0.007833948358893394,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 4278.383639000001
+            "time_ms": 4317.200731
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3692,10 +3692,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (NRMSE≤0.1248, 5 it)",
-            "nrmse_gt": 0.11689338088035583,
+            "nrmse_gt": 0.11689318716526031,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 1303.6978569999999
+            "time_ms": 1306.2180640000001
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -3769,10 +3769,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.13931232690811157,
+            "nrmse_gt": 0.13928070664405823,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 192.349723
+            "time_ms": 188.753189
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -3846,10 +3846,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.10840728878974915,
+            "nrmse_gt": 0.10841567814350128,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 4728.769630000001
+            "time_ms": 4864.630734
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -3915,7 +3915,7 @@
             "nrmse_gt": 0.14060084521770477,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 477.332044
+            "time_ms": 331.799786
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -3967,10 +3967,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.08771473914384842,
+            "nrmse_gt": 0.08769431710243225,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 2626.443727
+            "time_ms": 2641.06621
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4000,10 +4000,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.06444987654685974,
+            "nrmse_gt": 0.06429726630449295,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 3518.148162
+            "time_ms": 4412.602223999999
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4058,7 +4058,7 @@
             "nrmse_gt": 0.06914326548576355,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 9707.475585999999
+            "time_ms": 9802.628263
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4135,7 +4135,7 @@
             "nrmse_gt": 0.22418761253356934,
             "nrmse_ristretto": 0.0,
             "threads": 16,
-            "time_ms": 23.062820000000002
+            "time_ms": 22.978192
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4168,7 +4168,7 @@
         "hostnames": [
             "x1000c1s3b0n1",
             "x1000c1s3b1n0",
-            "x1000c2s2b0n0",
+            "x1000c3s4b0n1",
             "x1000c4s0b0n0",
             "x1000c4s2b1n1",
             "x1000c7s2b0n0"
@@ -4191,7 +4191,7 @@
                 "0.260420"
             ],
             "Ristretto": [
-                "0.2.0 (145100ad)"
+                "0.2.0 (e95ffce3)"
             ],
             "SigPy": [
                 "0.1.27"
