@@ -27,23 +27,23 @@
             "case_id": "real_2d_1ch_cartesian",
             "category": "Accuracy race",
             "data_source": "FASTMRI:singlecoil_val/file1000107",
-            "framework": "Ristretto (CUDA)",
-            "method": "L1-Wavelet (NRMSE≤0.1993, 3 it)",
-            "nrmse_gt": 0.12744182348251343,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 5.486470000000001
-        },
-        {
-            "case_id": "real_2d_1ch_cartesian",
-            "category": "Accuracy race",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
             "framework": "SigPy (CUDA)",
             "method": "L1-Wavelet (NRMSE≤0.1993, 3 it)",
             "nrmse_gt": 0.1295694828721711,
             "nrmse_ristretto": 0.0,
             "threads": 1,
             "time_ms": 63.829275
+        },
+        {
+            "case_id": "real_2d_1ch_cartesian",
+            "category": "Accuracy race",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
+            "framework": "Ristretto (CUDA)",
+            "method": "L1-Wavelet (NRMSE≤0.1993, 5 it)",
+            "nrmse_gt": 0.1964697241783142,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 5.587659
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -70,13 +70,13 @@
         {
             "case_id": "real_2d_1ch_cartesian",
             "category": "Base",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
             "framework": "Ristretto (CUDA)",
             "method": "Adjoint",
-            "nrmse_gt": 0.12149694561958313,
+            "nrmse_gt": 0.21549995243549347,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1.3141369999999999
+            "time_ms": 0.35297300000000004
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -114,13 +114,13 @@
         {
             "case_id": "real_2d_1ch_cartesian",
             "category": "Sparsity",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.11980543285608292,
+            "nrmse_gt": 0.13785146176815033,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 81.19135800000001
+            "time_ms": 71.720863
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -147,13 +147,13 @@
         {
             "case_id": "real_2d_1ch_cartesian",
             "category": "Sparsity",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.12054716050624847,
+            "nrmse_gt": 0.15446068346500397,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 125.134929
+            "time_ms": 93.85068100000001
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -191,13 +191,13 @@
         {
             "case_id": "real_2d_1ch_cartesian",
             "category": "Sparsity",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.13045160472393036,
+            "nrmse_gt": 0.17080852389335632,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 15.859983000000001
+            "time_ms": 15.206034
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -224,13 +224,13 @@
         {
             "case_id": "real_2d_1ch_cartesian",
             "category": "Sparsity",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.11883077770471573,
+            "nrmse_gt": 0.13657832145690918,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 175.164939
+            "time_ms": 145.477585
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -246,13 +246,13 @@
         {
             "case_id": "real_2d_1ch_cartesian",
             "category": "Sparsity",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.11823152750730515,
+            "nrmse_gt": 0.1361636519432068,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 84.70343700000001
+            "time_ms": 69.96126
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -279,13 +279,13 @@
         {
             "case_id": "real_2d_1ch_cartesian",
             "category": "Sparsity",
-            "data_source": "FASTMRI:singlecoil_val/file1000107",
+            "data_source": "M4RAW:multicoil_train/2022062402_T203 (SENSE-combined to 1 channel)",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.12026774138212204,
+            "nrmse_gt": 0.15617066621780396,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 138.44016100000002
+            "time_ms": 104.032256
         },
         {
             "case_id": "real_2d_1ch_cartesian",
@@ -326,10 +326,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (NRMSE≤0.2653, 3 it)",
-            "nrmse_gt": 0.23615744709968567,
+            "nrmse_gt": 0.21211320161819458,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 6.462434
+            "time_ms": 7.510908000000001
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -381,10 +381,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Adjoint",
-            "nrmse_gt": 0.25945132970809937,
+            "nrmse_gt": 0.24691756069660187,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1.2224490000000001
+            "time_ms": 0.533452
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -436,10 +436,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.4377967417240143,
+            "nrmse_gt": 0.3216911554336548,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 4.174809
+            "time_ms": 3.388795
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -480,10 +480,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.452390193939209,
+            "nrmse_gt": 0.35402241349220276,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 73.820811
+            "time_ms": 67.761324
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -513,10 +513,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.37053731083869934,
+            "nrmse_gt": 0.3118935227394104,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 147.387262
+            "time_ms": 97.130855
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -568,10 +568,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.22517648339271545,
+            "nrmse_gt": 0.2034481018781662,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 16.657022
+            "time_ms": 15.624293
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -601,10 +601,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.5289639234542847,
+            "nrmse_gt": 0.40100765228271484,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 185.194438
+            "time_ms": 144.623222
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -623,10 +623,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.5196384191513062,
+            "nrmse_gt": 0.39283105731010437,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 75.338831
+            "time_ms": 69.079344
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -656,10 +656,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.25900784134864807,
+            "nrmse_gt": 0.23243533074855804,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 162.403897
+            "time_ms": 106.215018
         },
         {
             "case_id": "real_2d_multichannel_cartesian",
@@ -709,17 +709,6 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "CG-SENSE",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA)",
-            "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.24241451919078827,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 17.810729000000002
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "CG-SENSE",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "CG-SENSE (10 it)",
             "nrmse_gt": 0.24023506365876565,
@@ -748,28 +737,6 @@
             "nrmse_ristretto": 1.7216037806747983e-5,
             "threads": 1,
             "time_ms": 52.8642
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "Non-Cartesian",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA)",
-            "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.2756377160549164,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 5.455701
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "Non-Cartesian",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA) (m=3, σ=1.25)",
-            "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.27563348412513733,
-            "nrmse_ristretto": 0.00013568642316386104,
-            "threads": 1,
-            "time_ms": 1.335458
         },
         {
             "case_id": "real_2d_multichannel_radial",
@@ -808,17 +775,6 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "Sparsity",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA)",
-            "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.18306945264339447,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 149.54673
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "Sparsity",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "Anisotropic TV (20 it)",
             "nrmse_gt": 0.1620256659461618,
@@ -836,17 +792,6 @@
             "nrmse_ristretto": 0.031222062294328577,
             "threads": 1,
             "time_ms": 3447.1509149999997
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "Sparsity",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA)",
-            "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.17949196696281433,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 372.662946
         },
         {
             "case_id": "real_2d_multichannel_radial",
@@ -896,17 +841,6 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "Sparsity",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA)",
-            "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.28805214166641235,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 39.672638000000006
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "Sparsity",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "L1-Wavelet (20 it)",
             "nrmse_gt": 0.3006289066803663,
@@ -929,17 +863,6 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "Sparsity",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA)",
-            "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.19258412718772888,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 155.418674
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "Sparsity",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "Total Variation (20 it)",
             "nrmse_gt": 0.19523929554488692,
@@ -957,17 +880,6 @@
             "nrmse_ristretto": 0.03767354060652832,
             "threads": 1,
             "time_ms": 3457.430508
-        },
-        {
-            "case_id": "real_2d_multichannel_radial",
-            "category": "Sparsity",
-            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
-            "framework": "Ristretto (CUDA)",
-            "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.17722854018211365,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 370.455665
         },
         {
             "case_id": "real_2d_multichannel_radial",
@@ -1008,10 +920,10 @@
             "data_source": "MRIDATA:52c2fd53-d233-4444-8bfd-7c454240d314",
             "framework": "Ristretto (CUDA)",
             "method": "Adjoint",
-            "nrmse_gt": 0.5098671317100525,
+            "nrmse_gt": 0.36865365505218506,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 22.558113000000002
+            "time_ms": 17.751087
         },
         {
             "case_id": "real_3d_multichannel_cartesian",
@@ -1063,10 +975,10 @@
             "data_source": "MRIDATA:52c2fd53-d233-4444-8bfd-7c454240d314",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.6500561237335205,
+            "nrmse_gt": 0.23055565357208252,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 55.451504
+            "time_ms": 45.445498
         },
         {
             "case_id": "real_3d_multichannel_cartesian",
@@ -1107,10 +1019,10 @@
             "data_source": "MRIDATA:52c2fd53-d233-4444-8bfd-7c454240d314",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.7796931862831116,
+            "nrmse_gt": 0.34144455194473267,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 658.516208
+            "time_ms": 548.465336
         },
         {
             "case_id": "real_3d_multichannel_cartesian",
@@ -1140,10 +1052,10 @@
             "data_source": "MRIDATA:52c2fd53-d233-4444-8bfd-7c454240d314",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.7029688358306885,
+            "nrmse_gt": 0.2958610951900482,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1455.4274
+            "time_ms": 1151.405545
         },
         {
             "case_id": "real_3d_multichannel_cartesian",
@@ -1195,10 +1107,10 @@
             "data_source": "MRIDATA:52c2fd53-d233-4444-8bfd-7c454240d314",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.5848428010940552,
+            "nrmse_gt": 0.2012636661529541,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 161.219551
+            "time_ms": 132.085419
         },
         {
             "case_id": "real_3d_multichannel_cartesian",
@@ -1228,10 +1140,10 @@
             "data_source": "MRIDATA:52c2fd53-d233-4444-8bfd-7c454240d314",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.8518539667129517,
+            "nrmse_gt": 0.3888373374938965,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 648.07781
+            "time_ms": 547.912456
         },
         {
             "case_id": "real_3d_multichannel_cartesian",
@@ -1261,10 +1173,10 @@
             "data_source": "MRIDATA:52c2fd53-d233-4444-8bfd-7c454240d314",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.6052036285400391,
+            "nrmse_gt": 0.2704082727432251,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1424.598613
+            "time_ms": 1176.091024
         },
         {
             "case_id": "real_3d_multichannel_cartesian",
@@ -1276,6 +1188,17 @@
             "nrmse_ristretto": 0.5139702391841712,
             "threads": 1,
             "time_ms": 2297.347611
+        },
+        {
+            "case_id": "real_cine_multichannel_cartesian",
+            "category": "Accuracy race",
+            "data_source": "OCMR:fs_0001_1_5T",
+            "framework": "Ristretto (CUDA)",
+            "method": "Global Low-Rank (NRMSE≤0.07498, 10 it)",
+            "nrmse_gt": 0.0724407285451889,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 177.073653
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1305,10 +1228,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (NRMSE≤0.1824, 20 it)",
-            "nrmse_gt": 0.17737406492233276,
+            "nrmse_gt": 0.1586068868637085,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 113.640142
+            "time_ms": 116.79967099999999
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1371,10 +1294,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "Adjoint",
-            "nrmse_gt": 0.3450060486793518,
+            "nrmse_gt": 0.3396906554698944,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 12.837079
+            "time_ms": 11.696595
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1426,10 +1349,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.20379415154457092,
+            "nrmse_gt": 0.1784811019897461,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 99.40912300000001
+            "time_ms": 25.500537
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1481,10 +1404,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.0947541892528534,
+            "nrmse_gt": 0.07245294004678726,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 311.191482
+            "time_ms": 305.67391100000003
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1536,10 +1459,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.17737406492233276,
+            "nrmse_gt": 0.1586068868637085,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 130.702226
+            "time_ms": 99.7078
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1580,10 +1503,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.13020466268062592,
+            "nrmse_gt": 0.1092533990740776,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 345.545953
+            "time_ms": 331.35891499999997
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1602,10 +1525,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.04719274863600731,
+            "nrmse_gt": 0.04380171373486519,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 276.891855
+            "time_ms": 262.463969
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1635,10 +1558,10 @@
             "data_source": "OCMR:fs_0001_1_5T",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (PDHG) (200 it)",
-            "nrmse_gt": 0.047674041241407394,
+            "nrmse_gt": 0.04327709972858429,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 659.513453
+            "time_ms": 497.88001599999996
         },
         {
             "case_id": "real_cine_multichannel_cartesian",
@@ -1690,10 +1613,10 @@
             "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.3768286406993866,
+            "nrmse_gt": 0.35942530632019043,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 17.678673999999997
+            "time_ms": 13.948261
         },
         {
             "case_id": "real_cine_multichannel_radial",
@@ -1745,10 +1668,10 @@
             "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
             "framework": "Ristretto (CUDA)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.5877165198326111,
+            "nrmse_gt": 0.5519787073135376,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 244.176747
+            "time_ms": 205.731227
         },
         {
             "case_id": "real_cine_multichannel_radial",
@@ -1798,17 +1721,6 @@
             "case_id": "real_cine_multichannel_radial",
             "category": "Dynamic",
             "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
-            "framework": "Ristretto (CUDA)",
-            "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.35196825861930847,
-            "nrmse_ristretto": 0.0,
-            "threads": 1,
-            "time_ms": 150.42097800000002
-        },
-        {
-            "case_id": "real_cine_multichannel_radial",
-            "category": "Dynamic",
-            "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
             "framework": "SigPy (CUDA)",
             "method": "L1-Wavelet (20 it)",
             "nrmse_gt": 0.34543790385604256,
@@ -1844,10 +1756,10 @@
             "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
             "framework": "Ristretto (CUDA)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.5820177793502808,
+            "nrmse_gt": 0.5497294664382935,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 268.079836
+            "time_ms": 244.020421
         },
         {
             "case_id": "real_cine_multichannel_radial",
@@ -1866,10 +1778,10 @@
             "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.5362564325332642,
+            "nrmse_gt": 0.5116451978683472,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 217.700873
+            "time_ms": 182.504358
         },
         {
             "case_id": "real_cine_multichannel_radial",
@@ -1899,10 +1811,10 @@
             "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (PDHG) (200 it)",
-            "nrmse_gt": 0.5333057641983032,
+            "nrmse_gt": 0.5033106207847595,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 342.27486899999997
+            "time_ms": 190.419328
         },
         {
             "case_id": "real_cine_multichannel_radial",
@@ -1943,21 +1855,10 @@
             "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
             "framework": "Ristretto (CUDA)",
             "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.47001147270202637,
+            "nrmse_gt": 0.4271961748600006,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 3.991395
-        },
-        {
-            "case_id": "real_cine_multichannel_radial",
-            "category": "Non-Cartesian",
-            "data_source": "USC_SPEECH:sub001/2drt/09_northwind1_r1 (3 of 13 arms, 30 frames)",
-            "framework": "Ristretto (CUDA) (m=3, σ=1.25)",
-            "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.47000768780708313,
-            "nrmse_ristretto": 0.0001678464177530259,
-            "threads": 1,
-            "time_ms": 1.4179869999999999
+            "time_ms": 4.554790000000001
         },
         {
             "case_id": "real_cine_multichannel_radial",
@@ -1998,10 +1899,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Adjoint",
-            "nrmse_gt": 0.24362489581108093,
+            "nrmse_gt": 0.22839535772800446,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 6.214786
+            "time_ms": 3.839156
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2053,10 +1954,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.38221949338912964,
+            "nrmse_gt": 0.31226181983947754,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 14.74426
+            "time_ms": 10.488909
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2097,10 +1998,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.45402711629867554,
+            "nrmse_gt": 0.36914220452308655,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 309.05112
+            "time_ms": 237.57030400000002
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2130,10 +2031,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.36695396900177,
+            "nrmse_gt": 0.31499719619750977,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 471.223691
+            "time_ms": 381.568037
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2185,10 +2086,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.230839341878891,
+            "nrmse_gt": 0.2093992978334427,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 71.05028300000001
+            "time_ms": 63.39058
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2218,10 +2119,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.5282804369926453,
+            "nrmse_gt": 0.4268585443496704,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1085.347951
+            "time_ms": 765.357802
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2240,10 +2141,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.5203242897987366,
+            "nrmse_gt": 0.41701173782348633,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 301.215225
+            "time_ms": 239.021261
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2273,10 +2174,10 @@
             "data_source": "M4RAW:multicoil_train/2022062402_T203",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.2653665542602539,
+            "nrmse_gt": 0.23615141212940216,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 483.855663
+            "time_ms": 396.15724800000004
         },
         {
             "case_id": "real_multislice_multichannel_cartesian",
@@ -2317,10 +2218,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (NRMSE≤0.05859, 8 it)",
-            "nrmse_gt": 0.05495794117450714,
+            "nrmse_gt": 0.053109604865312576,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 29.129447
+            "time_ms": 23.641642
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2339,10 +2240,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (NRMSE≤0.05859, 150 it)",
-            "nrmse_gt": 0.021928217262029648,
+            "nrmse_gt": 0.02192823402583599,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 88.654013
+            "time_ms": 59.413667000000004
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2394,10 +2295,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (NRMSE≤0.1993, 20 it)",
-            "nrmse_gt": 0.18595871329307556,
+            "nrmse_gt": 0.18595869839191437,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 12.411397
+            "time_ms": 12.563232000000001
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2427,10 +2328,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (NRMSE≤0.02509, 30 it)",
-            "nrmse_gt": 0.02280583046376705,
+            "nrmse_gt": 0.022818895056843758,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 277.47254599999997
+            "time_ms": 201.747661
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2460,10 +2361,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (NRMSE≤0.09241, 8 it)",
-            "nrmse_gt": 0.05607756972312927,
+            "nrmse_gt": 0.05608043819665909,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 28.728521999999998
+            "time_ms": 23.230756000000003
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2482,10 +2383,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (NRMSE≤0.09241, 150 it)",
-            "nrmse_gt": 0.05527792498469353,
+            "nrmse_gt": 0.05527791753411293,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 95.55932200000001
+            "time_ms": 62.785109000000006
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2540,7 +2441,7 @@
             "nrmse_gt": 0.36340388655662537,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 0.453766
+            "time_ms": 0.345649
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2581,10 +2482,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.010876151733100414,
+            "nrmse_gt": 0.010889868251979351,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 69.48950099999999
+            "time_ms": 59.861574
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2614,10 +2515,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.008680904284119606,
+            "nrmse_gt": 0.008680908009409904,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 115.784942
+            "time_ms": 77.638861
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2669,10 +2570,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.18595871329307556,
+            "nrmse_gt": 0.18595869839191437,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 12.269303
+            "time_ms": 12.589473
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2702,10 +2603,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.03227660804986954,
+            "nrmse_gt": 0.03171347454190254,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 172.727624
+            "time_ms": 123.798299
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2724,10 +2625,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.01565798744559288,
+            "nrmse_gt": 0.01564040035009384,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 70.4323
+            "time_ms": 60.537752
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2757,10 +2658,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.027725163847208023,
+            "nrmse_gt": 0.027725165709853172,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 123.29267300000001
+            "time_ms": 85.345348
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -2812,10 +2713,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (NRMSE≤0.04141, 8 it)",
-            "nrmse_gt": 0.04089245945215225,
+            "nrmse_gt": 0.04086250066757202,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 28.646404
+            "time_ms": 27.860442
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -2823,10 +2724,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (NRMSE≤0.04141, 300 it)",
-            "nrmse_gt": 0.021906554698944092,
+            "nrmse_gt": 0.02190658636391163,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 223.57953999999998
+            "time_ms": 132.216564
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -2878,10 +2779,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (NRMSE≤0.2653, 30 it)",
-            "nrmse_gt": 0.23029904067516327,
+            "nrmse_gt": 0.2302989810705185,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 20.958104000000002
+            "time_ms": 18.311411
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -2911,10 +2812,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (NRMSE≤0.0168, 30 it)",
-            "nrmse_gt": 0.015271787531673908,
+            "nrmse_gt": 0.015286911278963089,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 278.64582
+            "time_ms": 224.573745
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -2944,10 +2845,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (NRMSE≤0.08046, 8 it)",
-            "nrmse_gt": 0.07178758829832077,
+            "nrmse_gt": 0.07167679816484451,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 29.139676
+            "time_ms": 28.178817
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -2966,10 +2867,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (NRMSE≤0.08046, 150 it)",
-            "nrmse_gt": 0.03573501110076904,
+            "nrmse_gt": 0.03573501482605934,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 126.724548
+            "time_ms": 79.35855699999999
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3024,7 +2925,7 @@
             "nrmse_gt": 0.48063069581985474,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 0.766159
+            "time_ms": 0.39689800000000003
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3076,10 +2977,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.3773038387298584,
+            "nrmse_gt": 0.37730392813682556,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 3.4882630000000003
+            "time_ms": 3.02953
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3120,10 +3021,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.008828321471810341,
+            "nrmse_gt": 0.008830966427922249,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 70.36945899999999
+            "time_ms": 68.199362
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3153,10 +3054,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.09662662446498871,
+            "nrmse_gt": 0.09662668406963348,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 127.451972
+            "time_ms": 93.226663
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3208,10 +3109,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.27718162536621094,
+            "nrmse_gt": 0.27718159556388855,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 15.119935
+            "time_ms": 14.366570000000001
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3241,10 +3142,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.023901667445898056,
+            "nrmse_gt": 0.023769939318299294,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 170.934843
+            "time_ms": 135.10530200000002
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3263,10 +3164,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.01462401170283556,
+            "nrmse_gt": 0.01462331973016262,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 71.777757
+            "time_ms": 68.071815
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3296,10 +3197,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.02088038995862007,
+            "nrmse_gt": 0.020880388095974922,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 172.458625
+            "time_ms": 103.011641
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -3329,10 +3230,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (NRMSE≤0.1138, 5 it)",
-            "nrmse_gt": 0.09567198157310486,
+            "nrmse_gt": 0.09565411508083344,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 21.726788
+            "time_ms": 19.251539
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3384,10 +3285,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.2694891393184662,
+            "nrmse_gt": 0.26949283480644226,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 6.9922070000000005
+            "time_ms": 4.884688
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3428,21 +3329,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.39290767908096313,
+            "nrmse_gt": 0.39291271567344666,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 2.1390290000000003
-        },
-        {
-            "case_id": "shepp_logan_2d_8ch_radial",
-            "category": "Non-Cartesian",
-            "data_source": "synthetic",
-            "framework": "Ristretto (CUDA) (m=3, σ=1.25)",
-            "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.39289554953575134,
-            "nrmse_ristretto": 0.00016137026250362396,
-            "threads": 1,
-            "time_ms": 0.473695
+            "time_ms": 1.8003419999999999
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3483,10 +3373,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.020109081640839577,
+            "nrmse_gt": 0.020092424005270004,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 66.03962200000001
+            "time_ms": 57.244201000000004
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3516,10 +3406,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.01626771315932274,
+            "nrmse_gt": 0.016272688284516335,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 202.676091
+            "time_ms": 107.129186
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3571,10 +3461,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.27757158875465393,
+            "nrmse_gt": 0.2775748670101166,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 19.971169
+            "time_ms": 17.492066
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3604,10 +3494,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.027397433295845985,
+            "nrmse_gt": 0.02741084061563015,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 69.145858
+            "time_ms": 60.620450999999996
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3637,10 +3527,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.03110070712864399,
+            "nrmse_gt": 0.031087713316082954,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 199.123214
+            "time_ms": 119.003104
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -3670,10 +3560,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (NRMSE≤0.1516, 5 it)",
-            "nrmse_gt": 0.11894851922988892,
+            "nrmse_gt": 0.11890963464975357,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 196.01059600000002
+            "time_ms": 167.998758
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -3717,7 +3607,7 @@
             "nrmse_gt": 0.43823301792144775,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 79.153073
+            "time_ms": 26.554556
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -3772,7 +3662,7 @@
             "nrmse_gt": 0.2935761511325836,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 55.781631999999995
+            "time_ms": 48.099331
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -3813,10 +3703,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.00744756730273366,
+            "nrmse_gt": 0.00741483923047781,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 653.305069
+            "time_ms": 549.0168530000001
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -3846,10 +3736,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.08036798238754272,
+            "nrmse_gt": 0.08036810159683228,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1475.1921109999998
+            "time_ms": 1161.2050089999998
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -3904,7 +3794,7 @@
             "nrmse_gt": 0.21675331890583038,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 304.18215100000003
+            "time_ms": 141.23596
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -3934,10 +3824,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.02085484378039837,
+            "nrmse_gt": 0.02086275815963745,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 642.747952
+            "time_ms": 550.351735
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -3967,10 +3857,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.034729063510894775,
+            "nrmse_gt": 0.03472905978560448,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1433.18123
+            "time_ms": 1177.782597
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -4011,10 +3901,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (NRMSE≤0.1033, 8 it)",
-            "nrmse_gt": 0.08009427785873413,
+            "nrmse_gt": 0.080020010471344,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 91.24080599999999
+            "time_ms": 76.722218
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4047,7 +3937,7 @@
             "nrmse_gt": 0.48553046584129333,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 3.488604
+            "time_ms": 2.112005
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4102,7 +3992,7 @@
             "nrmse_gt": 0.40222281217575073,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 9.264612999999999
+            "time_ms": 7.08762
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4143,10 +4033,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.01433057151734829,
+            "nrmse_gt": 0.014373409561812878,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 210.061136
+            "time_ms": 179.98376199999998
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4176,10 +4066,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.15410184860229492,
+            "nrmse_gt": 0.15410196781158447,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 320.995545
+            "time_ms": 233.184441
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4231,10 +4121,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.28671208024024963,
+            "nrmse_gt": 0.28671205043792725,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 53.013358
+            "time_ms": 57.289999
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4264,10 +4154,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.03697797656059265,
+            "nrmse_gt": 0.03736849129199982,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 843.826319
+            "time_ms": 632.267469
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4286,10 +4176,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.016954924911260605,
+            "nrmse_gt": 0.016965700313448906,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 212.529872
+            "time_ms": 183.253728
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4319,10 +4209,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.020075101405382156,
+            "nrmse_gt": 0.020075103268027306,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 320.777936
+            "time_ms": 247.381984
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -4385,10 +4275,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Global Low-Rank (NRMSE≤0.07498, 5 it)",
-            "nrmse_gt": 0.07346503436565399,
+            "nrmse_gt": 0.0733315646648407,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 56.790789000000004
+            "time_ms": 64.753246
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4432,7 +4322,7 @@
             "nrmse_gt": 0.1735510379076004,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 119.37407
+            "time_ms": 121.57408699999999
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4462,10 +4352,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Locally Low-Rank (NRMSE≤0.06021, 20 it)",
-            "nrmse_gt": 0.0573565848171711,
+            "nrmse_gt": 0.05723106488585472,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 317.600312
+            "time_ms": 203.55140999999998
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4484,10 +4374,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (NRMSE≤0.01589, 10 it)",
-            "nrmse_gt": 0.011158335022628307,
+            "nrmse_gt": 0.012517150491476059,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 76.440377
+            "time_ms": 75.946688
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4531,7 +4421,7 @@
             "nrmse_gt": 0.007833948358893394,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 381.864697
+            "time_ms": 296.73695399999997
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4575,7 +4465,7 @@
             "nrmse_gt": 0.26091456413269043,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 7.275243
+            "time_ms": 6.016488000000001
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4630,7 +4520,7 @@
             "nrmse_gt": 0.18597036600112915,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 18.296456
+            "time_ms": 14.262649
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4682,10 +4572,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.06502591073513031,
+            "nrmse_gt": 0.06502602994441986,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 394.46398700000003
+            "time_ms": 196.70026800000002
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4740,7 +4630,7 @@
             "nrmse_gt": 0.1735510379076004,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 126.270251
+            "time_ms": 110.508763
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4781,10 +4671,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.0573565848171711,
+            "nrmse_gt": 0.05723106488585472,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 203.04471199999998
+            "time_ms": 220.19725
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4803,10 +4693,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.006111409980803728,
+            "nrmse_gt": 0.006208849139511585,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 138.183055
+            "time_ms": 170.55974300000003
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4839,7 +4729,7 @@
             "nrmse_gt": 0.007833948358893394,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 390.372499
+            "time_ms": 288.09994700000004
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -4891,10 +4781,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Global Low-Rank (NRMSE≤0.1248, 5 it)",
-            "nrmse_gt": 0.11689382791519165,
+            "nrmse_gt": 0.11689794808626175,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 129.76595799999998
+            "time_ms": 109.937078
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4946,10 +4836,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.13910460472106934,
+            "nrmse_gt": 0.13910363614559174,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 34.210434
+            "time_ms": 26.280295
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -5001,10 +4891,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.10840126872062683,
+            "nrmse_gt": 0.10840901732444763,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 441.52616700000004
+            "time_ms": 364.181986
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -5056,10 +4946,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.14064504206180573,
+            "nrmse_gt": 0.140648752450943,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 171.70528099999999
+            "time_ms": 137.484172
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -5100,10 +4990,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.08772454410791397,
+            "nrmse_gt": 0.08770041912794113,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 463.68044000000003
+            "time_ms": 382.46714599999996
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -5122,10 +5012,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.06444357335567474,
+            "nrmse_gt": 0.06429874151945114,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 421.644572
+            "time_ms": 325.691262
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -5155,10 +5045,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "Temporal TV (PDHG) (200 it)",
-            "nrmse_gt": 0.06988779455423355,
+            "nrmse_gt": 0.06914372742176056,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 956.1937839999999
+            "time_ms": 455.198955
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -5199,21 +5089,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (CUDA)",
             "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.2241867333650589,
+            "nrmse_gt": 0.22418683767318726,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 10.98329
-        },
-        {
-            "case_id": "torso_cine_8ch_radial",
-            "category": "Non-Cartesian",
-            "data_source": "synthetic",
-            "framework": "Ristretto (CUDA) (m=3, σ=1.25)",
-            "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.22417980432510376,
-            "nrmse_ristretto": 0.00014555483357980847,
-            "threads": 1,
-            "time_ms": 4.217771
+            "time_ms": 17.600726
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -5239,16 +5118,18 @@
         ],
         "dates": [
             "2026-10-11",
-            "2026-11-04"
+            "2026-12-01"
         ],
         "gpu": [
             "NVIDIA A100-SXM4-40GB"
         ],
         "hostnames": [
+            "x1001c0s0b0n0",
             "x1001c4s3b0n1"
         ],
         "julia_version": [
-            "1.13.1"
+            "1.13.1",
+            "1.13.4"
         ],
         "toolkit_versions": {
             "BART": [
@@ -5261,7 +5142,7 @@
                 "0.260420"
             ],
             "Ristretto": [
-                "0.1.0 (c949d8e)"
+                "0.2.0 (e95ffce3)"
             ],
             "SigPy": [
                 "0.1.27"
