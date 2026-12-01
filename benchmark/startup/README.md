@@ -54,5 +54,7 @@ julia --project=benchmark/comparison benchmark/startup/run.jl
 `STARTUP_THREADS` (8), `STARTUP_REPS` (5 fresh processes per load and end-to-end measurement),
 `STARTUP_WARM_REPS` (3 fresh processes timing first and warm solves), `STARTUP_NWARM` (10),
 `STARTUP_PRECOMPILE` (1), `STARTUP_DATADIR` and `STARTUP_OUT` (`results.json` here) override the
-defaults. `results.json` holds the per-toolkit medians (`summary`), every sample (`raw`) and the
+defaults. `STARTUP_TOOLKITS=Ristretto` (a comma-separated list) measures only those toolkits and keeps
+the other toolkits' rows from the existing `results.json`; each summary row has the `date` it was
+measured. `results.json` holds the per-toolkit medians (`summary`), every sample (`raw`) and the
 node, CPU, versions and pinning.
