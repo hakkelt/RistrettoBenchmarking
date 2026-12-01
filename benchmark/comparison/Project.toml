@@ -15,10 +15,12 @@ PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
 Ristretto = "5999b5f3-4ffc-4695-817d-461c6e99e3c0"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 ThreadPinning = "811555cd-349b-4f26-b7bc-1f208b848042"
+Wavelets = "29a6e085-ba6d-5f35-a997-948ac2efa89a"
 
 [sources]
 FFTW = {rev = "e1cba76e1478c35265bc2c51610c52302284ee4d", url = "https://github.com/hakkelt/FFTW.jl"}
 Ristretto = {path = "../../Ristretto"}
+Wavelets = {rev = "59d71b07096a81127bf7c349a874ad845de97f93", url = "https://github.com/JuliaDSP/Wavelets.jl"}
 
 [compat]
 GPUEnv = "0.3"

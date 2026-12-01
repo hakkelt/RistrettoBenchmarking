@@ -94,6 +94,9 @@ The process start and the file I/O are not in BART's times at all: each is the `
 CuPy and PyTorch are emptied, so each toolkit starts with the whole device. λ and ρ are the CPU
 calibration's: the problem is the same, and so is the precision (`ComplexF32`).
 
+Wavelets.jl comes from a commit of its `master` branch (`[sources]`): Ristretto's wavelet transform
+runs on a GPU through Wavelets.jl's KernelAbstractions kernels, which no release has yet.
+
 CUDA.jl is not a dependency of this environment. A GPU run adds it through a GPUEnv overlay,
 persisted in `gpu_env/` (and `../mrireco/gpu_env/` for MRIReco's environment, both gitignored) and reused until this environment changes. SigPy and MRpro
 need CuPy and a CUDA build of PyTorch, which the CPU interpreter does not have, so a GPU run uses
