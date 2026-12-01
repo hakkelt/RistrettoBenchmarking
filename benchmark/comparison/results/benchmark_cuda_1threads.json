@@ -709,6 +709,17 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "CG-SENSE",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
+            "framework": "Ristretto (CUDA)",
+            "method": "CG-SENSE (10 it)",
+            "nrmse_gt": 0.17181441187858582,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 13.485776
+        },
+        {
+            "case_id": "real_2d_multichannel_radial",
+            "category": "CG-SENSE",
+            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "CG-SENSE (10 it)",
             "nrmse_gt": 0.24023506365876565,
@@ -737,6 +748,17 @@
             "nrmse_ristretto": 1.7216037806747983e-5,
             "threads": 1,
             "time_ms": 52.8642
+        },
+        {
+            "case_id": "real_2d_multichannel_radial",
+            "category": "Non-Cartesian",
+            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
+            "framework": "Ristretto (CUDA)",
+            "method": "DCF Adjoint (Gridding)",
+            "nrmse_gt": 0.1652022749185562,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 4.827207
         },
         {
             "case_id": "real_2d_multichannel_radial",
@@ -775,6 +797,17 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "Sparsity",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
+            "framework": "Ristretto (CUDA)",
+            "method": "Anisotropic TV (20 it)",
+            "nrmse_gt": 0.15376070141792297,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 129.802474
+        },
+        {
+            "case_id": "real_2d_multichannel_radial",
+            "category": "Sparsity",
+            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "Anisotropic TV (20 it)",
             "nrmse_gt": 0.1620256659461618,
@@ -792,6 +825,17 @@
             "nrmse_ristretto": 0.031222062294328577,
             "threads": 1,
             "time_ms": 3447.1509149999997
+        },
+        {
+            "case_id": "real_2d_multichannel_radial",
+            "category": "Sparsity",
+            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
+            "framework": "Ristretto (CUDA)",
+            "method": "Anisotropic TV (PDHG) (200 it)",
+            "nrmse_gt": 0.16433964669704437,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 152.506572
         },
         {
             "case_id": "real_2d_multichannel_radial",
@@ -841,6 +885,17 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "Sparsity",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
+            "framework": "Ristretto (CUDA)",
+            "method": "L1-Wavelet (20 it)",
+            "nrmse_gt": 0.18308168649673462,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 33.632507
+        },
+        {
+            "case_id": "real_2d_multichannel_radial",
+            "category": "Sparsity",
+            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "L1-Wavelet (20 it)",
             "nrmse_gt": 0.3006289066803663,
@@ -863,6 +918,17 @@
             "case_id": "real_2d_multichannel_radial",
             "category": "Sparsity",
             "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
+            "framework": "Ristretto (CUDA)",
+            "method": "Total Variation (20 it)",
+            "nrmse_gt": 0.1592835634946823,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 130.943731
+        },
+        {
+            "case_id": "real_2d_multichannel_radial",
+            "category": "Sparsity",
+            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
             "framework": "SigPy (CUDA)",
             "method": "Total Variation (20 it)",
             "nrmse_gt": 0.19523929554488692,
@@ -880,6 +946,17 @@
             "nrmse_ristretto": 0.03767354060652832,
             "threads": 1,
             "time_ms": 3457.430508
+        },
+        {
+            "case_id": "real_2d_multichannel_radial",
+            "category": "Sparsity",
+            "data_source": "FASTMRI:fastMRI_breast_IDS_001_010/fastMRI_breast_006_2 (central partition, 128 of 288 spokes)",
+            "framework": "Ristretto (CUDA)",
+            "method": "Total Variation (PDHG) (200 it)",
+            "nrmse_gt": 0.16075675189495087,
+            "nrmse_ristretto": 0.0,
+            "threads": 1,
+            "time_ms": 160.39868800000002
         },
         {
             "case_id": "real_2d_multichannel_radial",
