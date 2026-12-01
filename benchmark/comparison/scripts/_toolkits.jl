@@ -891,11 +891,10 @@ phantom (64², 4 coils), `ρ = 4926.95`:
 |---|---|---|---|---|---|---|
 | λmax | 4703.6 | 4820.5 | **4865.7** | 4910.5 | 4922.8 | 4926.9 |
 
-A fixed 50 steps — what this function replaced — returns 4865.7, **1.24 % low**, and that was
-enough to make the row diverge: at λ=10 it measured NRMSE 0.0789 at the true `ρ` but 0.5505 with
+A fixed 50 steps returns 4865.7, **1.24 % low**, and that is enough to make the row diverge: at λ=10 it measured NRMSE 0.0789 at the true `ρ` but 0.5505 with
 the 50-step estimate, and at 330 iterations the estimate produced 1.106. The failure is invisible
-at the 20 iterations the row used to run, which is why it read as "MIRT converges to a worse
-answer" rather than as an unstable step size.
+at 20 iterations, where it reads as "MIRT converges to a worse answer" rather than as an
+unstable step size.
 
 So: iterate to a relative tolerance instead of a fixed count, and multiply by `safety` to land
 above the limit rather than below it. The margin costs nothing measurable — at the matched budget
