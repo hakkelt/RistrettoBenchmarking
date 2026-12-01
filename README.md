@@ -26,11 +26,13 @@ git clone --recursive https://github.com/hakkelt/RistrettoBenchmarking
 cd RistrettoBenchmarking
 cp benchmark/slurm/site.env.example benchmark/slurm/site.env   # then fill in BART, Python, data paths
 julia --project=benchmark/comparison -e 'using Pkg; Pkg.instantiate()'
+julia --project=benchmark/mrireco -e 'using Pkg; Pkg.instantiate()'
 julia --project=benchmark/comparison -t 8 benchmark/comparison/scripts/run_all.jl --threads=8 --sections=base
 ```
 
 `benchmark/comparison/Project.toml` takes Ristretto from the submodule (`[sources]`), so the
-Ristretto that runs is the one pinned there. To measure a newer Ristretto, move the pin and commit
+Ristretto that runs is the one pinned there. MRIReco has an environment of its own,
+`benchmark/mrireco/`, without Ristretto (see the comparison README). To measure a newer Ristretto, move the pin and commit
 it with the results it produced:
 
 ```sh

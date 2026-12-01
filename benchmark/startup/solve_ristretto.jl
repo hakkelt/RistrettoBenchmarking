@@ -13,16 +13,16 @@ t_setup = @elapsed begin
     lines = case.mask[1, :]
     acq = Ristretto.CartesianAcquisitionInfo(
         NamedDimsArray{(:kx, :ky, :coil)}(case.kspace[:, lines, :]);
-        is3D = false, image_size = (NX, NY), subsampling = (:, lines), shifted_image_dims = (:x, :y),
+        is3D = false, image_size = (NX, NY), subsampling = (:, lines),
         sensitivity_maps = NamedDimsArray{(:x, :y, :coil)}(case.smaps),
     )
     method = if METHOD === :wavelet
         IterativeReconstruction(;
-            regularization = L1Wavelet2D(LAMBDA; wavelet = Ristretto.WT.db2, levels = WAVELET_LEVELS),
-            algorithm = Ristretto.FISTA(; maxit = MAXIT, tol = 0.0), maxit = MAXIT, reltol = 0.0,
+            regularization = L1Wavelet(LAMBDA; wavelet = Ristretto.WT.db2, levels = WAVELET_LEVELS, dims = 2),
+            algorithm = Ristretto.FISTA(; maxit = MAXIT, tol = 0.0),
         )
     elseif METHOD === :cgsense
-        IterativeReconstruction(; regularization = (), algorithm = Ristretto.CGNR(; maxit = MAXIT, tol = 0.0), maxit = MAXIT, reltol = 0.0)
+        IterativeReconstruction(; regularization = (), algorithm = Ristretto.CGNR(; maxit = MAXIT, tol = 0.0))
     else
         error("no $METHOD")
     end

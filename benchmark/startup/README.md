@@ -28,6 +28,7 @@ BART's process start and file I/O out, taking the `Total Time` that `pics` repor
 
 Each toolkit's solve is a standalone script (`solve_<toolkit>.jl` / `.py` / `.sh`) that loads only
 that toolkit and repeats the call the comparison harness times (`../comparison/scripts/_toolkits.jl`,
+`../comparison/scripts/mrireco/_toolkit.jl`,
 `../../Ristretto/benchmark/utils/ristretto_methods.jl`) with the same parameters and calibrated λ, and
 prints one `RESULT` line (`child_common.jl`) that `run.jl` reads the same way for every toolkit.
 `prepare.jl` writes the case once, from the case catalog, as raw arrays and BART `.cfl` files, with
@@ -58,5 +59,7 @@ julia --project=benchmark/comparison benchmark/startup/run.jl
 `STARTUP_THREADS` (8), `STARTUP_REPS` (5 fresh processes per load and end-to-end measurement),
 `STARTUP_WARM_REPS` (3 fresh processes timing first and warm solves), `STARTUP_NWARM` (10),
 `STARTUP_PRECOMPILE` (1), `STARTUP_DATADIR` and `STARTUP_OUT` (`results.json` here) override the
-defaults. `results.json` holds the per-toolkit medians (`summary`), every sample (`raw`) and the
+defaults. `STARTUP_TOOLKITS=Ristretto` (a comma-separated list) measures only those toolkits and keeps
+the other toolkits' rows from the existing `results.json`; each summary row has the `date` it was
+measured. `results.json` holds the per-toolkit medians (`summary`), every sample (`raw`) and the
 node, CPU, versions and pinning.

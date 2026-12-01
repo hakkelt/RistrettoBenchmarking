@@ -5,21 +5,23 @@
 #
 # ## The toolkits do not grid at the same accuracy by default
 #
-# Ristretto's default NFFT operating point is `m = 3, σ = 1.5, TENSOR` (`DEFAULT_NFFT_M` and friends);
-# MRIReco (`LinearOperatorCollection`'s `NFFTOp`) hardcodes `m = 3, σ = 1.25, TENSOR`, about 4-7×
-# less accurate on the forward transform and slightly cheaper — accuracy a gridding
+# MRIReco (`LinearOperatorCollection`'s `NFFTOp`) hardcodes `m = 3, σ = 1.25, TENSOR`, less accurate
+# on the forward transform and slightly cheaper than Ristretto's default — accuracy a gridding
 # reconstruction does not use, since its NRMSE against the phantom barely moves across that range.
-# So Ristretto is reported twice: at its default, and as `Ristretto (m=3, σ=1.25)` at MRIReco's operating point,
-# through `get_encoding_operator`'s `m` / `sigma` / `precompute` keywords.
+# A Ristretto whose `get_encoding_operator` takes `m` / `sigma` / `precompute` (0.1, on NFFT.jl
+# 0.x) is reported twice: at its default, and as `Ristretto (m=3, σ=1.25)` at MRIReco's operating
+# point. Ristretto 0.2 (NFFT.jl 1.0) sets the transform's accuracy by `reltol` alone, so that row is
+# not measured for it.
 include(joinpath(@__DIR__, "_setup.jl"))
 include(joinpath(@__DIR__, "_toolkits.jl"))
 include(joinpath(@__DIR__, "_methods.jl"))
 
-const NFFT_TENSOR = isdefined(Ristretto, :NFFT) ? Ristretto.NFFT.TENSOR : nothing
+const NFFT_TENSOR = isdefined(Ristretto, :NFFT) && isdefined(Ristretto.NFFT, :TENSOR) ? Ristretto.NFFT.TENSOR : nothing
+NFFT_TENSOR === nothing && @info "this Ristretto takes no NFFT m/σ: the row at MRIReco's operating point is not measured"
 
 for c in section_cases(c -> c.trajectory === :noncartesian)
     xm = run_method_rows!("Non-Cartesian", c, :gridding)
-    xm === nothing && continue
+    (xm === nothing || NFFT_TENSOR === nothing) && continue
     # Ristretto at MRIReco's NFFT operating point, same acquisition and DCF. On the GPU the operator
     # is planned on the device (MRIReco's GPU row grids at the same point), and the timed region
     # holds the copies of the k-space to the device and of the image back, as every GPU row does.

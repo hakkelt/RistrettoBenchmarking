@@ -117,6 +117,10 @@ for c in section_cases(_ -> true), method in race_methods(c)
         (supports(tk, c, method) && should_run_framework(fw)) || continue
         λ = load_lambda(c, method, toolkit_key(tk), λ_default)
         ρ = load_rho(c, method, toolkit_key(tk))
+        if tk === :mrireco
+            queue_mrireco_race!(c, method, target; λ, ρ, ladder = ladder(c, method))
+            continue
+        end
         r = if tk === :bart && bart_admm(method)
             race(
                 "$fw $(c.id) $method", c, method, long_ladder(c), target,

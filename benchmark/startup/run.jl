@@ -15,6 +15,8 @@ load_site_env!()
 
 const REPO = normpath(joinpath(@__DIR__, "..", ".."))
 const PROJECT = joinpath(REPO, "benchmark", "comparison")
+# MRIReco has an environment of its own (see `benchmark/comparison/scripts/_mrireco_jobs.jl`).
+const MRIRECO_PROJECT = joinpath(REPO, "benchmark", "mrireco")
 const THREADS = parse(Int, get(ENV, "STARTUP_THREADS", "8"))
 const REPS = parse(Int, get(ENV, "STARTUP_REPS", "5"))
 const WARM_REPS = parse(Int, get(ENV, "STARTUP_WARM_REPS", "3"))
@@ -70,6 +72,7 @@ const CHILD_ENV = merge(
 )
 
 const JL = `$JULIA --startup-file=no --project=$PROJECT -t $THREADS`
+const JL_MRIRECO = `$JULIA --startup-file=no --project=$MRIRECO_PROJECT -t $THREADS`
 
 """
     timed(cmd) -> (wall_s, stdout)
@@ -104,16 +107,22 @@ const MAXIT = Dict("wavelet" => META["wavelet_iterations"], "cgsense" => META["c
 const PY = isempty(PYTHON) ? "python3" : PYTHON
 const TOOLKITS = [
     (name = "Ristretto", runner = JL, script = "solve_ristretto.jl", load = `$JL -e "using Ristretto"`, runtime = "Julia", needs = JULIA, methods = ("wavelet", "cgsense")),
-    (name = "MRIReco", runner = JL, script = "solve_mrireco.jl", load = `$JL -e "using MRIReco"`, runtime = "Julia", needs = JULIA, methods = ("wavelet", "cgsense")),
+    (name = "MRIReco", runner = JL_MRIRECO, script = "solve_mrireco.jl", load = `$JL_MRIRECO -e "using MRIReco"`, runtime = "Julia", needs = JULIA, methods = ("wavelet", "cgsense")),
     (name = "MIRT", runner = JL, script = "solve_mirt.jl", load = `$JL -e "using MIRT"`, runtime = "Julia", needs = JULIA, methods = ("cgsense",)),
     (name = "SigPy", runner = `$PY`, script = "solve_sigpy.py", load = `$PY -c "import sigpy, sigpy.mri.app"`, runtime = "Python", needs = PYTHON, methods = ("wavelet", "cgsense")),
     (name = "MRpro", runner = `$PY`, script = "solve_mrpro.py", load = `$PY -c "import mrpro"`, runtime = "Python", needs = PYTHON, methods = ("wavelet", "cgsense")),
     (name = "BART", runner = `bash`, script = "solve_bart.sh", load = `$BART version`, runtime = nothing, needs = BART, methods = ("wavelet", "cgsense")),
 ]
 
-const ACTIVE = filter(tk -> isfile(tk.needs), TOOLKITS)
+# `STARTUP_TOOLKITS=Ristretto,BART` measures only those; the other toolkits keep their rows from `OUT`.
+const SELECTED = let s = strip(get(ENV, "STARTUP_TOOLKITS", ""))
+    isempty(s) ? nothing : Set(strip.(split(s, ",")))
+end
+SELECTED === nothing || SELECTED ⊆ Set(tk.name for tk in TOOLKITS) ||
+    error("STARTUP_TOOLKITS names unknown toolkits: $(setdiff(SELECTED, Set(tk.name for tk in TOOLKITS)))")
+const ACTIVE = filter(tk -> isfile(tk.needs) && (SELECTED === nothing || tk.name in SELECTED), TOOLKITS)
 for tk in TOOLKITS
-    tk in ACTIVE || @warn "$(tk.name) is not configured on this machine (benchmark/slurm/site.env), skipped"
+    isfile(tk.needs) || @warn "$(tk.name) is not configured on this machine (benchmark/slurm/site.env), skipped"
 end
 
 λ(name, m) = m == "cgsense" ? 0.0 : Float64(META["lambda_wavelet"][name])
@@ -154,7 +163,7 @@ end
 
 # Precompiling Ristretto into a fresh depot ahead of the real one: `compilecache` writes the new
 # cache there and finds the dependencies' caches in the real depot. `STARTUP_PRECOMPILE=0` skips it.
-precompile_s = get(ENV, "STARTUP_PRECOMPILE", "1") == "0" ? nothing : let depot = mktempdir(DATADIR)
+precompile_s = (get(ENV, "STARTUP_PRECOMPILE", "1") == "0" || !any(tk -> tk.name == "Ristretto", ACTIVE)) ? nothing : let depot = mktempdir(DATADIR)
         env = merge(CHILD_ENV, Dict("JULIA_DEPOT_PATH" => depot * ":" * join(DEPOT_PATH, ":")))
         code = "t = @elapsed Base.compilecache(Base.identify_package(\"Ristretto\")); println(\"PRECOMPILE \", t)"
         out = read(setenv(`$PIN $JL -e $code`, env; dir = DATADIR), String)
@@ -207,6 +216,7 @@ for tk in ACTIVE, m in tk.methods
             "warm_solve_s" => med("warm/$(tk.name)/$m"),
             "end_to_end_s" => med("end_to_end/$(tk.name)/$m"),
             "nrmse" => med("nrmse/$(tk.name)/$m"),
+            "date" => string(today()),
         )
     )
 end
@@ -220,9 +230,26 @@ for s in summary
 end
 
 lscpu = Dict(strip(a) => strip(b) for (a, b) in (split(l, ":"; limit = 2) for l in eachline(`lscpu`) if occursin(":", l)))
-manifest = TOML.parsefile(joinpath(PROJECT, "Manifest.toml"))["deps"]
+manifest = merge(TOML.parsefile(joinpath(PROJECT, "Manifest.toml"))["deps"], TOML.parsefile(joinpath(MRIRECO_PROJECT, "Manifest.toml"))["deps"])
 pyversions = isfile(PYTHON) ? strip(read(setenv(`$PYTHON -c "import sys, sigpy, mrpro, torch, numpy; print(sys.version.split()[0], sigpy.__version__, mrpro.__version__, torch.__version__, numpy.__version__)"`, CHILD_ENV), String)) : ""
 gitref = strip(read(Cmd(`git rev-parse --short HEAD`; dir = REPO), String))
+
+# A run restricted by `STARTUP_TOOLKITS` keeps the other toolkits' rows (and their raw samples) from
+# the previous `OUT`; each summary row records the day it was measured.
+if SELECTED !== nothing && isfile(OUT)
+    previous = JSON.parsefile(OUT)
+    measured = Set(tk.name for tk in ACTIVE)
+    for s in previous["summary"]
+        s["toolkit"] in measured && continue
+        get!(s, "date", first(previous["date"], 10))
+        push!(summary, s)
+    end
+    for (k, v) in previous["raw"]
+        parts = split(k, "/")
+        (haskey(raw, k) || parts[2] in measured) || (raw[k] = v)
+    end
+    precompile_s === nothing && (precompile_s = previous["ristretto_precompile_s"])
+end
 
 result = Dict(
     "case" => CASE,

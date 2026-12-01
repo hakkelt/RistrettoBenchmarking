@@ -22,7 +22,9 @@
 # another's.
 #
 # `--frameworks=` selects the toolkits to (re)calibrate, by case-insensitive substring of their
-# label, `ristretto` included; without it every toolkit runs. The curves of the toolkits left out are
+# label, `ristretto` included; without it every toolkit but MRIReco runs. MRIReco runs in a process
+# of its own (`_mrireco_jobs.jl`), which times rows but does not sweep, so its curves are only read
+# back. The curves of the toolkits left out are
 # read back from the case's existing file, so the target, the picks and `race_target` are always
 # computed over every toolkit calibrated so far. A toolkit calibrated before Ristretto gets its best λ
 # until Ristretto's curve arrives, since there is no target to match yet.
@@ -86,6 +88,11 @@ Ristretto can be left out here, and is then read back from the case's file like 
 """
 function calibrates(tk::Symbol)
     tk === :ristretto && return FRAMEWORK_FILTER === nothing || any(p -> occursin(p, "ristretto"), FRAMEWORK_FILTER)
+    if tk === :mrireco
+        FRAMEWORK_FILTER !== nothing && should_run_framework(framework_label(tk)) &&
+            error("MRIReco cannot be calibrated here: it runs in a process of its own (`_mrireco_jobs.jl`), which does not sweep λ")
+        return false
+    end
     return should_run_framework(framework_label(tk))
 end
 

@@ -36,6 +36,20 @@ call the Ristretto harness times, then every competitor that `supports` the pair
 data of its own. Every toolkit gets the same prepared case, rearranged to its layout by
 `_toolkits.jl`.
 
+MRIReco is the exception: it runs in a process of its own, in the environment
+`../mrireco/Project.toml`, which has no Ristretto. It is not under this directory because a
+GPUEnv overlay merges the `Project.toml` of every parent directory into its own. Its GPU stack cannot share an environment with
+Ristretto's: RegularizedLeastSquares caps GPUArrays at 11 and `LinearOperators ~2.11` caps CUDA at
+5, while Ristretto's FFTs need KernelAbstractions 0.10, hence CUDA 6 and GPUArrays 12. A section
+queues MRIReco's rows instead of running them (`_mrireco_jobs.jl`): it writes the case to
+`results/case_files/`, Ristretto's image of the row and a job with the λ, ρ, iterations and label
+already resolved. `run_all.jl` then runs the jobs with `mrireco/run_section.jl`, after the section's
+process has ended and on the same CPUs, with the same thread pinning (`_pinning.jl`) and MRIReco's own
+BLAS policy. Its rows go to `results/runs/` like every other, with the same metadata. A section
+run without `run_all.jl` prints the command that runs its MRIReco rows. MRIReco is not calibrated
+(`calibrate_lambda.jl` reads its stored curves back), and the accuracy race runs its ladder in
+the MRIReco process.
+
 | section | cases × methods |
 |---|---|
 | `base` | adjoint on the Cartesian cases |
@@ -81,8 +95,11 @@ The process start and the file I/O are not in BART's times at all: each is the `
 CuPy and PyTorch are emptied, so each toolkit starts with the whole device. λ and ρ are the CPU
 calibration's: the problem is the same, and so is the precision (`ComplexF32`).
 
+Wavelets.jl comes from a commit of its `master` branch (`[sources]`): Ristretto's wavelet transform
+runs on a GPU through Wavelets.jl's KernelAbstractions kernels, which no release has yet.
+
 CUDA.jl is not a dependency of this environment. A GPU run adds it through a GPUEnv overlay,
-persisted in `gpu_env/` (gitignored) and reused until this environment changes. SigPy and MRpro
+persisted in `gpu_env/` (and `../mrireco/gpu_env/` for MRIReco's environment, both gitignored) and reused until this environment changes. SigPy and MRpro
 need CuPy and a CUDA build of PyTorch, which the CPU interpreter does not have, so a GPU run uses
 the interpreter `RISTRETTO_BENCH_GPU_PYTHON` names when it is set:
 

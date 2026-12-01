@@ -3,6 +3,8 @@
 #
 #   julia --project=benchmark/comparison -t N solve_<toolkit>.jl <datadir> <method> <nwarm> <nx> <ny> <nc> <maxit> <lambda>
 #
+# (MRIReco's script runs in `--project=benchmark/mrireco`.)
+#
 # A script times its `using`, then the preparation of its inputs from the files `prepare.jl` wrote,
 # the first solve (compilation included) and `nwarm` further solves, and prints one line
 # `RESULT <import s> <setup s> <first s> <nrmse> <warm s,...>` for `run.jl`.

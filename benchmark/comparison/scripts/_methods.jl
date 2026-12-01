@@ -161,17 +161,6 @@ The array type Ristretto reconstructs into, passed to `ristretto_reconstructor` 
 """
 const RISTRETTO_DEVICE = ON_GPU ? CuArray : nothing
 
-# A direct reconstruction returns Σ conj(Sᶜ) xᶜ; it is scored after dividing by Σ|Sᶜ|², the
-# unfolding of a fully sampled acquisition, for every toolkit alike.
-function _score_image(c::BenchCase, method::Symbol, x)
-    x = Array(x)
-    if method in (:adjoint, :gridding) && c.smaps !== nothing
-        cdim = c.family === :volume ? 4 : 3
-        x = x ./ (dropdims(sum(abs2, c.smaps; dims = cdim); dims = cdim) .+ eps(Float32))   # broadcasts over frames
-    end
-    return x
-end
-
 """
     has_gpu_rival(c, method; toolkits = COMPETITORS) -> Bool
 
@@ -194,7 +183,8 @@ end
 Time Ristretto's reconstruction of case `c` by `method` (with `ristretto_reconstructor`, the same call the Ristretto
 harness times), then every competitor in `toolkits` that `supports` it, each at its own calibrated
 λ and ADMM penalty (`load_lambda`, `load_rho`), and push one
-`BenchResult` per toolkit. `nrmse_gt` is the case's error ([`case_error`](@ref)), `nrmse_ristretto` the image
+`BenchResult` per toolkit. MRIReco's row is queued for its own process instead
+(`queue_mrireco_row!`). `nrmse_gt` is the case's error ([`case_error`](@ref)), `nrmse_ristretto` the image
 NRMSE against Ristretto's own result. A competitor that throws is logged and dropped from the row. On the GPU a row no competitor
 can run is skipped ([`has_gpu_rival`](@ref)), and so is the whole row when Ristretto's own
 reconstruction throws (a device out of memory, typically): with nothing to score them against,
@@ -228,8 +218,14 @@ function run_method_rows!(
     for tk in toolkits
         fw = framework_label(tk)
         (supports(tk, c, method) && should_run_framework(fw)) || continue
+        key = toolkit_key(tk)
+        if tk === :mrireco
+            queue_mrireco_row!(
+                section, c, method, label, xm; λ = load_lambda(c, method, key, λ_default), ρ = load_rho(c, method, key), maxit, runs,
+            )
+            continue
+        end
         try
-            key = toolkit_key(tk)
             t_ms, x = toolkit_run(
                 tk, c, method; λ = load_lambda(c, method, key, λ_default), ρ = load_rho(c, method, key), maxit, runs,
             )
