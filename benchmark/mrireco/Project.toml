@@ -1,0 +1,21 @@
+[deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+FFTW = "7a1cc6ca-52ef-59f5-83cd-3a7055c09341"
+GPUEnv = "78a0b619-6146-4252-b244-0f81c54be577"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+LinearOperators = "5c8ed15e-5a4c-59e4-a42b-c7e8811fb125"
+MKL = "33e6dc65-8f57-5167-99aa-e5a354878fb2"
+MRIReco = "bdf86e05-2d2b-5731-a332-f3fe1f9e047f"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+ThreadPinning = "811555cd-349b-4f26-b7bc-1f208b848042"
+
+[sources]
+FFTW = {rev = "e1cba76e1478c35265bc2c51610c52302284ee4d", url = "https://github.com/hakkelt/FFTW.jl"}
+
+[compat]
+GPUEnv = "0.3"
+LinearOperators = "~2.11"

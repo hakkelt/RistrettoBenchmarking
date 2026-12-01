@@ -1,7 +1,7 @@
 # Shared prelude for the decomposed comparison suite. Every `run_<section>.jl` does
 # `include(joinpath(@__DIR__, "_setup.jl"))` first: it parses the CLI, pins threads, configures
-# the BART / OpenMP / MKL environment, loads Ristretto + BART + SigPy + MRIReco and the case catalog
-# (benchmark/utils/), and defines the timing helpers and `BenchResult`. Sections take their data
+# the BART / OpenMP / MKL environment, loads Ristretto + BART + SigPy + MIRT + MRpro and the case
+# catalog (benchmark/utils/), and defines the timing helpers and `BenchResult`. Sections take their data
 # from the catalog only.
 #
 # Each section script then appends to `results::Vector{BenchResult}` and calls
@@ -82,47 +82,7 @@ const FW = "Ristretto ($BACKEND_LABEL)"
 const BART_MEASURE = get(ENV, "RISTRETTO_BENCH_BART_MEASURE", "0") == "1"
 const BART_FW = BART_MEASURE ? "BART ($BACKEND_LABEL, MEASURE)" : "BART ($BACKEND_LABEL)"
 
-using ThreadPinning
-# Threads go only to allowed CPUs that are not SMT siblings: a sibling shares its core with another
-# thread of the same run, which halves that core for both.
-let
-    # The allowed CPUs come from the kernel's list, not from `getaffinity()`: that mask has one slot per
-    # ONLINE cpu, so with the SMT siblings offline (CPUs 0,2 online) it reports CPU 2 as CPU 1.
-    # Elsewhere (Windows: benchmark/local/run_comparison.ps1) `getaffinity()` is the process mask.
-    allowed = Int[]
-    m = Sys.islinux() ? match(r"Cpus_allowed_list:\s*(\S+)", read("/proc/self/status", String)) : nothing
-    if m !== nothing
-        for part in split(m.captures[1], ',')
-            lo, hi = occursin('-', part) ? split(part, '-') : (part, part)
-            append!(allowed, parse(Int, lo):parse(Int, hi))
-        end
-    end
-    isempty(allowed) && (allowed = findall(==(1), getaffinity()) .- 1)
-    isempty(allowed) && (allowed = collect(0:(Threads.nthreads() - 1)))
-    # RISTRETTO_BENCH_ALLOW_SMT=1 (benchmark/local/run_comparison.sh --smt) lets a run use SMT siblings,
-    # to measure what hyperthreading buys; the run script also sets RISTRETTO_BENCH_PLACEMENT=shared so these results get a node class of their own.
-    physical = env_flag("RISTRETTO_BENCH_ALLOW_SMT") ? allowed : filter(!ThreadPinning.ishyperthread, allowed)
-    length(physical) >= Threads.nthreads() || error("only $(length(physical)) physical cores among the allowed CPUs $allowed, $(Threads.nthreads()) threads requested")
-    global const PINNED_CPUS = physical[1:Threads.nthreads()]
-end
-if Sys.iswindows()
-    # ThreadPinning cannot pin on Windows (it needs `sched_getcpu`). The process affinity mask
-    # (run_comparison.ps1) already keeps the run on its own cores; within it, each default-pool thread
-    # only gets its CPU as the *ideal* processor (`:static` runs iteration i on the i-th thread). A hard
-    # SetThreadAffinityMask per thread made the 2D TV and PDHG rows 5-50x slower at 2 and 4 threads: a
-    # pinned thread cannot move off a core that an OpenBLAS, FFTW or GC thread of the same process
-    # occupies, so it waits out Windows' 15.6 ms scheduling quantum.
-    Threads.@threads :static for i in 1:Threads.nthreads()
-        h = ccall((:GetCurrentThread, "kernel32"), Ptr{Cvoid}, ())
-        ccall((:SetThreadIdealProcessor, "kernel32"), UInt32, (Ptr{Cvoid}, UInt32), h, PINNED_CPUS[i]) == typemax(UInt32) &&
-            error("SetThreadIdealProcessor to CPU $(PINNED_CPUS[i]) failed")
-    end
-else
-    pinthreads(PINNED_CPUS)
-end
-# No `mkl_set_dynamic(0)`: timed with and without it, MKL's own dynamic adjustment measured the same.
-const CPU_STR = join(PINNED_CPUS, ",")
-@info "Julia threads pinned" CPU_STR
+include(joinpath(@__DIR__, "_pinning.jl"))
 
 BART_AVAILABLE && (ENV["TOOLBOX_PATH"] = BART_BINARY)
 # BART plans its FFTs with FFTW_ESTIMATE unless `BART_USE_FFTW_WISDOM=1`, which plans the
@@ -141,13 +101,6 @@ function clear_bart_wisdom()
     return nothing
 end
 clear_bart_wisdom()
-ENV["OMP_NUM_THREADS"] = string(NUM_THREADS)
-ENV["OPENBLAS_NUM_THREADS"] = string(NUM_THREADS)
-ENV["MKL_NUM_THREADS"] = string(NUM_THREADS)
-ENV["GOMP_CPU_AFFINITY"] = CPU_STR
-ENV["KMP_AFFINITY"] = "granularity=fine,proclist=[$CPU_STR],explicit"
-ENV["OMP_PROC_BIND"] = "close"
-ENV["OMP_PLACES"] = "{$CPU_STR}"
 
 using Ristretto
 using Ristretto: CartesianAcquisitionInfo, NonCartesianAcquisitionInfo
@@ -169,7 +122,6 @@ let py = get(ENV, ON_GPU && haskey(ENV, "RISTRETTO_BENCH_GPU_PYTHON") ? "RISTRET
     isempty(py) || (ENV["JULIA_PYTHONCALL_EXE"] = py)
 end
 using PythonCall
-using MRIReco
 
 """
     MRPRO_AVAILABLE
@@ -206,116 +158,10 @@ catch err
     false
 end
 
-"""
-    MRIRECO_BLAS_THREADS
-
-The BLAS thread count MRIReco chose for itself, captured before this file overrides it.
-
-`MRIReco.__init__` sets `BLAS.set_num_threads(1)` when `Threads.nthreads() > 1`
-(MRIReco.jl:20-26 — the other branch is Windows-only). That is a deliberate choice by the
-package under test, and the harness must not silently undo it: setting the count here, *after*
-`using MRIReco`, left every timed MRIReco row at `NUM_THREADS` while Ristretto pinned BLAS inside its
-own solve, so the two toolkits were compared under different BLAS policies for no reason other
-than the order of two lines in this file.
-
-At `-t 1` on Linux MRIReco makes no choice at all, and OpenBLAS stays at its
-`jl_effective_threads`-derived default — most of the node. That is not a policy to respect but a
-known artifact: RegularizedLeastSquares makes ~30 BLAS-1 calls per ADMM outer iteration
-(`norm`/`dot`/`rmul!` in `cg.jl` and the residual block), each spawning a full thread team over a
-~9k-element vector, measured at 346 s for a TV solve that takes 1.08 s with BLAS pinned. So the
-single-threaded case still gets `NUM_THREADS` (which is 1 there anyway).
-"""
-const MRIRECO_BLAS_THREADS = Threads.nthreads() > 1 ? BLAS.get_num_threads() : NUM_THREADS
-
-"""
-    MRIRECO_FFTW_THREADS
-
-FFTW threads MRIReco's transforms are planned with: 1. MRIReco parallelises over coils itself — its
-multi-coil encoding is a `DiagOp` of per-coil `FFTOp`s, applied on concurrent tasks by OhMyThreads'
-`DynamicScheduler` — so a multithreaded plan only nests a second level of threads under the first.
-That nesting also crashes: with 8 Julia threads and plans of more than one FFTW thread, the
-concurrent executions fault in FFTW.jl's task callback (`EXCEPTION_ACCESS_VIOLATION` in
-`spawn_apply` / `fftwf_threads_set_callback`, `FFTW/src/providers.jl:49`) on the 8-coil Cartesian
-anisotropic-TV row, every run, and Julia's crash handler then deadlocks instead of exiting.
-Measured on Windows, Julia 1.12, Xeon W-2245: 4 FFTW threads crashed on the first repetition, 1 passed
-3 of 3; at 1, 2 and 4 Julia threads the row passed with `FFTW` at `NUM_THREADS`. See
-[`MIRT_FFTW_THREADS`](@ref) for the same callback failing at 16 threads on Linux.
-"""
-const MRIRECO_FFTW_THREADS = 1
-
-# Everything else runs at the thread count under test. `with_mrireco_blas` puts MRIReco's own
-# choice back for the duration of an MRIReco call, and restores this afterwards.
 BLAS.set_num_threads(NUM_THREADS)
 FFTW.set_num_threads(NUM_THREADS)
-@info "BLAS/FFTW pinned" blas_threads = BLAS.get_num_threads() fftw_threads = FFTW.get_num_threads() mrireco_blas_threads = MRIRECO_BLAS_THREADS
-
-"""
-    check_environment()
-
-Fail loudly instead of silently benchmarking under an environment that does not match what was
-requested. It is an assertion, run automatically by every section, because a mismatch silently
-invalidates the numbers rather than crashing anything -- exactly the kind of thing this suite
-exists to catch in a toolkit, not commit on its own.
-"""
-function check_environment()
-    # Windows has no /proc: there the process affinity mask (run_comparison.ps1) is the allowed list.
-    cpus_allowed = if Sys.iswindows()
-        join(findall(==(1), getaffinity()) .- 1, ",")
-    else
-        let line = ""
-            for l in eachline("/proc/self/status")
-                startswith(l, "Cpus_allowed_list:") && (line = strip(split(l, ":")[2]))
-            end
-            line
-        end
-    end
-    n_allowed = sum(
-        r -> (p = split(r, "-"); length(p) == 1 ? 1 : parse(Int, p[2]) - parse(Int, p[1]) + 1),
-        split(cpus_allowed, ","),
-    )
-    n_allowed < NUM_THREADS && error(
-        "requested $NUM_THREADS threads but only $n_allowed CPUs are allowed " *
-            "(Cpus_allowed_list=$cpus_allowed) -- the SLURM allocation does not cover what was " *
-            "asked for; rerun with a matching --cpus-per-task",
-    )
-    Threads.nthreads() != NUM_THREADS && error(
-        "requested $NUM_THREADS threads but Julia started with $(Threads.nthreads()) -- pass -t $NUM_THREADS",
-    )
-    BLAS.get_num_threads() != NUM_THREADS && error(
-        "BLAS is pinned to $(BLAS.get_num_threads()) threads, not the requested $NUM_THREADS",
-    )
-    USE_MKL && get(ENV, "KMP_BLOCKTIME", "") != "0" && error(
-        "MKL is enabled but KMP_BLOCKTIME is $(get(ENV, "KMP_BLOCKTIME", "unset")), not \"0\" -- " *
-            "export it before starting Julia (see docs/src/high-level/performance.md); MKL's " *
-            "worker threads will otherwise spin and crowd out the ones being measured",
-    )
-    return nothing
-end
+@info "BLAS/FFTW pinned" blas_threads = BLAS.get_num_threads() fftw_threads = FFTW.get_num_threads()
 check_environment()
-
-"""
-    with_mrireco_blas(f)
-
-Run `f()` with BLAS at [`MRIRECO_BLAS_THREADS`](@ref) — what MRIReco set for itself — and FFTW at
-[`MRIRECO_FFTW_THREADS`](@ref), and restore the previous counts afterwards, including on exception.
-It nests: `mrireco_run` wraps a whole row in it, plans built outside the timed region included, and
-the timed calls inside wrap themselves again.
-
-Every MRIReco call goes through this, so MRIReco is measured under its own threading policy
-and Ristretto under its own, rather than both under whichever one happened to be set last.
-"""
-function with_mrireco_blas(f)
-    blas, fftw = BLAS.get_num_threads(), FFTW.get_num_threads()
-    blas == MRIRECO_BLAS_THREADS && fftw == MRIRECO_FFTW_THREADS && return f()
-    BLAS.set_num_threads(MRIRECO_BLAS_THREADS)
-    FFTW.set_num_threads(MRIRECO_FFTW_THREADS)
-    try
-        return f()
-    finally
-        BLAS.set_num_threads(blas)
-        FFTW.set_num_threads(fftw)
-    end
-end
 
 include(joinpath(@__DIR__, "..", "src", "ComparisonHarness.jl"))
 using .ComparisonHarness: check_nrmse, run_bart, run_bart_timed
@@ -506,7 +352,6 @@ const TOOLKIT_VERSIONS = let
         string(pkgversion(Ristretto), " (", commit, dirty ? ", modified" : "", ")")
     end
     BART_AVAILABLE && (v["BART"] = strip(read(ignorestatus(`$BART_BINARY version`), String)))
-    v["MRIReco"] = string(pkgversion(MRIReco))
     v["MIRT"] = string(pkgversion(ComparisonHarness.MIRTBridge.MIRT))
     # Only the modules the setup already imported: CuPy just on a GPU run.
     for (name, mod) in (("SigPy", "sigpy"), ("MRpro", "mrpro"), ("PyTorch", "torch"), ("CuPy", "cupy"))

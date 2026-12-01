@@ -11,4 +11,8 @@ Manifest.toml
 /benchmark/comparison/results/lambda_small/
 # the environment GPUEnv writes for a --device=cuda run
 /benchmark/comparison/gpu_env/
+/benchmark/mrireco/gpu_env/
+# case files and job directories of the MRIReco process (scripts/_mrireco_jobs.jl)
+/benchmark/comparison/results/case_files/
+/benchmark/comparison/results/mrireco_jobs/
 /docs/build/

@@ -9,6 +9,10 @@
 # --frameworks, ...) is passed through to each section (see `_setup.jl`). Real data is not a
 # section of its own: `--data=real` or `--data=all` folds the real-data analogues of the catalog
 # cases into every section.
+# MRIReco runs in an environment and a process of its own (`_mrireco_jobs.jl`): each section's
+# process queues MRIReco's rows in a job directory of its own, and once it has ended this driver runs
+# them with `mrireco/run_section.jl` on the same CPUs. A directory whose MRIReco process failed is
+# kept, and its path logged, so the rows can be rerun by hand.
 # For real parallelism submit the sections as separate SLURM jobs instead (see the SLURM array
 # script) -- concurrent writers are safe by construction, so no merge coordination is needed either
 # way.
@@ -21,14 +25,29 @@ issubset(SECTIONS, ALL_SECTIONS) || error("unknown section in $SECTIONS; known: 
 pass = filter(a -> a != "run_all.jl" && !startswith(a, "--sections="), ARGS)
 proj = Base.active_project()
 jl = Base.julia_cmd()
+const MRIRECO_PROJECT = normpath(joinpath(@__DIR__, "..", "..", "mrireco"))
+const MRIRECO_SCRIPT = joinpath(@__DIR__, "mrireco", "run_section.jl")
+const JOB_ROOT = mkpath(normpath(joinpath(@__DIR__, "..", "results", "mrireco_jobs")))
 
 for s in SECTIONS
     script = joinpath(@__DIR__, "run_$s.jl")
     @info "=== section $s ==="
-    cmd = `$jl --project=$proj -t $(Threads.nthreads()) $script $pass`
+    jobs = mktempdir(JOB_ROOT; cleanup = false)
+    cmd = addenv(`$jl --project=$proj -t $(Threads.nthreads()) $script $pass`, "RISTRETTO_BENCH_MRIRECO_JOBS" => jobs)
     try
         run(cmd)
     catch e
         @warn "section $s failed (exit $(e))"
     end
+    file = joinpath(jobs, "jobs.jls")
+    if isfile(file)
+        @info "=== section $s: MRIReco ==="
+        try
+            run(`$jl --project=$MRIRECO_PROJECT -t $(Threads.nthreads()) $MRIRECO_SCRIPT $file`)
+        catch e
+            @warn "MRIReco rows of section $s failed (exit $(e)); their jobs are kept" file
+            continue
+        end
+    end
+    rm(jobs; recursive = true, force = true)
 end

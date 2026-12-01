@@ -16,6 +16,8 @@ load_site_env!()
 
 const REPO = normpath(joinpath(@__DIR__, "..", ".."))
 const PROJECT = joinpath(REPO, "benchmark", "comparison")
+# MRIReco has an environment of its own (see `benchmark/comparison/scripts/_mrireco_jobs.jl`).
+const MRIRECO_PROJECT = joinpath(REPO, "benchmark", "mrireco")
 const THREADS = parse(Int, get(ENV, "STARTUP_THREADS", "8"))
 const REPS = parse(Int, get(ENV, "STARTUP_REPS", "5"))
 const WARM_REPS = parse(Int, get(ENV, "STARTUP_WARM_REPS", "3"))
@@ -71,6 +73,7 @@ const CHILD_ENV = merge(
 )
 
 const JL = `$JULIA --startup-file=no --project=$PROJECT -t $THREADS`
+const JL_MRIRECO = `$JULIA --startup-file=no --project=$MRIRECO_PROJECT -t $THREADS`
 
 """
     timed(cmd) -> (wall_s, stdout)
@@ -127,12 +130,13 @@ end
 
 λ(name, m) = m == "cgsense" ? 0.0 : Float64(META["lambda_wavelet"][name])
 
-import_cmd(tk) = tk.lang === :julia ? `$JL -e $(tk.imp)` : tk.lang === :python ? `$PYTHON -c $(tk.imp)` : `$BART version`
+toolkit_julia(tk) = tk.name == "MRIReco" ? JL_MRIRECO : JL
+import_cmd(tk) = tk.lang === :julia ? `$(toolkit_julia(tk)) -e $(tk.imp)` : tk.lang === :python ? `$PYTHON -c $(tk.imp)` : `$BART version`
 
 function solve_cmd(tk, m, nwarm)
     args = [DATADIR, m, string(nwarm), string(NX), string(NY), string(NC), string(MAXIT[m]), string(λ(tk.name, m))]
     script = joinpath(@__DIR__, tk.script)
-    return tk.lang === :julia ? `$JL $script $args` : `$PYTHON $script $args`
+    return tk.lang === :julia ? `$(toolkit_julia(tk)) $script $args` : `$PYTHON $script $args`
 end
 
 bart_pics(m) = m == "wavelet" ?
@@ -231,7 +235,7 @@ for s in summary
 end
 
 lscpu = Dict(strip(a) => strip(b) for (a, b) in (split(l, ":"; limit = 2) for l in eachline(`lscpu`) if occursin(":", l)))
-manifest = TOML.parsefile(joinpath(PROJECT, "Manifest.toml"))["deps"]
+manifest = merge(TOML.parsefile(joinpath(PROJECT, "Manifest.toml"))["deps"], TOML.parsefile(joinpath(MRIRECO_PROJECT, "Manifest.toml"))["deps"])
 pyversions = isfile(PYTHON) ? strip(read(setenv(`$PYTHON -c "import sys, sigpy, mrpro, torch, numpy; print(sys.version.split()[0], sigpy.__version__, mrpro.__version__, torch.__version__, numpy.__version__)"`, CHILD_ENV), String)) : ""
 gitref = strip(read(Cmd(`git rev-parse --short HEAD`; dir = REPO), String))
 

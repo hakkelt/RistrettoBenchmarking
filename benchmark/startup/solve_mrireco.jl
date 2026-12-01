@@ -1,5 +1,5 @@
 # MRIReco's row of the startup benchmark: the `reconstruction` call `mrireco` makes in the comparison
-# harness (benchmark/comparison/scripts/_toolkits.jl), with the same parameters: unweighted data
+# harness (benchmark/comparison/scripts/mrireco/_toolkit.jl), with the same parameters: unweighted data
 # term, zero tolerances, and for L1-wavelet FISTA's step `0.95 / power_iterations(AHA)` estimated
 # inside the timed region. BLAS stays at the thread count MRIReco chooses for itself (`with_mrireco_blas`);
 # FFTW runs at the thread count under test.
