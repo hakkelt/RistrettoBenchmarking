@@ -23,6 +23,6 @@ FFTW = {rev = "e1cba76e1478c35265bc2c51610c52302284ee4d", url = "https://github.
 Ristretto = {path = "../../Ristretto"}
 
 [compat]
-GPUEnv = "0.2.2"
+GPUEnv = "0.3"
 LinearOperators = "~2.11"
 MRITestData = "0.1"

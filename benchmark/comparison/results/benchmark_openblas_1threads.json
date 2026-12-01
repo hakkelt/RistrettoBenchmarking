@@ -29,10 +29,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (NRMSE≤0.05859, 8 it)",
-            "nrmse_gt": 0.054957956075668335,
+            "nrmse_gt": 0.05495797097682953,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 24.529544
+            "time_ms": 15.351511
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -62,10 +62,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (PDHG) (NRMSE≤0.05859, 150 it)",
-            "nrmse_gt": 0.0219282079488039,
+            "nrmse_gt": 0.021928248926997185,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 147.90956599999998
+            "time_ms": 113.32416500000001
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -139,10 +139,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (NRMSE≤0.1993, 20 it)",
-            "nrmse_gt": 0.18595869839191437,
+            "nrmse_gt": 0.18595871329307556,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 40.885283
+            "time_ms": 36.765446
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -183,10 +183,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (NRMSE≤0.02509, 30 it)",
-            "nrmse_gt": 0.022805972024798393,
+            "nrmse_gt": 0.02280610240995884,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 322.529177
+            "time_ms": 248.97149700000003
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -238,10 +238,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.09241, 8 it)",
-            "nrmse_gt": 0.056078143417835236,
+            "nrmse_gt": 0.05607805401086807,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 20.996774
+            "time_ms": 13.310737
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -260,10 +260,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (PDHG) (NRMSE≤0.09241, 150 it)",
-            "nrmse_gt": 0.05527791753411293,
+            "nrmse_gt": 0.05527791008353233,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 105.61006
+            "time_ms": 73.06477
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -370,10 +370,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Adjoint",
-            "nrmse_gt": 0.36340388655662537,
+            "nrmse_gt": 0.36340394616127014,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 0.276849
+            "time_ms": 0.132476
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -425,10 +425,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.010876155458390713,
+            "nrmse_gt": 0.010876142419874668,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 55.569631
+            "time_ms": 32.756179
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -480,10 +480,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.00868090521544218,
+            "nrmse_gt": 0.008680910803377628,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 198.50404
+            "time_ms": 151.909818
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -546,10 +546,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.18595869839191437,
+            "nrmse_gt": 0.18595871329307556,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 39.895362
+            "time_ms": 37.178416
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -590,10 +590,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.032276544719934464,
+            "nrmse_gt": 0.03227665275335312,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 212.05378
+            "time_ms": 164.75869
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -623,10 +623,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.015653224661946297,
+            "nrmse_gt": 0.015660975128412247,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 50.881085
+            "time_ms": 31.628974999999997
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -678,10 +678,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.027725163847208023,
+            "nrmse_gt": 0.027725152671337128,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 124.918969
+            "time_ms": 96.377494
         },
         {
             "case_id": "shepp_logan_2d_1ch_cartesian",
@@ -744,10 +744,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (NRMSE≤0.04141, 8 it)",
-            "nrmse_gt": 0.04089231416583061,
+            "nrmse_gt": 0.040892332792282104,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 110.062348
+            "time_ms": 70.99308
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -777,10 +777,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (PDHG) (NRMSE≤0.04141, 300 it)",
-            "nrmse_gt": 0.0219065360724926,
+            "nrmse_gt": 0.02190658077597618,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 762.2653809999999
+            "time_ms": 564.7122730000001
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -832,10 +832,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (NRMSE≤0.2653, 30 it)",
-            "nrmse_gt": 0.23029901087284088,
+            "nrmse_gt": 0.2302989512681961,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 100.633167
+            "time_ms": 81.827673
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -876,10 +876,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (NRMSE≤0.0168, 30 it)",
-            "nrmse_gt": 0.015272111631929874,
+            "nrmse_gt": 0.015271983109414577,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 635.8102530000001
+            "time_ms": 421.475209
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -920,10 +920,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.08046, 8 it)",
-            "nrmse_gt": 0.07178787887096405,
+            "nrmse_gt": 0.07178778946399689,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 111.942054
+            "time_ms": 70.272181
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -975,10 +975,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (PDHG) (NRMSE≤0.08046, 150 it)",
-            "nrmse_gt": 0.035735007375478745,
+            "nrmse_gt": 0.03573501110076904,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 340.315621
+            "time_ms": 217.248287
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1066,7 +1066,7 @@
             "nrmse_gt": 0.48063069581985474,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1.1636140000000001
+            "time_ms": 0.829269
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1140,10 +1140,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.377303808927536,
+            "nrmse_gt": 0.3773038387298584,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 14.490352
+            "time_ms": 9.546865
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1195,10 +1195,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.008828360587358475,
+            "nrmse_gt": 0.00882843416184187,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 268.854737
+            "time_ms": 156.19061100000002
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1250,10 +1250,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.09662656486034393,
+            "nrmse_gt": 0.0966266617178917,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 514.9626010000001
+            "time_ms": 334.60189
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1316,10 +1316,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.27718162536621094,
+            "nrmse_gt": 0.27718159556388855,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 68.998952
+            "time_ms": 54.226163
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1360,10 +1360,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.02390206977725029,
+            "nrmse_gt": 0.02390172705054283,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 426.401327
+            "time_ms": 287.565366
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1393,10 +1393,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.014622767455875874,
+            "nrmse_gt": 0.014622773043811321,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 262.071188
+            "time_ms": 156.75182800000002
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1448,10 +1448,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.02088039740920067,
+            "nrmse_gt": 0.02088039554655552,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 455.482209
+            "time_ms": 322.196938
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian",
@@ -1470,10 +1470,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "GRAPPA (RSS)",
-            "nrmse_gt": 0.04198495298624039,
+            "nrmse_gt": 0.04115694761276245,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 13.218631
+            "time_ms": 11.627627
         },
         {
             "case_id": "shepp_logan_2d_8ch_cartesian__regular",
@@ -1481,10 +1481,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "GRAPPA (Sensitivity)",
-            "nrmse_gt": 0.038659099489450455,
+            "nrmse_gt": 0.03834403678774834,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 12.009481000000001
+            "time_ms": 11.075266000000001
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1514,10 +1514,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.1138, 5 it)",
-            "nrmse_gt": 0.0956721380352974,
+            "nrmse_gt": 0.09567134082317352,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1001.420956
+            "time_ms": 135.292545
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1591,10 +1591,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.2694970369338989,
+            "nrmse_gt": 0.2694924473762512,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 275.903258
+            "time_ms": 33.119242
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1668,21 +1668,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.39290761947631836,
+            "nrmse_gt": 0.39291271567344666,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 16.073179
-        },
-        {
-            "case_id": "shepp_logan_2d_8ch_radial",
-            "category": "Non-Cartesian",
-            "data_source": "synthetic",
-            "framework": "Ristretto (OpenBLAS) (m=3, σ=1.25)",
-            "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.392897367477417,
-            "nrmse_ristretto": 0.00013752323866356164,
-            "threads": 1,
-            "time_ms": 5.4207659999999995
+            "time_ms": 2.84957
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1734,10 +1723,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.02010904997587204,
+            "nrmse_gt": 0.02011544443666935,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1609.154861
+            "time_ms": 545.317333
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1789,10 +1778,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.01626768335700035,
+            "nrmse_gt": 0.016272692009806633,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 3404.960292
+            "time_ms": 1056.232669
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1855,10 +1844,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.27757152915000916,
+            "nrmse_gt": 0.27757468819618225,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 948.5352780000001
+            "time_ms": 126.30873100000001
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1899,10 +1888,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.0273966696113348,
+            "nrmse_gt": 0.027400236576795578,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1615.49772
+            "time_ms": 518.116566
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1954,10 +1943,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.031100673601031303,
+            "nrmse_gt": 0.031087711453437805,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 3298.290622
+            "time_ms": 1165.063338
         },
         {
             "case_id": "shepp_logan_2d_8ch_radial",
@@ -1987,10 +1976,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.1516, 5 it)",
-            "nrmse_gt": 0.11895675957202911,
+            "nrmse_gt": 0.11895683407783508,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 13116.729634000001
+            "time_ms": 7976.591443
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2078,7 +2067,7 @@
             "nrmse_gt": 0.43823301792144775,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 725.265723
+            "time_ms": 376.602959
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2152,10 +2141,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.29357925057411194,
+            "nrmse_gt": 0.2935792803764343,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 4063.2363419999997
+            "time_ms": 2260.07307
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2207,10 +2196,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.00744743412360549,
+            "nrmse_gt": 0.007447429466992617,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 43255.998159
+            "time_ms": 33296.193273
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2262,10 +2251,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.08036795258522034,
+            "nrmse_gt": 0.08036807179450989,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 82366.237192
+            "time_ms": 65137.895513
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2331,7 +2320,7 @@
             "nrmse_gt": 0.21675331890583038,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 17815.202663
+            "time_ms": 15615.540657
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2372,10 +2361,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.02085609920322895,
+            "nrmse_gt": 0.020856156945228577,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 41970.634607
+            "time_ms": 33750.027694000004
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2430,7 +2419,7 @@
             "nrmse_gt": 0.03472905606031418,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 69735.374258
+            "time_ms": 55699.842525
         },
         {
             "case_id": "shepp_logan_3d_8ch_cartesian",
@@ -2482,10 +2471,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (NRMSE≤0.1033, 8 it)",
-            "nrmse_gt": 0.07764112949371338,
+            "nrmse_gt": 0.07764104753732681,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 1311.200173
+            "time_ms": 762.40413
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2551,7 +2540,7 @@
             "nrmse_gt": 0.48553046584129333,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 13.747337
+            "time_ms": 12.970927999999999
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2628,7 +2617,7 @@
             "nrmse_gt": 0.4009600877761841,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 185.491449
+            "time_ms": 111.992024
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2680,10 +2669,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (20 it)",
-            "nrmse_gt": 0.013413925655186176,
+            "nrmse_gt": 0.013413907960057259,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 3262.728563
+            "time_ms": 2053.240039
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2735,10 +2724,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Anisotropic TV (PDHG) (200 it)",
-            "nrmse_gt": 0.14403760433197021,
+            "nrmse_gt": 0.14403755962848663,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 6179.670527
+            "time_ms": 4489.322986
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2801,10 +2790,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.28323304653167725,
+            "nrmse_gt": 0.28323307633399963,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 832.918805
+            "time_ms": 727.3046410000001
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2845,10 +2834,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "TGV (20 it)",
-            "nrmse_gt": 0.03544652462005615,
+            "nrmse_gt": 0.03544674068689346,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 5427.948565000001
+            "time_ms": 3788.948848
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2878,10 +2867,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (20 it)",
-            "nrmse_gt": 0.016463227570056915,
+            "nrmse_gt": 0.0164632610976696,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 3222.4111949999997
+            "time_ms": 2011.369502
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2933,10 +2922,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Total Variation (PDHG) (200 it)",
-            "nrmse_gt": 0.018138205632567406,
+            "nrmse_gt": 0.018138203769922256,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 5428.196287
+            "time_ms": 3497.676572
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian",
@@ -2955,10 +2944,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "GRAPPA (RSS)",
-            "nrmse_gt": 0.05483510345220566,
+            "nrmse_gt": 0.05411969870328903,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 158.848657
+            "time_ms": 128.48216100000002
         },
         {
             "case_id": "shepp_logan_multislice_8ch_cartesian__regular",
@@ -2966,10 +2955,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "GRAPPA (Sensitivity)",
-            "nrmse_gt": 0.07895444333553314,
+            "nrmse_gt": 0.07874540984630585,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 147.504509
+            "time_ms": 130.23681000000002
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3043,10 +3032,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (NRMSE≤0.07498, 5 it)",
-            "nrmse_gt": 0.0734650120139122,
+            "nrmse_gt": 0.0734650045633316,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 2234.484464
+            "time_ms": 1662.960104
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3101,7 +3090,7 @@
             "nrmse_gt": 0.17354607582092285,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 2146.0491949999996
+            "time_ms": 1666.575466
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3131,10 +3120,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Locally Low-Rank (NRMSE≤0.06021, 20 it)",
-            "nrmse_gt": 0.05735713616013527,
+            "nrmse_gt": 0.05735716223716736,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 9303.38164
+            "time_ms": 6507.353346999999
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3164,10 +3153,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (NRMSE≤0.01589, 10 it)",
-            "nrmse_gt": 0.011158308945596218,
+            "nrmse_gt": 0.011158304288983345,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 4113.834026
+            "time_ms": 2984.371584
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3219,10 +3208,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (PDHG) (NRMSE≤0.01589, 200 it)",
-            "nrmse_gt": 0.007833950221538544,
+            "nrmse_gt": 0.007833948358893394,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 15089.393017
+            "time_ms": 9642.933525
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3321,7 +3310,7 @@
             "nrmse_gt": 0.26091456413269043,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 48.273329
+            "time_ms": 43.896074999999996
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3395,10 +3384,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.18579240143299103,
+            "nrmse_gt": 0.18579241633415222,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 509.403937
+            "time_ms": 284.886165
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3472,10 +3461,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.06502602249383926,
+            "nrmse_gt": 0.06502601504325867,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 7498.65504
+            "time_ms": 5970.540325
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3541,7 +3530,7 @@
             "nrmse_gt": 0.17354607582092285,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 2396.891729
+            "time_ms": 1952.65846
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3593,10 +3582,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.05735713616013527,
+            "nrmse_gt": 0.05735716223716736,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 8272.060356
+            "time_ms": 6626.634137
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3626,10 +3615,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.00611140439286828,
+            "nrmse_gt": 0.006111411843448877,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 7437.458336
+            "time_ms": 5461.446367
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3681,10 +3670,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (PDHG) (200 it)",
-            "nrmse_gt": 0.00783394742757082,
+            "nrmse_gt": 0.007833948358893394,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 15184.220525
+            "time_ms": 9751.334385
         },
         {
             "case_id": "torso_cine_8ch_cartesian",
@@ -3758,10 +3747,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (NRMSE≤0.1248, 5 it)",
-            "nrmse_gt": 0.11689020693302155,
+            "nrmse_gt": 0.11689120531082153,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 7499.718608
+            "time_ms": 4516.728579
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -3835,10 +3824,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "CG-SENSE (10 it)",
-            "nrmse_gt": 0.13945965468883514,
+            "nrmse_gt": 0.13935425877571106,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 2617.714211
+            "time_ms": 1346.561497
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -3912,10 +3901,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Global Low-Rank (20 it)",
-            "nrmse_gt": 0.10840293765068054,
+            "nrmse_gt": 0.10840758681297302,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 27636.266082
+            "time_ms": 17237.20146
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -3978,10 +3967,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "L1-Wavelet (20 it)",
-            "nrmse_gt": 0.14061468839645386,
+            "nrmse_gt": 0.14060084521770477,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 5949.372066
+            "time_ms": 3741.0027210000003
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4033,10 +4022,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Locally Low-Rank (20 it)",
-            "nrmse_gt": 0.08773154765367508,
+            "nrmse_gt": 0.08771312981843948,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 29380.672925
+            "time_ms": 17738.226134
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4066,10 +4055,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (20 it)",
-            "nrmse_gt": 0.06444419920444489,
+            "nrmse_gt": 0.06445062160491943,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 26765.837839
+            "time_ms": 17059.830757
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4121,10 +4110,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "Temporal TV (PDHG) (200 it)",
-            "nrmse_gt": 0.06988777220249176,
+            "nrmse_gt": 0.06914326548576355,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 61876.067262
+            "time_ms": 55196.105476
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4198,21 +4187,10 @@
             "data_source": "synthetic",
             "framework": "Ristretto (OpenBLAS)",
             "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.2241867184638977,
+            "nrmse_gt": 0.22418764233589172,
             "nrmse_ristretto": 0.0,
             "threads": 1,
-            "time_ms": 217.918351
-        },
-        {
-            "case_id": "torso_cine_8ch_radial",
-            "category": "Non-Cartesian",
-            "data_source": "synthetic",
-            "framework": "Ristretto (OpenBLAS) (m=3, σ=1.25)",
-            "method": "DCF Adjoint (Gridding)",
-            "nrmse_gt": 0.22418104112148285,
-            "nrmse_ristretto": 0.00010106236732099205,
-            "threads": 1,
-            "time_ms": 121.393808
+            "time_ms": 85.212814
         },
         {
             "case_id": "torso_cine_8ch_radial",
@@ -4239,19 +4217,20 @@
         ],
         "dates": [
             "2026-10-10",
-            "2026-11-04"
+            "2026-12-01"
         ],
         "gpu": [],
         "hostnames": [
+            "x1000c1s1b1n0",
             "x1000c1s3b0n1",
-            "x1000c1s3b1n1",
-            "x1000c1s4b1n0",
+            "x1000c2s2b0n0",
             "x1000c4s0b0n0",
             "x1000c4s2b1n1",
             "x1000c7s2b0n0"
         ],
         "julia_version": [
-            "1.13.1"
+            "1.13.1",
+            "1.13.4"
         ],
         "toolkit_versions": {
             "BART": [
@@ -4267,9 +4246,7 @@
                 "0.260420"
             ],
             "Ristretto": [
-                "0.1.0",
-                "0.1.0 (64be4c00)",
-                "0.1.0 (c949d8e)"
+                "0.2.0 (145100ad)"
             ],
             "SigPy": [
                 "0.1.27"

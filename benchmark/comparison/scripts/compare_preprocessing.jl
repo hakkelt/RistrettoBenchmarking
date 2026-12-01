@@ -82,11 +82,11 @@ include(joinpath(@__DIR__, "_setup.jl"))
         _, kspace, _ = multicoil_phantom(N, num_coils)
 
         # 1. Ristretto SVD Compression
-        comp_ristretto_svd, C_svd = Ristretto.compress_coils(kspace, target_coils, method = Ristretto.SVDCompression())
+        comp_ristretto_svd = Ristretto.compress_coils(kspace, target_coils, method = Ristretto.SVDCompression())
         @test size(comp_ristretto_svd) == (N, N, target_coils)
 
         # 2. Ristretto Geometric Compression
-        comp_ristretto_geo, C_geo = Ristretto.compress_coils(kspace, target_coils, method = Ristretto.GeometricCompression())
+        comp_ristretto_geo = Ristretto.compress_coils(kspace, target_coils, method = Ristretto.GeometricCompression())
         @test size(comp_ristretto_geo) == (N, N, target_coils)
 
         # 3. BART
