@@ -19,7 +19,8 @@
 # scaling. One number cannot mean the same thing to all of them, so each gets the ρ at which it
 # reaches its best NRMSE, and its λ is then picked on that ρ's curve. Both grids grow past an edge
 # that holds a toolkit's best point (`sweep_toolkit`), since one toolkit's optimum can lie far from
-# another's.
+# another's. The grid steps λ by 3-5×, wider than the dip of a sharp curve, so the best λ is then
+# refined by geometric midpoints on its ρ (`REFINE_STEP`) for every toolkit alike.
 #
 # `--frameworks=` selects the toolkits to (re)calibrate, by case-insensitive substring of their
 # label, `ristretto` included; without it every toolkit runs. MRIReco runs in a process of its own
@@ -56,6 +57,9 @@ const NGRID_HEAVY = parse(Int, get(ENV, "NGRID_HEAVY", "6"))
 const RHO_DECADES = parse.(Float64, split(get(ENV, "RHO_DECADES", "-2,-1,0,1,2"), ","))
 # How many grid steps `sweep_toolkit` may add past either edge of each axis to reach an interior optimum.
 const MAX_GRID_EXTENSIONS = parse(Int, get(ENV, "MAX_GRID_EXTENSIONS", "4"))
+# `sweep_toolkit` adds the geometric midpoint between the best λ and each neighbour on its ρ while
+# their ratio exceeds this, so every curve ends with its best λ resolved to within this factor.
+const REFINE_STEP = parse(Float64, get(ENV, "REFINE_STEP", "1.6"))
 
 """
     LAMBDA_SHARD
@@ -188,7 +192,9 @@ regularizer or its operator differently can have its optimum a decade or more aw
 SigPy's radial TV optimum lay above the whole shared grid. So while the best point sits on the
 largest or smallest λ (or ρ) swept, one more grid step is added in that direction for every ρ (or
 every λ), up to `MAX_GRID_EXTENSIONS` times per axis; an optimum still on the edge after that is
-logged. `known` holds points measured earlier (see [`RESUME`](@ref)), which are not measured again.
+logged. Then the best λ is refined on its ρ: the geometric midpoint towards each neighbour is
+measured while the two lie more than `REFINE_STEP` apart. The curve returned holds every point
+measured or known. `known` holds points measured earlier (see [`RESUME`](@ref)), which are not measured again.
 
 `checkpoint(points)` is called with every point measured so far, known ones included, after each new
 measurement, so a run cut short (a job's time limit) leaves its points in the case's file for
@@ -214,9 +220,25 @@ function sweep_toolkit(
         checkpoint(sort!([(λ, ρ, e) for ((λ, ρ), e) in nrmse]; by = p -> (something(p[2], 0.0), p[1])))
         return e
     end
-    function curve()
-        tk === :mrireco && mrireco_measure!(nrmse, c, method, [(λ, ρ) for ρ in ρs for λ in λs], checkpoint)
-        return [(λ, ρ, measure(λ, ρ)) for ρ in ρs for λ in λs]
+    function measure_all(pts)
+        tk === :mrireco && mrireco_measure!(nrmse, c, method, pts, checkpoint)
+        return [(λ, ρ, measure(λ, ρ)) for (λ, ρ) in pts]
+    end
+    curve() = measure_all([(λ, ρ) for ρ in ρs for λ in λs])
+    # Midpoints between the best λ and its neighbours on the best ρ, down to `REFINE_STEP`.
+    function refine()
+        while true
+            fin = [(λ, ρ, e) for ((λ, ρ), e) in nrmse if isfinite(e)]
+            isempty(fin) && break
+            bλ, bρ, _ = fin[argmin([p[3] for p in fin])]
+            row = sort!(unique(λ for (λ, ρ) in keys(nrmse) if isequal(ρ, bρ)))
+            i = searchsortedfirst(row, bλ)
+            new = [(sqrt(bλ * row[j]), bρ) for j in (i - 1, i + 1)
+                   if checkbounds(Bool, row, j) && max(bλ, row[j]) / min(bλ, row[j]) > REFINE_STEP]
+            isempty(new) && break
+            measure_all(new)
+        end
+        return sort!([(λ, ρ, e) for ((λ, ρ), e) in nrmse]; by = p -> (something(p[2], 0.0), p[1]))
     end
     LAMBDA_SHARD === nothing || return curve()
     λstep = λs[2] / λs[1]
@@ -244,7 +266,7 @@ function sweep_toolkit(
                 @warn "$key $(c.id) $method: best λ = $bλ is still at the edge of the grid" λs
             bρ !== nothing && length(ρs) > 1 && (bρ == last(ρs) || bρ == first(ρs)) &&
                 @warn "$key $(c.id) $method: best ρ = $bρ is still at the edge of the grid" ρs
-            return pts
+            return refine()
         end
     end
     return
