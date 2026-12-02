@@ -9,7 +9,8 @@
 #   - every toolbox version its run recorded for it (and PyTorch for MRpro, CuPy for SigPy on the
 #     GPU) is the pinned one; Ristretto's commit is the pin or one of its equivalents;
 #   - on a real case, its run is not older than [harness].real_valid_from, and on one of
-#     [harness].multichannel_cases not older than [harness].multichannel_valid_from;
+#     [harness].multichannel_cases not older than [harness].multichannel_valid_from, nor, in a
+#     section that reads the λ files, than [harness].multichannel_lambda_valid_from;
 #   - on a BART GPU row, its run timed the whole pics call (it records bart_gpu_init_s);
 #   - an accuracy-race row raced to the target the calibration files give today;
 #   - the case and race are still run (EXCLUDED_CASES, EXCLUDED_RACE_CASES), the row is a
@@ -132,7 +133,10 @@ function problem(r)
     r.data_source != "synthetic" && r.category in LAMBDA_SECTIONS && r.ts < PINS["harness"]["real_valid_from"] &&
         return "real case regularized before its own λ calibration"
     r.case_id in PINS["harness"]["multichannel_cases"] && r.ts < PINS["harness"]["multichannel_valid_from"] &&
-        return "measured before its case's maps, reference and λ were rebuilt for the pinned Ristretto"
+        return "measured before its case's maps and reference were rebuilt for the pinned Ristretto"
+    r.case_id in PINS["harness"]["multichannel_cases"] && r.category in LAMBDA_SECTIONS &&
+        r.ts < PINS["harness"]["multichannel_lambda_valid_from"] &&
+        return "regularized before its case's current λ calibration"
     same_metric(r) || return "scored by image NRMSE, not held-out error"
     r.backend == "cuda" && toolkit(r) == "BART" && !haskey(run_of(r), "bart_gpu_init_s") &&
         return "BART GPU time with an estimated CUDA start-up subtracted"

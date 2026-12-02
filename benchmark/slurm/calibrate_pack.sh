@@ -26,9 +26,10 @@ set -euo pipefail
 source "${SLURM_SUBMIT_DIR:-$(pwd)}/benchmark/slurm/common.sh"
 
 ngpu=0
-if command -v nvidia-smi >/dev/null && nvidia-smi -L >/dev/null 2>&1; then
-    nvidia-smi --query-gpu=index,name,memory.total --format=csv
-    ngpu=$(nvidia-smi -L | wc -l)
+# A node with GPUs but none allocated to the job has nvidia-smi, which then lists no GPU.
+if command -v nvidia-smi >/dev/null; then
+    ngpu=$(nvidia-smi -L 2>/dev/null | grep -c '^GPU' || true)
+    [ "$ngpu" -gt 0 ] && nvidia-smi --query-gpu=index,name,memory.total --format=csv
 fi
 # One physical core per worker: _setup.jl pins a process's threads to the first CPUs it may use, so
 # workers sharing the job's whole CPU list would all run on its first core.
