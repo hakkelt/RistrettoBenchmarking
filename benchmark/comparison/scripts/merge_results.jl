@@ -8,7 +8,8 @@
 #   - its run is on a machine of benchmark/pins.toml, on a backend that machine lists;
 #   - every toolbox version its run recorded for it (and PyTorch for MRpro, CuPy for SigPy on the
 #     GPU) is the pinned one; Ristretto's commit is the pin or one of its equivalents;
-#   - on a real case, its run is not older than [harness].real_valid_from;
+#   - on a real case, its run is not older than [harness].real_valid_from, and on one of
+#     [harness].multichannel_cases not older than [harness].multichannel_valid_from;
 #   - on a BART GPU row, its run timed the whole pics call (it records bart_gpu_init_s);
 #   - an accuracy-race row raced to the target the calibration files give today;
 #   - the case and race are still run (EXCLUDED_CASES, EXCLUDED_RACE_CASES), the row is a
@@ -130,6 +131,8 @@ function problem(r)
     v === nothing || return v
     r.data_source != "synthetic" && r.category in LAMBDA_SECTIONS && r.ts < PINS["harness"]["real_valid_from"] &&
         return "real case regularized before its own λ calibration"
+    r.case_id in PINS["harness"]["multichannel_cases"] && r.ts < PINS["harness"]["multichannel_valid_from"] &&
+        return "measured before its case's maps, reference and λ were rebuilt for the pinned Ristretto"
     same_metric(r) || return "scored by image NRMSE, not held-out error"
     r.backend == "cuda" && toolkit(r) == "BART" && !haskey(run_of(r), "bart_gpu_init_s") &&
         return "BART GPU time with an estimated CUDA start-up subtracted"
@@ -200,8 +203,8 @@ function merge_machine(name, spec)
     if name == "komondor"
         for r in rows
             r.ts >= CATALOG_FROM || continue
-            # The pinned Ristretto takes an NFFT tolerance, not a window width and oversampling, so
-            # its row at MRIReco's operating point is not measured.
+            # The pinned Ristretto's encoding operator takes an NFFT tolerance, not a window width
+            # and oversampling, so the harness does not measure its row at MRIReco's operating point.
             endswith(r.framework, "(m=3, σ=1.25)") && continue
             for t in spec["backends"][r.backend]
                 push!(wanted, (r.backend, t, r.case_id, r.category, method_key(r.method), r.framework))
