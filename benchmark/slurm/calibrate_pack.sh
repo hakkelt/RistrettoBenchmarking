@@ -8,17 +8,28 @@
 # Several λ calibrations (benchmark/comparison/scripts/calibrate_lambda.jl) side by side in one job,
 # one worker process per line of the file given as the first argument. A line starting with `cuda`
 # runs on one of the job's GPUs (taken in turn) from one host thread, as calibrate_gpu.sh does; any
-# other line runs on the host at one thread. The rest of each line goes to calibrate_lambda.jl:
+# other line runs on the host at one thread. `NAME=value` words right after the kind set environment
+# variables of that worker (`LAMBDA_SHARD`, say); the rest of the line goes to calibrate_lambda.jl:
 #
 #   cuda --cases=real_2d_multichannel_radial --data=real --methods=tv
 #   cpu  --cases=real_2d_multichannel_radial --data=real --methods=tv_pd --frameworks=bart
+#   cpu  LAMBDA_SHARD=0/2 --cases=real_3d_multichannel_cartesian --data=real --methods=tv --frameworks=sigpy
+#
+# Workers run one per physical core, at most `MAX_WORKERS` (environment, default: one per core) at a
+# time; a line waits for a free core. A job without GPUs runs `cpu` lines only:
+#
+#   sbatch --partition=cpu --exclusive --mem=0 --gres=none --time=03:00:00 \
+#       --output=benchmark/results/slurm/%x_%j.txt benchmark/slurm/calibrate_pack.sh lines.txt
 #
 # Calibration measures only errors, never times, so workers may share a node and a GPU.
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR:-$(pwd)}/benchmark/slurm/common.sh"
 
-nvidia-smi --query-gpu=index,name,memory.total --format=csv
-ngpu=$(nvidia-smi -L | wc -l)
+ngpu=0
+if command -v nvidia-smi >/dev/null && nvidia-smi -L >/dev/null 2>&1; then
+    nvidia-smi --query-gpu=index,name,memory.total --format=csv
+    ngpu=$(nvidia-smi -L | wc -l)
+fi
 # One physical core per worker: _setup.jl pins a process's threads to the first CPUs it may use, so
 # workers sharing the job's whole CPU list would all run on its first core.
 mapfile -t cores < <(
@@ -35,6 +46,25 @@ LOG_DIR="benchmark/results/slurm/calibrate-pack_${SLURM_JOB_ID:-local}"
 mkdir -p "$LOG_DIR"
 dirs=()
 trap 'rm -rf "${dirs[@]}"' EXIT
+max_workers=${MAX_WORKERS:-${#cores[@]}}
+[ "$max_workers" -le "${#cores[@]}" ] || max_workers=${#cores[@]}
+declare -A core_of   # worker pid -> its core
+free=("${cores[@]:0:$max_workers}")
+status=0
+# Waits for one worker to end and puts its core back into `free` (polled: `wait -n -p` needs bash 5.1).
+reap() {
+    local p
+    while true; do
+        for p in "${!core_of[@]}"; do
+            kill -0 "$p" 2>/dev/null && continue
+            wait "$p" || status=1
+            free+=("${core_of[$p]}")
+            unset "core_of[$p]"
+            return
+        done
+        sleep 5
+    done
+}
 i=0; g=0
 # A worker's one CPU may be an SMT sibling (when the job holds only that half of a core), which
 # _setup.jl would otherwise refuse; with one worker per core no other thread shares it.
@@ -42,9 +72,16 @@ export RISTRETTO_BENCH_ALLOW_SMT=1
 while read -r kind args; do
     [ -z "$kind" ] && continue
     case "$kind" in \#*) continue ;; esac
+    if [ "$kind" = cuda ] && [ "$ngpu" -eq 0 ]; then
+        echo "### a cuda line in a job without GPUs: $args" >&2; exit 1
+    fi
+    wenv=()
+    while [[ "$args" =~ ^([A-Z_][A-Z_0-9]*=[^[:space:]]*)[[:space:]]+(.*)$ ]]; do
+        wenv+=("${BASH_REMATCH[1]}"); args=${BASH_REMATCH[2]}
+    done
     i=$((i + 1))
-    [ "$i" -le "${#cores[@]}" ] || { echo "### more workers than physical cores (${#cores[@]})" >&2; exit 1; }
-    cpu=${cores[$((i - 1))]}
+    [ "${#free[@]}" -gt 0 ] || reap
+    cpu=${free[0]}; free=("${free[@]:1}")
     if [ "$kind" = cuda ]; then
         # GPUEnv writes its overlay into the environment's directory: one copy per worker.
         env_dir="$REPO_ROOT/benchmark/comparison_gpu_${SLURM_JOB_ID:-local}_$i"
@@ -52,18 +89,18 @@ while read -r kind args; do
         cp benchmark/comparison/Project.toml benchmark/comparison/Manifest.toml "$env_dir/"
         [ -f benchmark/comparison/LocalPreferences.toml ] && cp benchmark/comparison/LocalPreferences.toml "$env_dir/"
         # shellcheck disable=SC2086
-        CUDA_VISIBLE_DEVICES=$((g % ngpu)) OMP_NUM_THREADS=1 taskset -c "$cpu" "$JULIA_BIN" --project="$env_dir" -t 1 \
+        env ${wenv[@]+"${wenv[@]}"} CUDA_VISIBLE_DEVICES=$((g % ngpu)) OMP_NUM_THREADS=1 taskset -c "$cpu" "$JULIA_BIN" --project="$env_dir" -t 1 \
             benchmark/comparison/scripts/calibrate_lambda.jl --threads=1 --device=cuda $args \
             > "$LOG_DIR/worker$i.log" 2>&1 &
         g=$((g + 1))
     else
         # shellcheck disable=SC2086
-        CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 taskset -c "$cpu" "$JULIA_BIN" --project=benchmark/comparison -t 1 \
+        env ${wenv[@]+"${wenv[@]}"} CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 taskset -c "$cpu" "$JULIA_BIN" --project=benchmark/comparison -t 1 \
             benchmark/comparison/scripts/calibrate_lambda.jl --threads=1 $args \
             > "$LOG_DIR/worker$i.log" 2>&1 &
     fi
-    echo "worker $i ($kind, CPU $cpu): $args"
+    core_of[$!]=$cpu
+    echo "worker $i ($kind, CPU $cpu): ${wenv[*]} $args"
 done < "$1"
-status=0
-for p in $(jobs -p); do wait "$p" || status=1; done
+while [ "${#core_of[@]}" -gt 0 ]; do reap; done
 exit $status
