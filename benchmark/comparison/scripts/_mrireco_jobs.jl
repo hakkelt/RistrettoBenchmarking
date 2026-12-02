@@ -86,6 +86,7 @@ mrireco_meta() = (;
         cases_filter = CASE_FILTER, frameworks_filter = FRAMEWORK_FILTER, data = DATA,
         small = small_mode(), cine_frames = cine_frames(), device = String(DEVICE),
         placement = get(ENV, "RISTRETTO_BENCH_PLACEMENT", "isolated"),
+        heldout_cases = collect(HELDOUT_CASES),
     ),
 )
 
