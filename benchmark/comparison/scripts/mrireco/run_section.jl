@@ -11,7 +11,7 @@
 # Neither Ristretto nor the case catalog is loaded: the case comes from its file, and MRIReco's
 # GPU stack (CUDA 5, GPUArrays 11) cannot share an environment with Ristretto's (see
 # `_mrireco_jobs.jl`).
-using Serialization: deserialize
+using Serialization: deserialize, serialize
 
 const JOB_FILE = only(ARGS)
 const JOBS = deserialize(JOB_FILE)
@@ -43,6 +43,7 @@ using JSON
 using Printf
 using Statistics
 using MRIReco
+using NFFT: plan_nfft
 
 """
     MRIRECO_BLAS_THREADS
@@ -200,13 +201,59 @@ end
 const CASES = Dict{String, BenchCase}()
 load_case(path) = get!(() -> BenchCase(; deserialize(path)...), CASES, path)
 
-run_job(c::BenchCase, job, maxit) = mrireco_run(c, job.method; λ = job.λ, maxit, ρ = job.ρ)
+run_job(c::BenchCase, job, maxit; λ = job.λ, ρ = job.ρ) = mrireco_run(c, job.method; λ, maxit, ρ)
+
+# Window width 2m = 8 and σ = 2, as the toolkit process plans its held-out NFFTs (`_scoring.jl`).
+_heldout_plan(traj, n) = plan_nfft(Float64.(reshape(traj, 2, :)), n; m = 4, σ = 2.0)
+
+const HELDOUT = Dict{String, Any}()
+
+"""
+    case_error(c, job, x) -> Float64
+
+The error of MRIReco's image `x` of `job`'s row on `c`, as the toolkit process's `case_error`
+computes it: `mag_nrmse` against `c.reference`, or, when the job names a held-out file (a case in
+`HELDOUT_CASES`), the held-out k-space error (`heldout_error` in `_shared.jl`) on that file's
+`(k, trajectory, density weights)`.
+"""
+function case_error(c::BenchCase, job, x)
+    x = _score_image(c, job.method, x)
+    job.heldout === nothing && return mag_nrmse(x, c.reference)
+    acquired, held = get!(HELDOUT, job.heldout) do
+        kH, tH, wH = deserialize(job.heldout)
+        n = c.image_size
+        ((c.kspace, vec(Float64.(c.dcf)), _heldout_plan(c.traj, n)), (kH, vec(Float64.(wH)), _heldout_plan(tH, n)))
+    end
+    return heldout_error(x, c.smaps, acquired, held)
+end
 
 function row(job, c::BenchCase)
     t_ms, x = run_job(c, job, job.maxit)
-    x = _score_image(c, job.method, x)
     xm = deserialize(job.image)
-    return BenchResult(job.section, job.label, FW, NUM_THREADS, t_ms, mag_nrmse(x, c.reference), mag_nrmse(xm, x), c.id, c.source)
+    return BenchResult(job.section, job.label, FW, NUM_THREADS, t_ms, case_error(c, job, x), mag_nrmse(xm, _score_image(c, job.method, x)), c.id, c.source)
+end
+
+# The calibration sweep of `calibrate_lambda.jl`: one untimed solve per `(λ, ρ)` of `job.points`,
+# each error written to `job.out` as `[(λ, ρ, error), ...]` once every point has run. A failed
+# solve scores `NaN`.
+function sweep(job, c::BenchCase)
+    WARMUP[] = 0
+    RUNS[] = 1
+    out = Tuple{Float64, Float64, Float64}[]
+    for (λ, ρ) in job.points
+        e = try
+            case_error(c, job, last(run_job(c, job, job.maxit; λ, ρ)))
+        catch err
+            @warn "$FW $(c.id) $(job.method) λ=$λ ρ=$ρ failed" exception = (err, catch_backtrace())
+            NaN
+        end
+        @info @sprintf("%-40s %-8s %-7s λ=%.4g  ρ=%-9.4g error=%.4f", c.id, job.method, "MRIReco", λ, ρ, e)
+        push!(out, (λ, ρ, e))
+        release_device_memory()
+    end
+    serialize("$(job.out).tmp", out)
+    mv("$(job.out).tmp", job.out; force = true)
+    return nothing
 end
 
 # The ladder walk of `run_accuracy_race.jl`'s `race`: the first iteration count whose NRMSE reaches
@@ -219,7 +266,7 @@ function race_row(job, c::BenchCase)
             @warn "$FW $(c.id) $(job.method) failed" it exception = (e, catch_backtrace())
             continue
         end
-        err = mag_nrmse(_score_image(c, job.method, x), c.reference)
+        err = case_error(c, job, x)
         @info @sprintf("%-40s it=%4d  %9.1f ms  NRMSE=%.5f%s", "$FW $(c.id) $(job.method)", it, t_ms, err, err <= job.target ? "  <= target" : "")
         err <= job.target || continue
         label = @sprintf("%s (NRMSE≤%.4g, %d it)", job.label, job.target, it)
@@ -233,6 +280,10 @@ for job in JOBS.jobs
     c = load_case(job.case)
     RUNS[] = job.runs
     println("--> $(c.id): $(job.label) ($FW)")
+    if job.kind === :sweep
+        sweep(job, c)
+        continue
+    end
     r = try
         job.kind === :row ? row(job, c) : race_row(job, c)
     catch err

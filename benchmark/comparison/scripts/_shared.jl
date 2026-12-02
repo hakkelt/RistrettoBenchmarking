@@ -21,6 +21,60 @@ end
 # `(nx, ny, time, coil)` zero-filled cine stack, the layout the dynamic helpers above take.
 cine_stack(c::BenchCase) = permutedims(c.kspace, (1, 2, 4, 3))
 
+# The k-space of image x (x, y[, frame]) through maps S (x, y, coil) at the `nsamp` samples of
+# `plan`, as (sample, coil[, frame]).
+function _predict(plan, nsamp, x, S)
+    nt = size(x, 3)
+    out = zeros(ComplexF64, nsamp, size(S, 3), nt)
+    for t in 1:nt, j in axes(S, 3)
+        out[:, j, t] = plan * ComplexF64.(view(x, :, :, t) .* view(S, :, :, j))
+    end
+    return out
+end
+
+"""
+    heldout_error(x, S, (kA, wA, planA), (kH, wH, planH)) -> Float64
+
+How well image `x` predicts the k-space an undersampled acquisition leaves out, through the coil
+maps `S` and an NFFT: with `W` the density weights, `y` the held-out samples `kH` and `A` the
+forward model,
+
+    ‖W^½ (α A x − y)‖ / ‖W^½ y‖,
+
+where the complex scale `α` is fitted on the acquired samples `kA` (so it never sees the held-out
+data) and puts every toolkit's image on the data's scale and global phase. The density weights make
+this behave like an image-domain error over the disk the trajectory covers rather than one
+dominated by the k-space centre; the corners of the image's k-space, which no sample constrains, do
+not count. Measurement noise in `y` sets a floor no image can go below.
+
+`k` is (sample, spoke, coil), `w` holds one weight per sample and spoke, and `plan` is an NFFT plan
+over the same samples, accurate enough that the error is the image's, not the NFFT's. Each process
+plans with the NFFT it has, so both score an image alike.
+"""
+function heldout_error(x, S, (kA, wA, planA), (kH, wH, planH))
+    x = Array(x)
+    pA = _predict(planA, length(wA), x, S)
+    yA = reshape(kA, size(pA, 1), size(pA, 2), :)
+    WA = vec(wA)
+    num = zero(ComplexF64); den = 0.0
+    for I in CartesianIndices(pA)
+        w = WA[I[1]]
+        num += w * conj(pA[I]) * yA[I]
+        den += w * abs2(pA[I])
+    end
+    α = num / den
+    pH = _predict(planH, length(wH), x, S)
+    yH = reshape(kH, size(pH, 1), size(pH, 2), :)
+    WH = vec(wH)
+    e = 0.0; r = 0.0
+    for I in CartesianIndices(pH)
+        w = WH[I[1]]
+        e += w * abs2(α * pH[I] - yH[I])
+        r += w * abs2(yH[I])
+    end
+    return sqrt(e / r)
+end
+
 # A direct reconstruction returns Σ conj(Sᶜ) xᶜ; it is scored after dividing by Σ|Sᶜ|², the
 # unfolding of a fully sampled acquisition, for every toolkit alike.
 function _score_image(c::BenchCase, method::Symbol, x)

@@ -22,11 +22,11 @@
 # another's.
 #
 # `--frameworks=` selects the toolkits to (re)calibrate, by case-insensitive substring of their
-# label, `ristretto` included; without it every toolkit but MRIReco runs. MRIReco runs in a process
-# of its own (`_mrireco_jobs.jl`), which times rows but does not sweep, so its curves are only read
-# back. The curves of the toolkits left out are
-# read back from the case's existing file, so the target, the picks and `race_target` are always
-# computed over every toolkit calibrated so far. A toolkit calibrated before Ristretto gets its best λ
+# label, `ristretto` included; without it every toolkit runs. MRIReco runs in a process of its own
+# (`_mrireco_jobs.jl`), one per grid pass of a curve (`mrireco_sweep`), and on the CPU only: a
+# `--device=cuda` run leaves it out. The curves of the toolkits left out are read back from the
+# case's existing file, so the target, the picks and `race_target` are always computed over every
+# toolkit calibrated so far. A toolkit calibrated before Ristretto gets its best λ
 # until Ristretto's curve arrives, since there is no target to match yet.
 #
 # Results go to `results/lambda/<case id>.json`, one file per case, which the sections read back
@@ -88,11 +88,7 @@ Ristretto can be left out here, and is then read back from the case's file like 
 """
 function calibrates(tk::Symbol)
     tk === :ristretto && return FRAMEWORK_FILTER === nothing || any(p -> occursin(p, "ristretto"), FRAMEWORK_FILTER)
-    if tk === :mrireco
-        FRAMEWORK_FILTER !== nothing && should_run_framework(framework_label(tk)) &&
-            error("MRIReco cannot be calibrated here: it runs in a process of its own (`_mrireco_jobs.jl`), which does not sweep λ")
-        return false
-    end
+    tk === :mrireco && ON_GPU && return false
     return should_run_framework(framework_label(tk))
 end
 
@@ -110,8 +106,8 @@ MIRT's global low-rank row runs POGM at `proxgrad_budget(IT_CAL)` iterations (se
 where the other toolkits run ADMM. Early stopping is itself a regularizer, so a solver that runs
 to convergence wants a larger λ than one stopped at 20 iterations: measured on the old 64² dynamic
 phantom at the matched budget with a valid step size, the optimum was at λ ≈ 3–10, while the shared
-grid stops at 0.316. Its calibrated λ used to come back pinned to that ceiling with a flat curve —
-the sweep could not see the optimum. This shifts MIRT's grid up to cover it.
+grid stops at 0.316. On the shared grid its calibrated λ comes back pinned to that ceiling with a
+flat curve: the sweep cannot see the optimum. This shifts MIRT's grid up to cover it.
 """
 function grid_centre(method, toolkit, λc)
     (method === :lowrank && toolkit == "MIRT") && return 3.0
@@ -218,7 +214,10 @@ function sweep_toolkit(
         checkpoint(sort!([(λ, ρ, e) for ((λ, ρ), e) in nrmse]; by = p -> (something(p[2], 0.0), p[1])))
         return e
     end
-    curve() = [(λ, ρ, measure(λ, ρ)) for ρ in ρs for λ in λs]
+    function curve()
+        tk === :mrireco && mrireco_measure!(nrmse, c, method, [(λ, ρ) for ρ in ρs for λ in λs], checkpoint)
+        return [(λ, ρ, measure(λ, ρ)) for ρ in ρs for λ in λs]
+    end
     LAMBDA_SHARD === nothing || return curve()
     λstep = λs[2] / λs[1]
     ρstep = 10.0
@@ -249,6 +248,21 @@ function sweep_toolkit(
         end
     end
     return
+end
+
+# MRIReco's points of a grid pass that `nrmse` lacks, measured in one MRIReco process
+# (`mrireco_sweep`) and added to `nrmse`.
+function mrireco_measure!(nrmse, c::BenchCase, method::Symbol, pts, checkpoint)
+    todo = unique(filter(p -> !haskey(nrmse, p), pts))
+    isempty(todo) && return nothing
+    maxit = haskey(PDHG_METHODS, method) ? IT_CAL * CG_ITERATIONS : IT_CAL
+    errors = mrireco_sweep(c, method, todo; maxit)
+    for ((λ, ρ), e) in zip(todo, errors)
+        @info @sprintf("%-40s %-8s %-7s λ=%.4g  ρ=%-9s NRMSE=%.4f", c.id, method, "MRIReco", λ, something(ρ, "-"), e)
+        nrmse[(λ, ρ)] = e
+    end
+    checkpoint(sort!([(λ, ρ, e) for ((λ, ρ), e) in nrmse]; by = p -> (something(p[2], 0.0), p[1])))
+    return nothing
 end
 
 """Best (lowest) finite NRMSE on a curve."""

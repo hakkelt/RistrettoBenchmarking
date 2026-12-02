@@ -62,8 +62,7 @@ against the wrong data.
 """
 function heldout(c::BenchCase)
     return get!(_HELDOUT, c.id) do
-        # Keyed by the acquired trajectory too, so a case prepared with other spokes or arms gets its own.
-        path = joinpath(BenchUtils.work_dir(), "$(c.id)__heldout_$(string(hash(c.traj); base = 16))__v$(HELDOUT_CACHE_VERSION).jls")
+        path = heldout_path(c)
         kH, tH, wH = if isfile(path)
             deserialize(path)
         else
@@ -78,6 +77,16 @@ function heldout(c::BenchCase)
         HeldOut(c.kspace, vec(Float64.(c.dcf)), _heldout_plan(c.traj, n), kH, vec(Float64.(wH)), _heldout_plan(tH, n))
     end
 end
+
+"""
+    heldout_path(c) -> String
+
+The file caching the held-out `(k, trajectory, density weights)` of case `c`, keyed by the acquired
+trajectory too, so a case prepared with other spokes or arms gets its own. [`heldout`](@ref)
+writes it.
+"""
+heldout_path(c::BenchCase) =
+    joinpath(BenchUtils.work_dir(), "$(c.id)__heldout_$(string(hash(c.traj); base = 16))__v$(HELDOUT_CACHE_VERSION).jls")
 
 function _heldout_source(c::BenchCase)
     for s in BenchUtils.real_candidates(c.id)
@@ -122,52 +131,13 @@ function _assemble_heldout(c::BenchCase)
     throw(ArgumentError("$(c.id) has no held-out data"))
 end
 
-# k-space of image x (x, y[, frame]) through maps S (x, y, coil), as (sample, coil[, frame]).
-function _predict(plan, x, S)
-    nt = size(x, 3)
-    out = zeros(ComplexF64, size(plan.k, 2), size(S, 3), nt)
-    for t in 1:nt, j in axes(S, 3)
-        out[:, j, t] = plan * ComplexF64.(view(x, :, :, t) .* view(S, :, :, j))
-    end
-    return out
-end
-
 """
     heldout_error(c, x) -> Float64
 
 How well image `x` of case `c` (one of [`HELDOUT_CASES`](@ref)) predicts the k-space the
-undersampled acquisition leaves out, through the case's coil maps and an NFFT: with `W` the
-density weights, `y` the held-out samples and `A` the forward model,
-
-    ‖W^½ (α A x − y)‖ / ‖W^½ y‖,
-
-where the complex scale `α` is fitted on the acquired samples (so it never sees the held-out data)
-and puts every toolkit's image on the data's scale and global phase. The density weights make this
-behave like an image-domain error over the disk the trajectory covers rather than one dominated by
-the k-space centre; the corners of the image's k-space, which no sample constrains, do not count.
-Measurement noise in `y` sets a floor no image can go below.
+undersampled acquisition leaves out (`heldout_error` in `_shared.jl`), through the case's coil maps.
 """
 function heldout_error(c::BenchCase, x)
     h = heldout(c)
-    x = Array(x)
-    pA = _predict(h.planA, x, c.smaps)
-    yA = reshape(h.kA, size(pA, 1), size(pA, 2), :)
-    WA = reshape(h.wA, :)
-    num = zero(ComplexF64); den = 0.0
-    for I in CartesianIndices(pA)
-        w = WA[I[1]]
-        num += w * conj(pA[I]) * yA[I]
-        den += w * abs2(pA[I])
-    end
-    α = num / den
-    pH = _predict(h.planH, x, c.smaps)
-    yH = reshape(h.kH, size(pH, 1), size(pH, 2), :)
-    WH = reshape(h.wH, :)
-    e = 0.0; r = 0.0
-    for I in CartesianIndices(pH)
-        w = WH[I[1]]
-        e += w * abs2(α * pH[I] - yH[I])
-        r += w * abs2(yH[I])
-    end
-    return sqrt(e / r)
+    return heldout_error(x, c.smaps, (h.kA, h.wA, h.planA), (h.kH, h.wH, h.planH))
 end

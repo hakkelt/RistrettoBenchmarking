@@ -12,7 +12,7 @@
 # iterations, label, already resolved here. The MRIReco process then needs neither Ristretto nor the
 # case catalog. `run_all.jl` starts it after each section, on the same CPUs, never at the same time.
 
-using Serialization: serialize
+using Serialization: serialize, deserialize
 
 """
     CASE_FILE_FORMAT
@@ -89,6 +89,19 @@ mrireco_meta() = (;
     ),
 )
 
+"""
+    mrireco_heldout(c) -> Union{String, Nothing}
+
+The held-out data file of case `c` (`heldout_path` in `_scoring.jl`, written here if missing) when
+`c` is scored by held-out k-space prediction, so the MRIReco process scores it alike; `nothing`
+otherwise.
+"""
+function mrireco_heldout(c::BenchCase)
+    c.id in HELDOUT_CASES || return nothing
+    heldout(c)
+    return heldout_path(c)
+end
+
 function queue_mrireco!(job::NamedTuple)
     push!(MRIRECO_JOBS, job)
     path = joinpath(mrireco_job_dir(), "jobs.jls")
@@ -110,6 +123,7 @@ function queue_mrireco_row!(section, c::BenchCase, method::Symbol, label, xm; λ
         (;
             kind = :row, section, flush = lowercase(replace(section, r"[^A-Za-z0-9]+" => "_")),
             case = case_file(c), method, label, λ = Float64(λ), ρ = something(ρ, CMP_RHO), maxit, runs, image,
+            heldout = mrireco_heldout(c),
         )
     )
 end
@@ -124,9 +138,35 @@ queue_mrireco_race!(c::BenchCase, method::Symbol, target; λ, ρ, ladder) = queu
     (;
         kind = :race, section = "Accuracy race", flush = "accuracy_race", case = case_file(c), method,
         label = METHOD_LABEL[method], λ = Float64(λ), ρ = something(ρ, CMP_RHO), ladder = collect(ladder),
-        target = Float64(target), runs = timed_runs(c),
+        target = Float64(target), runs = timed_runs(c), heldout = mrireco_heldout(c),
     )
 )
+
+const MRIRECO_PROJECT = normpath(joinpath(@__DIR__, "..", "..", "mrireco"))
+const MRIRECO_SCRIPT = joinpath(@__DIR__, "mrireco", "run_section.jl")
+
+"""
+    mrireco_sweep(c, method, points; maxit) -> Vector{Float64}
+
+MRIReco's error on `c` by `method` at each `(λ, ρ)` of `points` (`ρ = nothing` meaning `CMP_RHO`),
+one untimed solve of `maxit` iterations each, for `calibrate_lambda.jl`. All points run in one
+MRIReco process on this process's CPUs and threads; a failed solve scores `NaN`.
+"""
+function mrireco_sweep(c::BenchCase, method::Symbol, points; maxit::Int)
+    dir = mktempdir(mkpath(normpath(joinpath(@__DIR__, "..", "results", "mrireco_jobs"))); cleanup = false)
+    out = joinpath(dir, "sweep.jls")
+    job = (;
+        kind = :sweep, section = "λ calibration", case = case_file(c), method, label = METHOD_LABEL[method],
+        maxit, runs = 1, heldout = mrireco_heldout(c), λ = NaN, ρ = CMP_RHO,
+        points = [(Float64(λ), Float64(something(ρ, CMP_RHO))) for (λ, ρ) in points], out,
+    )
+    jobs = joinpath(dir, "jobs.jls")
+    serialize(jobs, (; meta = mrireco_meta(), jobs = [job]))
+    run(`$(Base.julia_cmd()) --project=$MRIRECO_PROJECT -t $(Threads.nthreads()) $MRIRECO_SCRIPT $jobs`)
+    errors = [e for (_, _, e) in deserialize(out)]
+    rm(dir; recursive = true, force = true)
+    return errors
+end
 
 # A section run on its own, not through `run_all.jl`, leaves its MRIReco rows to be run by hand.
 atexit() do
