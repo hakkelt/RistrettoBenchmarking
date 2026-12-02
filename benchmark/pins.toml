@@ -37,7 +37,7 @@ MRIReco = "0.9.2"
 real_valid_from = "20261117-113000"
 # Rows of these real cases, every section, count from this run timestamp on: the pinned Ristretto
 # builds their coil maps (ESPIRiT) and references, and their λ files are calibrated on those.
-multichannel_valid_from = "20261202-090000"
+multichannel_valid_from = "20261202-210240"
 multichannel_cases = [
     "real_2d_multichannel_cartesian", "real_2d_multichannel_radial", "real_multislice_multichannel_cartesian",
     "real_3d_multichannel_cartesian", "real_cine_multichannel_cartesian",
