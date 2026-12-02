@@ -98,15 +98,35 @@ if [ "$N_DOMAINS" -lt 1 ]; then
     echo "### NUMA topology discovery failed (no domains reported)" >&2
     exit 1
 fi
+# A domain with a core outside the job's CPU set (a core the site reserves for system daemons, say)
+# is left out whole: its tasks would share L3 and memory channels with that core's work.
+declare -A ALLOWED
+for r in $(taskset -cp $$ | sed 's/.*: //; s/,/ /g'); do
+    for ((c = ${r%-*}; c <= ${r#*-}; c++)); do ALLOWED[$c]=1; done
+done
 MAX_THREADS=$(printf '%s\n' "${MATRIX_THREADS[@]}" | sort -n | tail -1)
+USABLE=0
 for d in "${!NUMA_CORES[@]}"; do
+    for c in ${NUMA_CORES[$d]}; do
+        if [ -z "${ALLOWED[$c]:-}" ]; then
+            echo "### domain $d holds CPU $c, which this job may not use: domain left out"
+            NUMA_CORES[d]=""
+            break
+        fi
+    done
+    [ -z "${NUMA_CORES[$d]}" ] && continue
     n=$(wc -w <<<"${NUMA_CORES[$d]}")
     if [ "$n" -lt "$MAX_THREADS" ]; then
         echo "### domain $d only has $n cores (< $MAX_THREADS threads requested), aborting" >&2
         exit 1
     fi
+    USABLE=$((USABLE + 1))
 done
-echo "### discovered $N_DOMAINS NUMA domains, $(wc -w <<<"${NUMA_CORES[0]}") physical cores each"
+if [ "$USABLE" -lt 1 ]; then
+    echo "### no NUMA domain lies wholly inside this job's CPU set, aborting" >&2
+    exit 1
+fi
+echo "### discovered $N_DOMAINS NUMA domains, $USABLE of them usable, $(printf '%s\n' "${NUMA_CORES[@]}" | awk 'NF {print NF; exit}') physical cores each"
 
 # Which L3 each core belongs to (the kernel's shared_cpu_list of its last-level cache, used only as
 # a grouping key) and how much memory each domain has, for --pack.
