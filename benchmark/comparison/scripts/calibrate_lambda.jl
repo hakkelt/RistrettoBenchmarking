@@ -19,8 +19,8 @@
 # scaling. One number cannot mean the same thing to all of them, so each gets the ρ at which it
 # reaches its best NRMSE, and its λ is then picked on that ρ's curve. Both grids grow past an edge
 # that holds a toolkit's best point (`sweep_toolkit`), since one toolkit's optimum can lie far from
-# another's. The grid steps λ by 3-5×, wider than the dip of a sharp curve, so the best λ is then
-# refined by geometric midpoints on its ρ (`REFINE_STEP`) for every toolkit alike.
+# another's. The grids step λ by 3-5× and ρ by 10×, wider than the dip of a sharp curve, so the best
+# point is then refined by geometric midpoints over λ and ρ (`REFINE_STEP`) for every toolkit alike.
 #
 # `--frameworks=` selects the toolkits to (re)calibrate, by case-insensitive substring of their
 # label, `ristretto` included; without it every toolkit runs. MRIReco runs in a process of its own
@@ -192,8 +192,9 @@ regularizer or its operator differently can have its optimum a decade or more aw
 SigPy's radial TV optimum lay above the whole shared grid. So while the best point sits on the
 largest or smallest λ (or ρ) swept, one more grid step is added in that direction for every ρ (or
 every λ), up to `MAX_GRID_EXTENSIONS` times per axis; an optimum still on the edge after that is
-logged. Then the best λ is refined on its ρ: the geometric midpoint towards each neighbour is
-measured while the two lie more than `REFINE_STEP` apart. The curve returned holds every point
+logged. Then the best point is refined over λ and ρ: on each axis the nearest value measured is
+measured at the best point's other coordinate, or the geometric midpoint towards it while the two
+lie more than `REFINE_STEP` apart, until no new point is left. The curve returned holds every point
 measured or known. `known` holds points measured earlier (see [`RESUME`](@ref)), which are not measured again.
 
 `checkpoint(points)` is called with every point measured so far, known ones included, after each new
@@ -225,18 +226,28 @@ function sweep_toolkit(
         return [(λ, ρ, measure(λ, ρ)) for (λ, ρ) in pts]
     end
     curve() = measure_all([(λ, ρ) for ρ in ρs for λ in λs])
-    # Midpoints between the best λ and its neighbours on the best ρ, down to `REFINE_STEP`.
+    # Pattern search around the best point: on each axis (λ, and ρ where the row has one), the
+    # nearest value measured anywhere on the curve is measured at the best point's other coordinate,
+    # or, while the two lie more than `REFINE_STEP` apart, the geometric midpoint between them.
     function refine()
         while true
             fin = [(λ, ρ, e) for ((λ, ρ), e) in nrmse if isfinite(e)]
             isempty(fin) && break
             bλ, bρ, _ = fin[argmin([p[3] for p in fin])]
-            row = sort!(unique(λ for (λ, ρ) in keys(nrmse) if isequal(ρ, bρ)))
-            i = searchsortedfirst(row, bλ)
-            new = [(sqrt(bλ * row[j]), bρ) for j in (i - 1, i + 1)
-                   if checkbounds(Bool, row, j) && max(bλ, row[j]) / min(bλ, row[j]) > REFINE_STEP]
+            λaxis = sort!(unique(first.(keys(nrmse))))
+            ρaxis = bρ === nothing ? Float64[] : sort!(unique(ρ for (_, ρ) in keys(nrmse) if ρ !== nothing))
+            new = Tuple{Float64, Any}[]
+            for (axis, b, at) in ((λaxis, bλ, x -> (x, bρ)), (ρaxis, bρ, x -> (bλ, x)))
+                i = searchsortedfirst(axis, b)
+                for j in (i - 1, i + 1)
+                    checkbounds(Bool, axis, j) || continue
+                    n = axis[j]
+                    p = max(b, n) / min(b, n) > REFINE_STEP ? at(sqrt(b * n)) : at(n)
+                    haskey(nrmse, p) || push!(new, p)
+                end
+            end
             isempty(new) && break
-            measure_all(new)
+            measure_all(unique!(new))
         end
         return sort!([(λ, ρ, e) for ((λ, ρ), e) in nrmse]; by = p -> (something(p[2], 0.0), p[1]))
     end
