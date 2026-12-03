@@ -18,7 +18,7 @@
 # Workers run one per physical core, at most `MAX_WORKERS` (environment, default: one per core) at a
 # time; a line waits for a free core. A job without GPUs runs `cpu` lines only:
 #
-#   sbatch --partition=cpu --exclusive --mem=0 --gres=none --time=03:00:00 \
+#   sbatch --partition=<CPU partition> --exclusive --mem=<a node's memory> --gres=none --time=03:00:00 \
 #       --output=benchmark/results/slurm/%x_%j.txt benchmark/slurm/calibrate_pack.sh lines.txt
 #
 # Calibration measures only errors, never times, so workers may share a node and a GPU.

@@ -54,12 +54,14 @@ multichannel_cases = [
 
 # One entry per machine. `hosts` is a regular expression over the hostname a run file records, or
 # a table of one per backend; `backends` maps each backend to the thread counts a complete result
-# set has.
+# set has. A machine with `complete = true` is expected to run the whole suite: every row a run
+# on it recorded is wanted at every listed thread count, and todo_<machine>.csv lists the gaps.
 [machines.komondor]
 description = "Komondor HPC: 2× AMD EPYC 7763 per CPU node (one 16-core NUMA domain per run); NVIDIA A100 40 GB GPU nodes"
 # CPU rows come from the CPU nodes only: the GPU nodes (x1001…) hold one EPYC 7763 each.
 hosts = { openblas = '^x1000c', cuda = '^x1001c' }
 backends = { openblas = [1, 2, 4, 8, 16], cuda = [1] }
+complete = true
 
 [machines.workstation]
 description = "Workstation: Intel Xeon W-2245 (8 cores, 16 threads), Windows"

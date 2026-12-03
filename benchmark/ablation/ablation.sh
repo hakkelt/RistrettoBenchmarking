@@ -77,9 +77,10 @@ rm -rf "$NOWL"; mkdir -p "$NOWL"
 cp benchmark/comparison/Project.toml benchmark/comparison/Manifest.toml "$NOWL/"
 [ -f benchmark/comparison/LocalPreferences.toml ] && cp benchmark/comparison/LocalPreferences.toml "$NOWL/"
 printf '\n[Ristretto]\nprecompile_workload = false\n' >> "$NOWL/LocalPreferences.toml"
-NOWL_DEPOT="${ABLATION_NOWL_DEPOT:-/project/c_mrrecon/paper-measurements/depot-noworkload}"
+NOWL_DEPOT="${ABLATION_NOWL_DEPOT:-$BENCH_RESULTS/depot-noworkload}"
 mkdir -p "$NOWL_DEPOT"
-BASE_DEPOT="${JULIA_DEPOT_PATH:-/scratch/c_mrrecon/julia_depot:}"
+# Unset, JULIA_DEPOT_PATH leaves a trailing ':' below, which appends Julia's default depots.
+BASE_DEPOT="${JULIA_DEPOT_PATH:-}"
 JULIA_DEPOT_PATH="$NOWL_DEPOT:$BASE_DEPOT" "$JULIA_BIN" --project="$NOWL" -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()' || exit 1
 
 for t in "${TASKS[@]:0:12}"; do

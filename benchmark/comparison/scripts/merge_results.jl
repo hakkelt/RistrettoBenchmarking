@@ -212,11 +212,11 @@ function merge_machine(name, spec)
         (!haskey(newest, k) || r.ts > newest[k].ts) && (newest[k] = r)
         problem(r) === nothing && (!haskey(best, k) || r.ts > best[k].ts) && (best[k] = r)
     end
-    # The cluster's complete set: every (case, method, framework) a current-catalog run recorded on
-    # a backend, at every thread count listed for that backend. Another machine runs a subset; its
-    # set is what it recorded.
+    # A machine marked `complete` in pins.toml needs every (case, method, framework) a
+    # current-catalog run recorded on a backend, at every thread count listed for that backend.
+    # Another machine runs a subset; its set is what it recorded.
     wanted = Set{Any}()
-    if name == "komondor"
+    if get(spec, "complete", false)
         for r in rows
             r.ts >= CATALOG_FROM || continue
             # The pinned Ristretto's encoding operator takes an NFFT tolerance, not a window width

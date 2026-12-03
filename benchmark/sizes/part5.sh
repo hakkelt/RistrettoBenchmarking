@@ -22,7 +22,7 @@ source "$REPO_ROOT/benchmark/slurm/common.sh"
 SIZES=(${PART5_SIZES:-96 128 192 256 320 384 512 255})
 CASE=shepp_logan_2d_8ch_cartesian
 OUT="$REPO_ROOT/benchmark/sizes/results/${SLURM_JOB_ID:-local}"
-DATA="${PART5_DATA:-/project/c_mrrecon/paper-measurements/part5-data}/${SLURM_JOB_ID:-local}"
+DATA="${PART5_DATA:-$BENCH_RESULTS/part5-data}/${SLURM_JOB_ID:-local}"
 mkdir -p "$OUT" "$DATA"
 DOMAINS=($(numactl --hardware | awk '/^node [0-9]+ cpus:/ {print $2}'))
 echo "### node $(hostname), domains ${DOMAINS[*]}, sizes ${SIZES[*]}"
