@@ -10,7 +10,8 @@
 #     GPU) is the pinned one; Ristretto's commit is the pin or one of its equivalents;
 #   - on a real case, its run is not older than [harness].real_valid_from, and on one of
 #     [harness].multichannel_cases not older than [harness].multichannel_valid_from, nor, in a
-#     section that reads the λ files, than [harness].multichannel_lambda_valid_from;
+#     section that reads the λ files, than [harness].multichannel_lambda_valid_from, nor, on a
+#     row whose toolkit runs an ADMM with a calibrated ρ, than [harness].multichannel_rho_valid_from;
 #   - on a BART L1-wavelet row, its run is not older than [harness].bart_wavelet_valid_from;
 #   - on a BART GPU row, its run timed the whole pics call (it records bart_gpu_init_s);
 #   - an accuracy-race row raced to the target the calibration files give today;
@@ -99,12 +100,16 @@ penalty_of(m) = replace(m, r"_pd$" => "")
 const RACE_RE = r"^(.*) \(NRMSE≤([^,]*), (\d+) it\)$"
 const FIXED_RE = r"^(.*) \((\d+) it\)$"
 
-const TARGETS = Dict{String, Any}()
-function race_targets(case_id)
-    return get!(TARGETS, case_id) do
-        p = joinpath(LAMBDA_DIR, "$case_id.json")
-        isfile(p) ? get(JSON.parsefile(p), "race_target", Dict()) : Dict()
-    end
+const CALIBRATIONS = Dict{String, Any}()
+calibration(case_id) = get!(CALIBRATIONS, case_id) do
+    p = joinpath(LAMBDA_DIR, "$case_id.json")
+    isfile(p) ? JSON.parsefile(p) : Dict()
+end
+race_targets(case_id) = get(calibration(case_id), "race_target", Dict())
+"Whether the calibration gives `r`'s toolkit a ρ for its method: the row runs a fixed-penalty ADMM."
+function uses_rho(r)
+    m = get(LABEL_METHOD, first(split(method_key(r.method), r" \((\d+) it\)$")), nothing)
+    return m !== nothing && get(get(get(calibration(r.case_id), "rho", Dict()), m, Dict()), toolkit(r), nothing) isa Real
 end
 "The target `load_race_target` (_methods.jl) gives today; nothing when the case has no calibration."
 function current_target(case_id, method)
@@ -138,6 +143,9 @@ function problem(r)
     r.case_id in PINS["harness"]["multichannel_cases"] && r.category in LAMBDA_SECTIONS &&
         r.ts < PINS["harness"]["multichannel_lambda_valid_from"] &&
         return "regularized before its case's current λ calibration"
+    r.case_id in PINS["harness"]["multichannel_cases"] && r.category in LAMBDA_SECTIONS &&
+        r.ts < PINS["harness"]["multichannel_rho_valid_from"] && uses_rho(r) &&
+        return "ADMM row regularized before its case's current ρ calibration"
     toolkit(r) == "BART" && occursin("Wavelet", r.method) && r.ts < PINS["harness"]["bart_wavelet_valid_from"] &&
         return "BART L1-wavelet with random wavelet shifts"
     same_metric(r) || return "scored by image NRMSE, not held-out error"

@@ -41,6 +41,9 @@ multichannel_valid_from = "20261202-210240"
 # Their rows of the sections that read the λ files (Sparsity, Dynamic, Accuracy race) count from
 # this run timestamp on, the first run with the λ files in the repository.
 multichannel_lambda_valid_from = "20261203-024220"
+# Their rows of those sections that run a fixed-penalty ADMM (the λ file gives the toolkit a ρ for
+# the method) count from this run timestamp on, the first run with ρ refined in the λ files.
+multichannel_rho_valid_from = "20261203-092707"
 # BART's L1-wavelet rows count from this run timestamp on: the first run of `pics -n` (no random
 # wavelet shifts) with λ calibrated for it.
 bart_wavelet_valid_from = "20261203-013128"
