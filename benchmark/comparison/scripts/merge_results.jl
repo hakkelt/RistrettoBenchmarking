@@ -52,7 +52,8 @@ run_of(r) = get(RUNS, r.run_id, Dict{String, Any}())
 function machine_of(r)
     host = get(run_of(r), "hostname", "")
     for (name, m) in PINS["machines"]
-        occursin(Regex(m["hosts"]), host) && return name
+        hosts = m["hosts"] isa AbstractDict ? get(m["hosts"], r.backend, nothing) : m["hosts"]
+        hosts !== nothing && occursin(Regex(hosts), host) && return name
     end
     return nothing
 end
