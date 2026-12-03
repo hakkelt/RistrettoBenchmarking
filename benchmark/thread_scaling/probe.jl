@@ -19,6 +19,11 @@
 #   gc_off            GC disabled during each timed run (collected between runs)
 #   variation_serial  the TV gradient (AbstractOperators' Variation) never threads: its
 #                     threading_threshold is raised to typemax(Int) before anything is built
+#   fftw              the Cartesian FFTs planned by FFTW (MEASURE) instead of FFTL
+#                     (../ablation/fftw_swap.jl), with FFTW's wisdom kept from the warm-up on
+#
+# λ and the ADMM penalty ρ are Ristretto's calibrated ones for the case (results/lambda/), as in the
+# comparison suite's Ristretto row.
 #
 # Categories (first match wins): gc, fft_plan, fft, nfft, blas, alloc, prox (proximal maps),
 # finite_diff (the TV gradient and its adjoint), solver_vec (the solver's own vector updates, no
@@ -83,6 +88,8 @@ FFTW.set_num_threads(NT)
 using Ristretto
 include(joinpath(@__DIR__, "..", "..", "Ristretto", "benchmark", "utils", "bench_utils.jl"))
 using .BenchUtils
+include(joinpath(@__DIR__, "..", "comparison", "scripts", "_lambda_files.jl"))
+include(joinpath(@__DIR__, "..", "ablation", "fftw_swap.jl"))
 
 const PA = Ristretto.ProximalAlgorithms
 VARIANT == "cg_blas_grant" && (PA.CG_BLAS_THREAD_BYTES[] = 8 * 2^20)
@@ -90,13 +97,20 @@ if VARIANT == "variation_serial"
     @eval Ristretto.AbstractOperators.threading_threshold(::Type{<:Ristretto.AbstractOperators.Variation}) = typemax(Int)
 end
 
+VARIANT == "fftw" && use_fftw!()
+
 c = get_case(CASE)
 acq = ristretto_acquisition(c)
-f0 = ristretto_reconstructor(c, METHOD; acq)
+const LAMBDA = something(lambda_from_files((c.id, c.analogue), METHOD, "Ristretto"), default_lambda(c, METHOD))
+const RHO = something(
+    (_lambda_from(joinpath(LAMBDA_DIR, "$id.json"), METHOD, "Ristretto"; table = "rho") for id in unique((c.id, c.analogue)))...,
+    admm_rho(c),
+)
+f0 = ristretto_reconstructor(c, METHOD; acq, λ = LAMBDA, rho = RHO)
 f = if VARIANT == "no_inner_threads"
     method = METHOD
-    reg = method === :cgsense ? () : ristretto_regularizer(c, method, default_lambda(c, method))
-    m = IterativeReconstruction(; regularization = reg, algorithm = ristretto_algorithm(method, default_maxit(method); rho = admm_rho(c)), maxit = default_maxit(method), reltol = 0.0)
+    reg = method === :cgsense ? () : ristretto_regularizer(c, method, LAMBDA)
+    m = IterativeReconstruction(; regularization = reg, algorithm = ristretto_algorithm(method, default_maxit(method); rho = RHO))
     () -> reconstruct(acq, m; verbosity = Silent(), threaded = false)
 elseif VARIANT == "gc_off"
     () -> (GC.enable(false); try f0() finally GC.enable(true) end)
@@ -106,19 +120,19 @@ end
 
 # --- timing, the suite's protocol --------------------------------------------------------------
 gc0 = Base.gc_num()
-t_wall = @elapsed tmin, tmed, img = time_run(f; runs = timed_runs(c))
+t_wall = @elapsed tmin, tmed, img = time_run(f; runs = timed_runs(c), cold_fft = VARIANT != "fftw")
 gcd = Base.GC_Diff(Base.gc_num(), gc0)
 nrmse = BenchUtils.mag_nrmse(img, c.reference)
 
 # one more run, for GC and allocation totals of a single solve
 GC.gc()
-FFTW.forget_wisdom()
+VARIANT == "fftw" || FFTW.forget_wisdom()
 st = @timed f()
 
 # --- profile ------------------------------------------------------------------------------------
 Profile.init(n = 10^8, delay = PROFILE_DELAY)
 Profile.clear()
-FFTW.forget_wisdom()
+VARIANT == "fftw" || FFTW.forget_wisdom()
 t_prof = @elapsed @profile f()
 data = Profile.fetch(; include_meta = true)
 
@@ -126,7 +140,7 @@ const CATEGORIES = [
     # (name, predicate over the frames of one sample), first match wins
     "gc" => fr -> any(s -> occursin(r"jl_gc_collect|gc_collect|jl_gc_mark|gc_sweep|_jl_gc_collect|gc_mark_loop", s.func_s), fr),
     "fft_plan" => fr -> any(s -> occursin(r"fftwf?_plan|plan_fft|plan_bfft|plan_ifft|_plan_|cFFTWPlan", s.func_s) , fr),
-    "fft" => fr -> any(s -> occursin(r"fftwf?_execute|unsafe_execute!|spawnloop", s.func_s), fr),
+    "fft" => fr -> any(s -> occursin(r"fftwf?_execute|unsafe_execute!|spawnloop", s.func_s) || occursin("/FFTL/", s.file_s), fr),
     "nfft" => fr -> any(s -> occursin("NFFT", s.file_s), fr),
     "blas" => fr -> any(s -> occursin(r"libopenblas|libmkl", s.file_s) || occursin(r"^(c|z|s|d)(axpy|dot|scal|nrm2|copy)|_k$|axpy!|dotc|BLAS\.", s.func_s), fr),
     "alloc" => fr -> any(s -> occursin(r"jl_gc_alloc|jl_alloc_genericmemory|jl_alloc_array|_new_genericmemory|ijl_gc_|malloc|calloc|memset|__memset|jl_gc_pool_alloc|jl_gc_big_alloc", s.func_s), fr),
@@ -231,7 +245,7 @@ end
 subtree = Dict(p => subtree_split(p) for p in ("AbstractOperators", "ProximalOperators", "ProximalAlgorithms", "StructuredOptimization", "OperatorCore", "NFFT"))
 
 res = Dict(
-    "case" => CASE, "method" => string(METHOD), "variant" => VARIANT, "threads" => NT,
+    "case" => CASE, "method" => string(METHOD), "variant" => VARIANT, "lambda" => LAMBDA, "rho" => RHO, "threads" => NT,
     "time_min_s" => tmin, "time_median_s" => tmed, "nrmse" => nrmse,
     "single_run" => Dict("time_s" => st.time, "gc_s" => st.gctime, "bytes" => st.bytes, "compile_s" => st.compile_time),
     "profile" => Dict("wall_s" => t_prof, "delay_s" => PROFILE_DELAY, "samples" => nsamp,

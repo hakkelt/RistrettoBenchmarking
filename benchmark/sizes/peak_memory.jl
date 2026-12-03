@@ -34,7 +34,7 @@ const JL = `$JULIA --startup-file=no --project=$PROJECT -t $THREADS`
 function solve_cmd(name, m)
     args = [DATADIR, m, "1", string(NX), string(NY), string(NC), string(MAXIT[m]), string(λ(name, m))]
     name == "BART" && return m == "wavelet" ?
-        `$BART pics -S -w 1 -e -i $(MAXIT[m]) -R W:3:0:$(λ("BART", m)) ksp sens out_$m` :
+        `$BART pics -S -w 1 -e -n -i $(MAXIT[m]) -R W:3:0:$(λ("BART", m)) ksp sens out_$m` :
         `$BART pics -S -w 1 -i $(MAXIT[m]) ksp sens out_$m`
     script = joinpath(
         STARTUP, Dict(

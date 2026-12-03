@@ -47,3 +47,23 @@ export TMPDIR=/dev/shm
 
 BENCH_RESULTS="$REPO_ROOT/benchmark/results"
 mkdir -p "$BENCH_RESULTS/slurm"
+
+# The NUMA domains (numactl's node numbers) whose CPUs all lie in this process's CPU set, one per
+# line. A domain with a CPU outside it (a core the site reserves for system daemons, say) is left
+# out whole, with a note on stderr: work bound there would share L3 and memory channels with that
+# core's load.
+usable_numa_domains() {
+    local allowed=" " r c node d label cpus
+    for r in $(taskset -cp $$ | sed 's/.*: //; s/,/ /g'); do
+        for ((c = ${r%-*}; c <= ${r#*-}; c++)); do allowed+="$c "; done
+    done
+    numactl --hardware | grep -E '^node [0-9]+ cpus:' | while read -r node d label cpus; do
+        for c in $cpus; do
+            if [[ "$allowed" != *" $c "* ]]; then
+                echo "### domain $d holds CPU $c, which this job may not use: domain left out" >&2
+                continue 2
+            fi
+        done
+        echo "$d"
+    done
+}

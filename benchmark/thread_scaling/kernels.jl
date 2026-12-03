@@ -4,10 +4,13 @@
 #   - one batched 3D FFT of all 8 coils, FFTW threads = nthreads (MEASURE plan)
 #   - the same 8 FFTs as 8 single-threaded 3D plans run concurrently, one per task (a loop over
 #     coils, as BART structures it)
+#   - both FFT layouts again with FFTL, the FFT Ristretto's operators run
 #   - CG's level-1 updates on a 128³×8 vector: axpy! and dot, serial and threaded BLAS
 #
 #   julia --project=benchmark/comparison -t N benchmark/thread_scaling/kernels.jl --out=x.json
 using LinearAlgebra, FFTW, ThreadPinning, JSON, Dates, Statistics
+using Ristretto: FFTWOperators
+const FFTL = FFTWOperators.FFTL
 const ARGD = Dict(split(a[3:end], "="; limit = 2)[1] => split(a, "="; limit = 2)[2] for a in ARGS if startswith(a, "--") && occursin("=", a))
 const NT = Threads.nthreads()
 let m = match(r"Cpus_allowed_list:\s*(\S+)", read("/proc/self/status", String)), allowed = Int[]
@@ -52,6 +55,18 @@ res["fft_percoil_tasks_ms"] = 1000 * best(() -> begin
     end
 end)
 res["fft_percoil_serial_ms"] = 1000 * best(() -> foreach(k -> ps[k] * ys[k], 1:nc))
+
+pl = FFTL.plan_fft!(y, 1:3; threads = NT)
+copyto!(y, x)
+res["fftl_batched_ms"] = 1000 * best(() -> pl * y)
+# An FFTL plan owns its work buffers: one plan per task.
+pls = [FFTL.plan_fft!(ys[k], 1:3; threads = 1) for k in 1:nc]
+res["fftl_percoil_tasks_ms"] = 1000 * best(() -> begin
+    Threads.@threads :dynamic for k in 1:nc
+        pls[k] * ys[k]
+    end
+end)
+res["fftl_percoil_serial_ms"] = 1000 * best(() -> foreach(k -> pls[k] * ys[k], 1:nc))
 
 v, w = vec(x), vec(y)
 for (lab, nb) in (("blas1", 1), ("blasN", NT))

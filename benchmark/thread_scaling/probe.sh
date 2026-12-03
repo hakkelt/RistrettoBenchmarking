@@ -3,7 +3,8 @@
 # (ADMM) at 1, 4 and 16 threads on one NUMA domain, the one-change variants at 16 threads, the same
 # at 4 and 16 threads spread over four domains, and kernels.jl at 1, 4 and 16 threads. One run at
 # a time on an exclusive node; every run except the spread ones is bound with numactl to the cores
-# and memory of NUMA domain $DOMAIN.
+# and memory of NUMA domain $DOMAIN (default: the first domain wholly inside the job's CPU set), the
+# spread ones to the first four such domains.
 #
 #   benchmark/slurm/submit.sh --production --time=02:00:00 benchmark/thread_scaling/probe.sh
 #
@@ -18,7 +19,9 @@ source "$REPO_ROOT/benchmark/slurm/common.sh"
 
 OUT="benchmark/thread_scaling/results/${SLURM_JOB_ID:-local}"
 mkdir -p "$OUT"
-DOMAIN="${DOMAIN:-1}"
+DOMAIN="${DOMAIN:-$(usable_numa_domains | head -1)}"
+SPREAD="$(usable_numa_domains | head -4 | paste -sd,)"
+[ -n "$DOMAIN" ] && [ "$(tr ',' '\n' <<<"$SPREAD" | wc -l)" -eq 4 ] || { echo "### fewer than four NUMA domains lie wholly inside this job's CPU set" >&2; exit 1; }
 CASE=shepp_logan_3d_8ch_cartesian
 lscpu > "$OUT/lscpu.txt"
 numactl --hardware > "$OUT/numactl_hardware.txt"
@@ -29,7 +32,7 @@ local_run() { # threads, args...
 }
 spread_run() { # threads, args...
     local t=$1; shift
-    PROBE_SPREAD=1 numactl --cpunodebind=0,1,2,3 --interleave=0,1,2,3 "$JULIA_BIN" --project=benchmark/comparison -t "$t" "$@"
+    PROBE_SPREAD=1 numactl --cpunodebind="$SPREAD" --interleave="$SPREAD" "$JULIA_BIN" --project=benchmark/comparison -t "$t" "$@"
 }
 
 "$JULIA_BIN" --project=benchmark/comparison -e 'using Pkg; Pkg.instantiate(); using Ristretto' || exit 1
@@ -62,7 +65,7 @@ for m in cgsense tv; do
     for t in 1 4 16; do
         local_run "$t" benchmark/thread_scaling/probe.jl --case=$CASE --method=$m --out="$OUT/${m}_${t}t_default.json"
     done
-    for v in cg_blas_grant gc_off; do
+    for v in cg_blas_grant gc_off fftw; do
         local_run 16 benchmark/thread_scaling/probe.jl --case=$CASE --method=$m --variant=$v --out="$OUT/${m}_16t_${v}.json"
     done
     for t in 4 16; do

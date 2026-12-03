@@ -18,7 +18,8 @@ export OPENBLAS_NUM_THREADS=1
 
 OUT="$REPO_ROOT/benchmark/ablation/results/${SLURM_JOB_ID:-local}"
 mkdir -p "$OUT"
-DOMAINS=($(numactl --hardware | awk '/^node [0-9]+ cpus:/ {print $2}'))
+mapfile -t DOMAINS < <(usable_numa_domains)
+[ "${#DOMAINS[@]}" -gt 0 ] || { echo "### no NUMA domain lies wholly inside this job's CPU set" >&2; exit 1; }
 echo "### node $(hostname), domains ${DOMAINS[*]}"
 lscpu > "$OUT/lscpu.txt"; numactl --hardware > "$OUT/numactl_hardware.txt"
 
@@ -40,6 +41,14 @@ TASKS=(
     "shepp_logan_2d_8ch_cartesian wavelet 8"
     "shepp_logan_multislice_8ch_cartesian tv 1 --reltol=1e-3 --maxit=100"
     "shepp_logan_multislice_8ch_cartesian tv 8 --reltol=1e-3 --maxit=100"
+    "real_multislice_multichannel_cartesian tv 1"
+    "real_multislice_multichannel_cartesian tv 8"
+    "real_2d_multichannel_radial tv 1"
+    "real_2d_multichannel_radial tv 8"
+    "real_3d_multichannel_cartesian tv 1"
+    "real_3d_multichannel_cartesian tv 8"
+    "real_cine_multichannel_cartesian lowrank 1"
+    "real_cine_multichannel_cartesian lowrank 8"
 )
 
 # One slot per NUMA domain; a task waits for a free domain.

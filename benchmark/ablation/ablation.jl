@@ -15,9 +15,13 @@
 #   no_fusion           AbstractOperators.POINTWISE_FUSION[] = false
 #   no_inner_threading  slices run in parallel, each serial (MultiThreadingExecutor) where the
 #                       case splits into several tasks; threaded = false where it is one task
-#   fft_estimate        fft_planning = :estimate
-#   fft_measure         fft_planning = :measure
+#   fftw                the Cartesian FFTs planned by FFTW (MEASURE) instead of FFTL (fftw_swap.jl),
+#                       timed with FFTW's wisdom kept from the warm-up on (`cold_fft = false`)
+# The FFTW variant runs last: its methods replace FFTL's plans for the rest of the process.
 # Variants with no switch in Ristretto are recorded with status "no_switch" (see NO_SWITCH).
+#
+# λ and the ADMM penalty ρ are Ristretto's calibrated ones for the case (results/lambda/), as in the
+# comparison suite's Ristretto row.
 
 const ARGD = Dict(split(a[3:end], "="; limit = 2)[1] => (occursin("=", a) ? split(a, "="; limit = 2)[2] : "1") for a in ARGS if startswith(a, "--"))
 const CASE = ARGD["case"]
@@ -52,21 +56,30 @@ FFTW.set_num_threads(NT)
 using Ristretto
 include(joinpath(@__DIR__, "..", "..", "Ristretto", "benchmark", "utils", "bench_utils.jl"))
 using .BenchUtils
+include(joinpath(@__DIR__, "..", "comparison", "scripts", "_lambda_files.jl"))
 
 const AO = Ristretto.AbstractOperators
 
 const NO_SWITCH = Dict(
-    "fftshift" => "fftshift instead of sign alternation: no switch; the shift is replaced by a sign alternation or phase ramp whenever it sits next to a DFT",
+    "fftshift" => "fftshift instead of sign alternation: no switch; the encoding operators put a sign alternation next to each DFT",
     "no_toeplitz" => "no switch: NFFTOperators.has_optimized_normalop(::NFFTOp) is fixed to true",
-    "nfft_library_default" => "no switch: reconstruct does not forward m/sigma/precompute to the NFFT (get_fourier_operator takes them; DEFAULT_NFFT_M/SIGMA/PRECOMPUTE are constants)",
-    "blas_free" => "no switch: every iterative solve runs under with_serial_blas (only CG takes BLAS threads back, via ProximalAlgorithms.CG_BLAS_THREAD_BYTES; see Part 3)",
 )
+
+include(joinpath(@__DIR__, "fftw_swap.jl"))
 
 c = get_case(CASE)
 acq = ristretto_acquisition(c)
 maxit = MAXIT_ARG === nothing ? default_maxit(METHOD) : parse(Int, MAXIT_ARG)
-reg = METHOD === :cgsense ? () : ristretto_regularizer(c, METHOD, default_lambda(c, METHOD))
-m = IterativeReconstruction(; regularization = reg, algorithm = ristretto_algorithm(METHOD, maxit; rho = admm_rho(c)), maxit, reltol = RELTOL)
+const LAMBDA = something(lambda_from_files((c.id, c.analogue), METHOD, "Ristretto"), default_lambda(c, METHOD))
+const RHO = something(
+    (_lambda_from(joinpath(LAMBDA_DIR, "$id.json"), METHOD, "Ristretto"; table = "rho") for id in unique((c.id, c.analogue)))...,
+    admm_rho(c),
+)
+reg = METHOD === :cgsense ? () : ristretto_regularizer(c, METHOD, LAMBDA)
+# `--reltol` stops the ADMM early; the suite's rows run a fixed iteration count (tol = 0).
+alg = RELTOL > 0 ? Ristretto.ADMM(; rho = RHO, maxit, tol = RELTOL, cg_tol = 0.0, cg_maxit = BenchUtils.CG_ITERATIONS) :
+    ristretto_algorithm(METHOD, maxit; rho = RHO)
+m = IterativeReconstruction(; regularization = reg, algorithm = alg)
 
 # Whether the default configuration splits this case into more than one task.
 const NTASKS = let plan = Ristretto.get_task_splitting_plan(acq, m, Ristretto.resolve_config(ReconstructionConfig(), acq, m))
@@ -74,14 +87,16 @@ const NTASKS = let plan = Ristretto.get_task_splitting_plan(acq, m, Ristretto.re
 end
 
 solver(; kw...) = () -> reconstruct(acq, m; verbosity = Silent(), kw...)
+# The variant loop runs in the world it started in; FFTL methods that use_fftw! defines inside it are
+# reached only through invokelatest.
+latest_solver() = () -> Base.invokelatest(reconstruct, acq, m; verbosity = Silent())
 
 variants = [
     "default" => (solver(), () -> nothing, () -> nothing),
     "no_task_splitting" => (solver(; disable_task_splitting = true), () -> nothing, () -> nothing),
     "no_fusion" => (solver(), () -> (AO.POINTWISE_FUSION[] = false), () -> (AO.POINTWISE_FUSION[] = true)),
     "no_inner_threading" => (NTASKS > 1 ? solver(; task_executor = Ristretto.MultiThreadingExecutor()) : solver(; threaded = false), () -> nothing, () -> nothing),
-    "fft_estimate" => (solver(; fft_planning = :estimate), () -> nothing, () -> nothing),
-    "fft_measure" => (solver(; fft_planning = :measure), () -> nothing, () -> nothing),
+    "fftw" => (latest_solver(), use_fftw!, () -> nothing),
 ]
 
 rows = Any[]
@@ -90,7 +105,7 @@ for (name, (f, on, off)) in variants
     row = Dict{String, Any}("variant" => name)
     try
         on()
-        tmin, tmed, img = time_run(f; runs = timed_runs(c))
+        tmin, tmed, img = time_run(f; runs = timed_runs(c), cold_fft = name != "fftw")
         img = Array(img)
         name == "default" && (global ref_img = img)
         row["status"] = "ok"
@@ -98,6 +113,7 @@ for (name, (f, on, off)) in variants
         row["time_median_s"] = tmed
         row["nrmse_gt"] = BenchUtils.mag_nrmse(img, c.reference)
         row["nrmse_vs_default"] = BenchUtils.mag_nrmse(img, ref_img)
+        name == "fftw" && (row["dft_plan"] = string(nameof(typeof(Base.invokelatest(Ristretto.FFTWOperators.DFT, zeros(ComplexF32, 8, 8)).A))))
     catch e
         row["status"] = "error"
         row["error"] = first(sprint(showerror, e), 2000)
@@ -120,7 +136,7 @@ catch
 end
 rdir = normpath(joinpath(@__DIR__, "..", "..", "Ristretto"))
 meta = Dict(
-    "case" => CASE, "method" => String(METHOD), "maxit" => maxit, "reltol" => RELTOL, "tasks" => NTASKS,
+    "case" => CASE, "method" => String(METHOD), "lambda" => LAMBDA, "rho" => RHO, "maxit" => maxit, "reltol" => RELTOL, "tasks" => NTASKS,
     "threads" => NT, "cpus" => CPUS, "host" => gethostname(), "node_class" => BenchUtils.node_class(),
     "slurm_job" => get(ENV, "SLURM_JOB_ID", ""), "numactl" => (
         try

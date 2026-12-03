@@ -15,7 +15,7 @@ datadir=$1 method=$2 nwarm=$3 maxit=$7 lambda=$8
 bart=${RISTRETTO_BENCH_BART_OPENBLAS:?RISTRETTO_BENCH_BART_OPENBLAS is not set}
 cd "$datadir"
 case "$method" in
-    wavelet) args=(-S -w 1 -e -i "$maxit" -R "W:3:0:$lambda") ;;
+    wavelet) args=(-S -w 1 -e -n -i "$maxit" -R "W:3:0:$lambda") ;;
     cgsense) args=(-S -w 1 -i "$maxit") ;;
     *) echo "solve_bart.sh: no method $method" >&2; exit 1 ;;
 esac

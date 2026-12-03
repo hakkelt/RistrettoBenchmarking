@@ -24,7 +24,8 @@ CASE=shepp_logan_2d_8ch_cartesian
 OUT="$REPO_ROOT/benchmark/sizes/results/${SLURM_JOB_ID:-local}"
 DATA="${PART5_DATA:-$BENCH_RESULTS/part5-data}/${SLURM_JOB_ID:-local}"
 mkdir -p "$OUT" "$DATA"
-DOMAINS=($(numactl --hardware | awk '/^node [0-9]+ cpus:/ {print $2}'))
+mapfile -t DOMAINS < <(usable_numa_domains)
+[ "${#DOMAINS[@]}" -gt 0 ] || { echo "### no NUMA domain lies wholly inside this job's CPU set" >&2; exit 1; }
 echo "### node $(hostname), domains ${DOMAINS[*]}, sizes ${SIZES[*]}"
 lscpu > "$OUT/lscpu.txt"; numactl --hardware > "$OUT/numactl_hardware.txt"
 
