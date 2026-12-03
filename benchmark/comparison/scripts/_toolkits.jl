@@ -16,6 +16,11 @@ include(joinpath(@__DIR__, "_mrireco_jobs.jl"))
 #     at full depth, SigPy `db4`, BART `WAVELET_DAU2` at full depth. Aligning SigPy to `db2` moved
 #     its converged NRMSE from 0.0083 to 0.0062, and putting Ristretto on full depth moved it from
 #     0.0059 to 0.0061 — after which Ristretto / MRIReco / SigPy agree to 1.5%.
+#   * **Wavelet cycle spinning.** BART's `pics` shifts the image by a random offset before each
+#     wavelet threshold unless given `-n`, which makes its L1-wavelet a different, nearly
+#     shift-invariant regularizer: its best NRMSE on the 3D case is 0.158 with the shifts and 0.200
+#     without, where Ristretto, SigPy and MRpro reach 0.18–0.21. No other toolkit here shifts, so
+#     `bart_cmd` passes `-n`.
 #   * **TV splitting** — see `mrireco`.
 const CMP_WAVELET_LEVELS = BenchUtils.WAVELET_LEVELS
 const CMP_WAVELET_NAME = get(ENV, "CMP_WAVELET_NAME", "db2")
@@ -741,7 +746,7 @@ function bart_cmd(
     # over the axes of its flags; one term per axis leaves a size-1 gradient axis, whose joint
     # threshold is the plain L1 of that axis' differences.
     m === :atv && return "pics -S -w 1 $admm " * join(("-R T:$(1 << (d - 1)):0:$λ" for d in 1:(c.family === :volume ? 3 : 2)), " ")
-    m === :wavelet && return "pics -S -w 1 -e -i $maxit -R W:$sp:0:$λ"
+    m === :wavelet && return "pics -S -w 1 -e -n -i $maxit -R W:$sp:0:$λ"
     m === :tgv && return "pics -S -w 1 $admm -R G:3:0:$λ"
     m === :lowrank && return "pics -S -w 1 -m $admm -n -b $(maximum(c.image_size)) -R L:3:3:$λ"
     m === :llr && return "pics -S -w 1 -m $admm -n -b 8 -R L:3:3:$λ"
