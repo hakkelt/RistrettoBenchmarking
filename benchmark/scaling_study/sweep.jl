@@ -1,6 +1,7 @@
 # λ sweeps on controlled 2D variants of the synthetic cases, for comparing data-scaling rules.
 #
 #   julia --project=benchmark/comparison -t N benchmark/scaling_study/sweep.jl [--out=<file.jsonl>] [--only=<substring>]
+#   julia --project=benchmark/comparison benchmark/scaling_study/sweep.jl --rescale [--out=<file.jsonl>]
 #
 # Each configuration varies one factor of a base problem (n = 128, 8 coils, R = 4 Cartesian or
 # n/2 radial spokes, 30 dB SNR) for three ground truths: the Shepp-Logan phantom, one frame of the
@@ -134,6 +135,22 @@ function sweep(c, acq, method)
     return [[10.0^L, pts[L]] for L in Ls]
 end
 
+# Recompute the scale factors of the rows of `file` in place, without new solves.
+function rescale(file)
+    rows = [JSON.parse(l) for l in eachline(file) if !isempty(strip(l))]
+    for cfg in configs()
+        c = make_case(; cfg...)
+        scales = probe_scales(ristretto_acquisition(c))
+        scales["noise_k"] = kspace_noise(c)
+        foreach(r -> r["id"] == c.id && (r["scales"] = scales), rows)
+    end
+    all(r -> haskey(r["scales"], "adj_gain"), rows) || error("rows of $file without a configuration of `configs()`")
+    open(io -> foreach(r -> println(io, JSON.json(r)), rows), file * ".tmp", "w")
+    mv(file * ".tmp", file; force = true)
+    return length(rows)
+end
+
+haskey(ARGD, "rescale") && (rescale(OUT); exit())
 mkpath(dirname(OUT))
 done = Set{String}()
 isfile(OUT) && for l in eachline(OUT)
@@ -144,6 +161,7 @@ for cfg in configs()
     occursin(ONLY, c.id) || continue
     acq = ristretto_acquisition(c)
     scales = probe_scales(acq)
+    scales["noise_k"] = kspace_noise(c)
     for method in METHODS
         key = c.id * "/" * String(method)
         key in done && continue

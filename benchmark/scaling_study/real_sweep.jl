@@ -3,6 +3,7 @@
 #
 #   julia --project=benchmark/comparison -t N benchmark/scaling_study/real_sweep.jl --prepare [--only=<name>]
 #   julia --project=benchmark/comparison -t N benchmark/scaling_study/real_sweep.jl --only=<name> [--out=<file.jsonl>]
+#   julia --project=benchmark/comparison benchmark/scaling_study/real_sweep.jl --rescale --out=<file.jsonl>
 #
 # `--prepare` loads (and downloads) each dataset of `DATASETS`, estimates its ESPIRiT maps and stores
 # the slice under `work_dir()/scaling_study`, so the sweeps need neither the network nor the raw files.
@@ -11,13 +12,16 @@
 # Gaussian noise to the measured k-space before undersampling (`snr` in dB against the k-space RMS),
 # and for square images resample the coil images onto golden-angle radial spokes (`spokes`, with
 # `ro` readout samples per image width). The fastMRI breast series is measured radial; its
-# configurations keep the first `spokes` of its 288 spokes.
+# configurations keep the first `spokes` of its 288 spokes. The Mediso preclinical series (single
+# receiver, golden-angle radial, one slice repeated many times; mediso_dump.jl extracts them) keep the
+# first `spokes` of their last repetition; the other repetitions after the first, a steady-state
+# transient, form the independent reference.
 #
 # Each solve is scored against every reference of the dataset, as magnitude NRMSE over the
 # foreground (`fg`) and over the whole image (`all`):
 # - `self`: the fully sampled reconstruction of the same acquisition. Its noise is the noise of the
 #   retained samples, so it rewards fitting that noise.
-# - `indep`: for M4RAW, the mean of the subject's other repetitions of the same contrast, whose
+# - `indep`: for M4RAW and Mediso, the mean of the other repetitions of the same acquisition, whose
 #   noise is independent of the undersampled data. `floor` records the squared NRMSE between the
 #   two references, an estimate of the error no reconstruction can remove.
 # The coarse grid and the refinement follow the first metric of `metric_names`; every metric's
@@ -57,7 +61,47 @@ const DATASETS = [
     (name = "ocmr_cine_1.5T", source = "OCMR", layout = :cine, id = "fs_0001_1_5T", others = String[]);
     (name = "ocmr_cine_0.55T", source = "OCMR", layout = :cine, id = "fs_0152_0_55T", others = String[]);
     (name = "fastmri_breast_radial", source = "FASTMRI", layout = :breast, id = "fastMRI_breast_IDS_001_010/fastMRI_breast_006_2", others = String[]);
+    (name = "mediso_8087_7T_phantom", source = "MEDISO", layout = :mediso, id = "8087", others = String[]);
+    (name = "mediso_7897_3T_phantom", source = "MEDISO", layout = :mediso, id = "7897", others = String[]);
+    (name = "mediso_4515_7T_mouse", source = "MEDISO", layout = :mediso, id = "4515", others = String[]);
+    (name = "mediso_8065_7T_abdomen", source = "MEDISO", layout = :mediso, id = "8065", others = String[]);
 ]
+
+# Slice of a multi-slice Mediso series used by `prepare`.
+const MEDISO_SLICE = Dict("4515" => 3)
+
+# Readout shift (in samples) of every spoke of `k` (sample, spoke, repetition): the parabolic peak of
+# the repetition-averaged magnitude, fitted by a cos²θ + b sin²θ + c sinθ cosθ over the spoke angles θ.
+function echo_shifts(k, dirs)
+    nr = size(k, 1)
+    m = dropdims(sum(abs, k; dims = 3); dims = 3)
+    pk = map(axes(m, 2)) do j
+        i = clamp(argmax(view(m, :, j)), 2, nr - 1)
+        a, b, c = m[i - 1, j], m[i, j], m[i + 1, j]
+        i + (a - c) / (2 * (a - 2b + c)) - (nr ÷ 2 + 1)
+    end
+    θ = atan.(dirs[2, :], dirs[1, :])
+    X = hcat(cos.(θ) .^ 2, sin.(θ) .^ 2, sin.(θ) .* cos.(θ))
+    return X * (X \ pk)
+end
+
+# Mediso series: (sample, spoke, 1) k-space of the last repetition, the trajectory corrected by the
+# echo shifts, and the phase-aligned mean of the repetitions between the first and the last.
+function mediso_slice(id)
+    raw = deserialize(joinpath(STUDY_DIR, "mediso_raw", id * ".jls"))
+    k = raw.k[:, :, get(MEDISO_SLICE, id, 1), 2:end, 1]
+    nr, nsp, nrep = size(k)
+    c = (nr ÷ 2 - 8):(nr ÷ 2 + 8)
+    for r in 1:nrep
+        k[:, :, r] .*= cis(-Float32(angle(sum(k[c, :, r] .* conj.(k[c, :, nrep])))))
+    end
+    δ = echo_shifts(k, raw.dirs)
+    s = (-(nr ÷ 2)):(nr - nr ÷ 2 - 1)
+    traj = Float32[clamp((s[i] - δ[j]) * raw.dirs[d, j] / nr, -0.5, prevfloat(0.5)) for d in 1:2, i in 1:nr, j in 1:nsp]
+    n = Int(raw.params["USER_MATRIX_DIMENSION_1D"])
+    return (; target = k[:, :, nrep], others = dropdims(sum(k[:, :, 1:(nrep - 1)]; dims = 3); dims = 3) ./ (nrep - 1),
+        nothers = nrep - 1, traj, n, B0 = Float64(raw.params["MAGNETIC_FIELD_STRENGTH"]), label = "Mediso $(raw.folder)/$id")
+end
 
 function load_raw(source, id)
     M = BU._mritestdata()
@@ -77,7 +121,8 @@ function slice_kspace(raw, layout)
     throw(ArgumentError("unknown layout $layout"))
 end
 
-# Pixels of the object: the reference magnitude, box-smoothed over 5 × 5, above a tenth of its 99th
+# Pixels of the object (from the self reference, or for Mediso the far less noisy independent one):
+# the reference magnitude, box-smoothed over 5 × 5, above a tenth of its 99th
 # percentile.
 function foreground(ref)
     a = abs.(ref)
@@ -88,6 +133,19 @@ end
 function prepare(ds)
     path = joinpath(STUDY_DIR, ds.name * ".jls")
     isfile(path) && return deserialize(path)
+    if ds.layout === :mediso
+        m = mediso_slice(ds.id)
+        fac = Float32(sqrt(length(m.target)) / norm(m.target))
+        k = reshape(m.target .* fac, size(m.target)..., 1)
+        maps = ones(ComplexF32, m.n, m.n, 1)
+        refs = Dict{String, Matrix{ComplexF32}}("self" => BU._cgsense_reference(k, m.traj, maps, (m.n, m.n))[:, :],
+            "indep" => BU._cgsense_reference(reshape(m.others .* fac, size(k)), m.traj, maps, (m.n, m.n))[:, :])
+        p = (; ds.name, label = m.label, B0 = m.B0, layout = ds.layout, k, traj = m.traj, maps, refs,
+            fg = foreground(refs["indep"]), nothers = m.nothers)
+        mkpath(STUDY_DIR)
+        serialize(path, p)
+        return p
+    end
     raw = load_raw(ds.source, ds.id)
     label = ds.source * ":" * ds.id
     B0 = get(raw.params, "systemFieldStrength_T", NaN)
@@ -115,6 +173,8 @@ function prepare(ds)
 end
 
 function configs(p)
+    p.layout === :mediso && return vcat(NamedTuple[(; spokes) for spokes in (32, 48, 64, 96, 128, 201)],
+        NamedTuple[(; spokes = 64, snr) for snr in (25.0, 15.0)])
     p.layout === :breast && return [(; spokes) for spokes in (48, 64, 96, 128, 192)]
     out = NamedTuple[(; R = 4.0)]
     append!(out, [(; R) for R in (2.0, 3.0, 6.0, 8.0)])
@@ -128,6 +188,14 @@ end
 
 function make_case(p, cfg; seed = 1)
     id = p.name * "_" * join(("$k$v" for (k, v) in pairs(cfg)), "_")
+    if p.layout === :mediso
+        sel = 1:cfg.spokes
+        t = p.traj[:, :, sel]
+        k = haskey(cfg, :snr) ? BU.add_noise(p.k; snr_db = cfg.snr, seed) : p.k
+        return BenchCase(; id, family = :single_slice, trajectory = :noncartesian, reference = p.refs["self"],
+            smaps = p.maps, kspace = k[:, sel, :], traj = t, dcf = BU.ramp_dcf(t), image_size = size(p.refs["self"]),
+            real = true, source = p.label)
+    end
     if p.layout === :breast
         sel = 1:cfg.spokes
         t = p.traj[:, :, sel]
@@ -192,6 +260,25 @@ function sweep(c, acq, method, p)
     return Dict(metric => [[10.0^L, pts[L][metric]] for L in Ls] for metric in metric_names(p))
 end
 
+# Recompute the scale factors of the rows of `file` in place, without new solves.
+function rescale(file)
+    rows = [JSON.parse(l) for l in eachline(file) if !isempty(strip(l))]
+    for ds in filter(ds -> any(r -> r["dataset"] == ds.name, rows), DATASETS)
+        p = prepare(ds)
+        for cfg in configs(p)
+            c = make_case(p, cfg)
+            scales = probe_scales(ristretto_acquisition(c))
+            scales["coils"] = BU.ncoils(c)
+            scales["noise_k"] = kspace_noise(c)
+            foreach(r -> r["id"] == c.id && (r["scales"] = scales), rows)
+        end
+    end
+    all(r -> haskey(r["scales"], "adj_gain"), rows) || error("rows of $file without a configuration of `DATASETS`")
+    open(io -> foreach(r -> println(io, JSON.json(r)), rows), file * ".tmp", "w")
+    mv(file * ".tmp", file; force = true)
+    return length(rows)
+end
+
 const PREPARE = haskey(ARGD, "prepare")
 selected = filter(ds -> occursin(ONLY, ds.name), DATASETS)
 if PREPARE
@@ -199,6 +286,8 @@ if PREPARE
         t = @elapsed p = prepare(ds)
         @info "prepared $(ds.name): k $(size(p.k)), refs $(collect(keys(p.refs))), $(round(t; digits = 1)) s"
     end
+elseif haskey(ARGD, "rescale")
+    rescale(OUT)
 else
     mkpath(dirname(OUT))
     done = Set{String}()
@@ -213,6 +302,7 @@ else
             acq = ristretto_acquisition(c)
             scales = probe_scales(acq)
             scales["coils"] = BU.ncoils(c)
+            scales["noise_k"] = kspace_noise(c)
             for method in METHODS
                 key = c.id * "/" * String(method)
                 key in done && continue

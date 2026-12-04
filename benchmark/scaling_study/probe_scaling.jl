@@ -31,13 +31,57 @@ function noise_nonzero(x)
     return median(parts) / 0.6745
 end
 
+# Noise level that `A'` gives to white k-space noise of unit standard deviation per real component:
+# Donoho's MAD estimate over the nonzero voxels of `A' w`. Times `kspace_noise`, the noise level of
+# the adjoint image in the units of `x₀`, for any trajectory and operator normalization.
+function adjoint_gain(A, acq)
+    k = acq.kspace_data
+    rng = MersenneTwister(1)
+    w = complex.(randn(rng, Float32, size(k)), randn(rng, Float32, size(k)))
+    z = Array(Ristretto.unname(A' * w))
+    parts = Float64[]
+    for v in z
+        v == 0 && continue
+        push!(parts, abs(real(v)), abs(imag(v)))
+    end
+    return median(parts) / 0.6745
+end
+
 function Ristretto.get_scale(::ProbeScaling, acq, x0, A)
     d = Dict{String, Float64}(k => Float64(Ristretto.get_scale(s, acq, x0, A)) for (k, s) in RULES)
     d["noise_nz"] = noise_nonzero(x0)
+    d["adj_gain"] = adjoint_gain(A, acq)
     d["nvox"] = length(x0)
     d["nksp"] = count(!iszero, acq.kspace_data)
     lock(() -> push!(PROBE, d), PROBE_LOCK)
     return d["q99"]
+end
+
+# Noise level of the measured k-space: Donoho's MAD estimate over the real and imaginary parts of
+# the samples at |k| ≥ `rmin` (k in cycles per pixel, the edge of the image's band at 0.5), pooled
+# over the coils. There the signal of a typical image has decayed below the noise; for a Cartesian
+# case `k` is the full grid with zeros at the unsampled lines, for a non-Cartesian one `traj` holds the
+# (coordinate, sample, spoke) positions of `k`'s (sample, spoke, coil) samples.
+function kspace_noise(c; rmin = 0.4)
+    parts = Float64[]
+    if c.trajectory === :noncartesian
+        r = dropdims(sqrt.(sum(abs2, c.traj; dims = 1)); dims = 1)
+        sel = r .>= rmin
+        for z in eachslice(c.kspace; dims = 3), v in z[sel]
+            push!(parts, abs(real(v)), abs(imag(v)))
+        end
+    else
+        nx, ny = size(c.kspace, 1), size(c.kspace, 2)
+        kx = ((1:nx) .- (nx ÷ 2 + 1)) ./ nx
+        ky = ((1:ny) .- (ny ÷ 2 + 1)) ./ ny
+        sel = (hypot.(kx, ky') .>= rmin) .& c.mask
+        for z in eachslice(c.kspace; dims = 3), v in z[sel]
+            push!(parts, abs(real(v)), abs(imag(v)))
+        end
+    end
+    filter!(!iszero, parts)
+    isempty(parts) && return 0.0
+    return median(parts) / 0.6745
 end
 
 # The candidate factors for `acq`, through one iteration of a TV reconstruction (the scale does not

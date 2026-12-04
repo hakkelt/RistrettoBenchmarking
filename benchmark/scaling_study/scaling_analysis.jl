@@ -1,7 +1,7 @@
 # Regret of data-scaling rules at one global λ, from the curves sweep.jl and real_sweep.jl record.
 #
 #   julia --project=benchmark/comparison benchmark/scaling_study/scaling_analysis.jl [<file.jsonl> ...]
-#       [--beta=1] [--metric=indep_fg] [--excess] [--search]
+#       [--beta=1] [--metric=indep_fg] [--excess] [--search] [--sigma=noise_nz] [--pairs=1:0,2:0]
 #
 # Every row holds one NRMSE(λ) curve measured under QuantileScaling(0.99) and the factor each rule
 # of `ProbeScaling` gives on the same data. For a penalty of degree 1 the curve under rule `r` is the
@@ -19,8 +19,9 @@
 # NRMSE, where `floor` is the squared NRMSE between the two references and `nothers` the number of
 # repetitions averaged into the independent one (exact when the repetitions differ by noise alone).
 # `--search` fits the family s = T^(1 - a) · σ^a · (M / (N · coils))^(-b), with T the maximum
-# magnitude of the adjoint image and σ its noise level (`noise_nz`), over a grid of (a, b), and
-# reports the best pair per method with its regret when each dataset is left out of the fit.
+# magnitude of the adjoint image and σ the noise level `--sigma` names (`noise_nz`, from the adjoint
+# image, or `noise_kimg`, the noise of the outer k-space samples carried into the adjoint image), over a grid of (a, b), and reports the best
+# pair per method with its regret when each dataset is left out of the fit.
 
 using JSON, Printf, Statistics
 
@@ -31,7 +32,10 @@ end
 const BETA = parse(Float64, get(ARGD, "beta", "1"))
 const METRIC = get(ARGD, "metric", "")
 const EXCESS = haskey(ARGD, "excess")
-const RULE_NAMES = ["q90", "q95", "q99", "q999", "max", "bart", "std", "noise_nz", "ksnorm"]
+const SIGMA = get(ARGD, "sigma", "noise_nz")
+# Members of the family to report besides the best one, as `--pairs=a:b,a:b`.
+const PAIRS = [Tuple(parse.(Float64, split(p, ":"))) for p in split(get(ARGD, "pairs", "1:0,2:0"), ",")]
+const RULE_NAMES = ["q90", "q95", "q99", "q999", "max", "bart", "std", "noise_nz", "noise_kimg"]
 
 coils_of(row) = Float64(get(row["scales"], "coils", get(row["config"], "coils", 8)))
 density(row) = row["scales"]["nksp"] / (row["scales"]["nvox"] * coils_of(row))
@@ -82,7 +86,10 @@ function regret(rows, scale; at = nothing)
     return best
 end
 
-family(a, b) = r -> r["scales"]["max"]^(1 - a) * r["scales"]["noise_nz"]^a / density(r)^b
+# `noise_kimg`: the k-space noise level carried into the adjoint image.
+rule_scale(r, rule) = rule == "noise_kimg" ? r["scales"]["noise_k"] * r["scales"]["adj_gain"] : r["scales"][rule]
+sigma(r) = rule_scale(r, SIGMA)
+family(a, b) = r -> r["scales"]["max"]^(1 - a) * sigma(r)^a / density(r)^b
 
 rows = [JSON.parse(l) for f in FILES for l in eachline(f) if !isempty(strip(l))]
 for method in unique(r["method"] for r in rows)
@@ -90,18 +97,22 @@ for method in unique(r["method"] for r in rows)
     @printf("%s: %d curves\n", method, length(sel))
     @printf("  %-10s %16s %22s\n", "rule", "mean / worst", "density-corrected")
     for rule in RULE_NAMES
-        all(r -> haskey(r["scales"], rule) && r["scales"][rule] > 0, sel) || continue
-        a = regret(sel, r -> r["scales"][rule])
-        b = regret(sel, r -> r["scales"][rule] / density(r)^BETA)
+        all(r -> rule_scale(r, rule) > 0, sel) || continue
+        a = regret(sel, r -> rule_scale(r, rule))
+        b = regret(sel, r -> rule_scale(r, rule) / density(r)^BETA)
         @printf("  %-10s %6.1f%% / %6.1f%%   %6.1f%% / %6.1f%%\n", rule, 100a.mean, 100a.worst, 100b.mean, 100b.worst)
     end
     haskey(ARGD, "search") || continue
-    all(r -> r["scales"]["noise_nz"] > 0, sel) || continue
+    all(r -> sigma(r) > 0, sel) || continue
     grid = vec([(a, b) for a in -0.5:0.25:3.0, b in -1.0:0.25:2.0])
     fits = [(ab, regret(sel, family(ab...))) for ab in grid]
     filter!(f -> !isnan(f[2].mean), fits)
     (a, b), best = fits[argmin([f[2].mean for f in fits])]
     @printf("  family T^(1-a) σ^a dens^-b: best a = %.2f, b = %.2f: %.1f%% / %.1f%%\n", a, b, 100best.mean, 100best.worst)
+    for (fa, fb) in PAIRS
+        f = regret(sel, family(fa, fb))
+        @printf("    a = %.2f, b = %.2f: %.1f%% / %.1f%% at log10 λ = %.2f\n", fa, fb, 100f.mean, 100f.worst, f.L)
+    end
     # The same global λ, scored on the synthetic and the real rows apart.
     for (cls, keep) in (("synthetic", r -> !haskey(r, "dataset")), ("real", r -> haskey(r, "dataset")))
         part = filter(keep, sel)
