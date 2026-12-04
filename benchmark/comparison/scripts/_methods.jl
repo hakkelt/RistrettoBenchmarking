@@ -217,7 +217,7 @@ function run_method_rows!(
     release_device_memory()
     for tk in toolkits
         fw = framework_label(tk)
-        (supports(tk, c, method) && should_run_framework(fw)) || continue
+        (supports(tk, c, method) && times_framework(fw)) || continue
         key = toolkit_key(tk)
         if tk === :mrireco
             queue_mrireco_row!(

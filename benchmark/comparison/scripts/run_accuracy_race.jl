@@ -114,7 +114,7 @@ for c in section_cases(_ -> true), method in race_methods(c)
 
     for tk in COMPETITORS
         fw = framework_label(tk)
-        (supports(tk, c, method) && should_run_framework(fw)) || continue
+        (supports(tk, c, method) && times_framework(fw)) || continue
         λ = load_lambda(c, method, toolkit_key(tk), λ_default)
         ρ = load_rho(c, method, toolkit_key(tk))
         if tk === :mrireco

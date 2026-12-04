@@ -220,7 +220,8 @@ function merge_machine(name, spec)
     end
     # A machine marked `complete` in pins.toml needs every (case, method, framework) a
     # current-catalog run recorded on a backend, at every thread count listed for that backend.
-    # Another machine runs a subset; its set is what it recorded.
+    # A toolkit of [harness].single_threaded_cpu is wanted on the CPU at 1 thread only. Another
+    # machine runs a subset; its set is what it recorded.
     wanted = Set{Any}()
     if get(spec, "complete", false)
         for r in rows
@@ -229,6 +230,7 @@ function merge_machine(name, spec)
             # and oversampling, so the harness does not measure its row at MRIReco's operating point.
             endswith(r.framework, "(m=3, σ=1.25)") && continue
             for t in spec["backends"][r.backend]
+                r.backend != "cuda" && toolkit(r) in PINS["harness"]["single_threaded_cpu"] && t != 1 && continue
                 push!(wanted, (r.backend, t, r.case_id, r.category, method_key(r.method), r.framework))
             end
         end

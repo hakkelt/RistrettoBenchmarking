@@ -41,6 +41,10 @@ multichannel_valid_from = "20261202-210240"
 # BART's L1-wavelet rows count from this run timestamp on: the first run of `pics -n` (no random
 # wavelet shifts) with λ calibrated for it.
 bart_wavelet_valid_from = "20261203-013128"
+# Toolkits whose CPU path runs on one thread whatever thread count is asked for (SigPy computes with
+# NumPy element-wise operations and numpy.fft). The harness times their CPU rows at 1 thread only, and a
+# complete result set wants them at 1 thread only.
+single_threaded_cpu = ["SigPy"]
 multichannel_cases = [
     "real_2d_multichannel_cartesian", "real_2d_multichannel_radial", "real_multislice_multichannel_cartesian",
     "real_3d_multichannel_cartesian", "real_cine_multichannel_cartesian",

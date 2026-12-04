@@ -160,8 +160,16 @@ end
 
 # ------------------------------------------------------------------ figures
 
-race(df; backend, threads) = filter(r -> r.section == "Accuracy race" && r.backend == backend && r.threads == threads, df)
-budget(df; section, backend, threads) = filter(r -> r.section == section && r.backend == backend && r.threads == threads, df)
+# Toolboxes whose CPU path runs on one thread whatever thread count is asked for (`[harness]
+# single_threaded_cpu` in benchmark/pins.toml): their CPU rows are measured at 1 thread only, and
+# that row stands for every thread count.
+const SINGLE_THREADED_CPU = ("SigPy",)
+"Whether row `r` gives its toolbox's time on `backend` at `threads` threads."
+at_threads(r, backend, threads) = r.backend == backend &&
+    (r.threads == threads || (backend != "cuda" && r.series in SINGLE_THREADED_CPU && r.threads == 1))
+
+race(df; backend, threads) = filter(r -> r.section == "Accuracy race" && at_threads(r, backend, threads), df)
+budget(df; section, backend, threads) = filter(r -> r.section == section && at_threads(r, backend, threads), df)
 
 "Time of each toolbox relative to the fastest on the same row, over every row of a set."
 function relative_figure(rows::DataFrame; title)
@@ -220,7 +228,7 @@ end
 
 "GPU time against the best CPU time (16 threads) of the same row, as a speed-up per toolbox."
 function gpu_figure(df::DataFrame)
-    cpu = filter(r -> r.backend == "openblas" && r.threads == 16 && !ismissing(r.time_ms), df)
+    cpu = filter(r -> at_threads(r, "openblas", 16) && !ismissing(r.time_ms), df)
     gpu = filter(r -> r.backend == "cuda" && !ismissing(r.time_ms), df)
     j = innerjoin(select(cpu, :case_id, :section, :method, :series, :time_ms => :cpu),
         select(gpu, :case_id, :section, :method, :series, :time_ms => :gpu); on = [:case_id, :section, :method, :series])

@@ -349,6 +349,25 @@ function should_run_framework(framework)
     return FRAMEWORK_FILTER === nothing || any(p -> occursin(p, lowercase(framework)), FRAMEWORK_FILTER)
 end
 
+"""
+    SINGLE_THREADED_CPU
+
+Toolkits whose CPU path runs on one thread whatever thread count is asked for: SigPy computes with
+NumPy element-wise operations and `numpy.fft`. Their CPU rows are timed at 1 thread only (see
+[`times_framework`](@ref)); `[harness].single_threaded_cpu` in benchmark/pins.toml holds the same list
+for merge_results.jl.
+"""
+const SINGLE_THREADED_CPU = ("sigpy",)
+
+"""
+    times_framework(framework) -> Bool
+
+Whether a section times `framework`'s row in this run: [`should_run_framework`](@ref), except that a
+toolkit of [`SINGLE_THREADED_CPU`](@ref) is left out of a CPU run at more than one thread.
+"""
+times_framework(framework) = should_run_framework(framework) &&
+    (ON_GPU || NUM_THREADS == 1 || !any(t -> occursin(t, lowercase(framework)), SINGLE_THREADED_CPU))
+
 using .BenchUtils.ResultsStore: record_run
 
 """
