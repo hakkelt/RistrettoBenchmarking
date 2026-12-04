@@ -1,0 +1,98 @@
+{
+  "backend": "openblas",
+  "bart_binary": "/project/c_mrrecon/bart-v1.0.01/openblas/bart",
+  "bart_gpu_init_s": 0.0,
+  "benchmarks": [
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "CG-SENSE",
+      "data_source": "synthetic",
+      "framework": "Ristretto (OpenBLAS)",
+      "method": "CG-SENSE (10 it)",
+      "nrmse_gt": 0.19379840791225433,
+      "nrmse_ristretto": 0.0,
+      "threads": 1,
+      "time_ms": 193.328968
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "CG-SENSE",
+      "data_source": "synthetic",
+      "framework": "BART (OpenBLAS)",
+      "method": "CG-SENSE (10 it)",
+      "nrmse_gt": 0.19378156960010529,
+      "nrmse_ristretto": 0.00022136516054160893,
+      "threads": 1,
+      "time_ms": 2429.8160000000003
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "CG-SENSE",
+      "data_source": "synthetic",
+      "framework": "SigPy",
+      "method": "CG-SENSE (10 it)",
+      "nrmse_gt": 0.19378166551086612,
+      "nrmse_ristretto": 0.00022107302842330485,
+      "threads": 1,
+      "time_ms": 905.027686
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "CG-SENSE",
+      "data_source": "synthetic",
+      "framework": "MIRT",
+      "method": "CG-SENSE (10 it)",
+      "nrmse_gt": 0.1937815902320113,
+      "nrmse_ristretto": 0.0002213952458596107,
+      "threads": 1,
+      "time_ms": 2214.756736
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "CG-SENSE",
+      "data_source": "synthetic",
+      "framework": "MRpro",
+      "method": "CG-SENSE (10 it)",
+      "nrmse_gt": 0.19378213851993242,
+      "nrmse_ristretto": 0.00021975304071097717,
+      "threads": 1,
+      "time_ms": 608.735685
+    }
+  ],
+  "blas_vendor": "/scratch/c_mrrecon/juliaup_depot/juliaup/julia-1.13.4+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so",
+  "cases_filter": [
+    "shepp_logan_2d_8ch_cartesian"
+  ],
+  "cine_frames": 30,
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpu_threads": 128,
+  "data": "synthetic",
+  "device": "cpu",
+  "frameworks_filter": null,
+  "gpu": null,
+  "heldout_cases": [
+    "real_2d_multichannel_radial"
+  ],
+  "hostname": "x1000c4s0b0n1",
+  "image_n": 512,
+  "julia_threads": 1,
+  "julia_version": "1.13.4",
+  "pinned_cpus": "112",
+  "placement": "isolated",
+  "run_id": "20261204-061528-689_openblas_1threads_cg_sense_slurm_job15613084_pid3933702",
+  "schema_version": 2,
+  "section": "cg_sense",
+  "small": false,
+  "source": "slurm",
+  "threads": 1,
+  "toolkit_versions": {
+    "BART": "v1.0.01",
+    "MIRT": "0.18.3",
+    "MRpro": "0.261015",
+    "PyTorch": "2.15.0+cpu",
+    "Ristretto": "0.2.0 (629245a9)",
+    "SigPy": "0.1.27"
+  },
+  "ts": "20261204-061528-689",
+  "use_mkl": false
+}

@@ -1,0 +1,87 @@
+{
+  "backend": "openblas",
+  "bart_binary": "/project/c_mrrecon/bart-v1.0.01/openblas/bart",
+  "bart_gpu_init_s": 0.0,
+  "benchmarks": [
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "Sparsity",
+      "data_source": "synthetic",
+      "framework": "Ristretto (OpenBLAS)",
+      "method": "L1-Wavelet (20 it)",
+      "nrmse_gt": 0.08471398055553436,
+      "nrmse_ristretto": 0.0,
+      "threads": 8,
+      "time_ms": 634.9514280000001
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "Sparsity",
+      "data_source": "synthetic",
+      "framework": "BART (OpenBLAS)",
+      "method": "L1-Wavelet (20 it)",
+      "nrmse_gt": 0.08271493762731552,
+      "nrmse_ristretto": 0.04247082769870758,
+      "threads": 8,
+      "time_ms": 2946.119
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "Sparsity",
+      "data_source": "synthetic",
+      "framework": "SigPy",
+      "method": "L1-Wavelet (20 it)",
+      "nrmse_gt": 0.0931799758504928,
+      "nrmse_ristretto": 0.046380122921771925,
+      "threads": 8,
+      "time_ms": 4846.799431
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "Sparsity",
+      "data_source": "synthetic",
+      "framework": "MRpro",
+      "method": "L1-Wavelet (20 it)",
+      "nrmse_gt": 0.08855025421764587,
+      "nrmse_ristretto": 0.043724502869156245,
+      "threads": 8,
+      "time_ms": 1940.868838
+    }
+  ],
+  "blas_vendor": "/scratch/c_mrrecon/juliaup_depot/juliaup/julia-1.13.4+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so",
+  "cases_filter": [
+    "shepp_logan_2d_8ch_cartesian"
+  ],
+  "cine_frames": 30,
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpu_threads": 128,
+  "data": "synthetic",
+  "device": "cpu",
+  "frameworks_filter": null,
+  "gpu": null,
+  "heldout_cases": [
+    "real_2d_multichannel_radial"
+  ],
+  "hostname": "x1000c4s0b0n1",
+  "image_n": 512,
+  "julia_threads": 8,
+  "julia_version": "1.13.4",
+  "pinned_cpus": "64,65,66,67,68,69,70,71",
+  "placement": "isolated",
+  "run_id": "20261204-061848-591_openblas_8threads_sparsity_slurm_job15613084_pid3941941",
+  "schema_version": 2,
+  "section": "sparsity",
+  "small": false,
+  "source": "slurm",
+  "threads": 8,
+  "toolkit_versions": {
+    "BART": "v1.0.01",
+    "MIRT": "0.18.3",
+    "MRpro": "0.261015",
+    "PyTorch": "2.15.0+cpu",
+    "Ristretto": "0.2.0 (629245a9)",
+    "SigPy": "0.1.27"
+  },
+  "ts": "20261204-061848-591",
+  "use_mkl": false
+}

@@ -1,0 +1,67 @@
+{
+  "backend": "openblas",
+  "bart_binary": "/project/c_mrrecon/bart-v1.0.01/openblas/bart",
+  "bart_gpu_init_s": 0.0,
+  "benchmarks": [
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "Sparsity",
+      "data_source": "synthetic",
+      "framework": "Ristretto (OpenBLAS)",
+      "method": "L1-Wavelet (20 it)",
+      "nrmse_gt": 0.26870718598365784,
+      "nrmse_ristretto": 0.0,
+      "threads": 8,
+      "time_ms": 56.240204
+    },
+    {
+      "case_id": "shepp_logan_2d_8ch_cartesian",
+      "category": "Sparsity",
+      "data_source": "synthetic",
+      "framework": "BART (OpenBLAS, MEASURE)",
+      "method": "L1-Wavelet (20 it)",
+      "nrmse_gt": 0.26933419704437256,
+      "nrmse_ristretto": 0.14764289557933807,
+      "threads": 8,
+      "time_ms": 477.98
+    }
+  ],
+  "blas_vendor": "/scratch/c_mrrecon/juliaup_depot/juliaup/julia-1.13.4+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so",
+  "cases_filter": [
+    "shepp_logan_2d_8ch_cartesian"
+  ],
+  "cine_frames": 30,
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpu_threads": 128,
+  "data": "synthetic",
+  "device": "cpu",
+  "frameworks_filter": [
+    "bart"
+  ],
+  "gpu": null,
+  "heldout_cases": [
+    "real_2d_multichannel_radial"
+  ],
+  "hostname": "x1000c4s0b0n1",
+  "image_n": 128,
+  "julia_threads": 8,
+  "julia_version": "1.13.4",
+  "pinned_cpus": "80,81,82,83,84,85,86,87",
+  "placement": "isolated",
+  "run_id": "20261204-060858-183_openblas_8threads_sparsity_slurm_job15613084_pid3917025",
+  "schema_version": 2,
+  "section": "sparsity",
+  "small": false,
+  "source": "slurm",
+  "threads": 8,
+  "toolkit_versions": {
+    "BART": "v1.0.01",
+    "MIRT": "0.18.3",
+    "MRpro": "0.261015",
+    "PyTorch": "2.15.0+cpu",
+    "Ristretto": "0.2.0 (629245a9)",
+    "SigPy": "0.1.27"
+  },
+  "ts": "20261204-060858-183",
+  "use_mkl": false
+}

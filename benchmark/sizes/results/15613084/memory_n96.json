@@ -1,0 +1,102 @@
+{
+  "coils": 8,
+  "date": "2026-12-04T06:21:20.084",
+  "host": "x1000c4s0b0n1",
+  "numactl": "policy: bind\npreferred node: 0\nphyscpubind: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 \ncpubind: 0 \nnodebind: 0 \nmembind: 0 \npreferred: 0 \n",
+  "nx": 96,
+  "ny": 96,
+  "rows": [
+    {
+      "error": null,
+      "max_rss_mb": 692.1484375,
+      "method": "cgsense",
+      "nrmse": 0.38082144,
+      "status": "ok",
+      "toolkit": "Ristretto",
+      "wall_s": 9.77
+    },
+    {
+      "error": null,
+      "max_rss_mb": 689.796875,
+      "method": "wavelet",
+      "nrmse": 0.2909199,
+      "status": "ok",
+      "toolkit": "Ristretto",
+      "wall_s": 12.13
+    },
+    {
+      "error": null,
+      "max_rss_mb": 25.0,
+      "method": "cgsense",
+      "nrmse": null,
+      "status": "ok",
+      "toolkit": "BART",
+      "wall_s": 0.03
+    },
+    {
+      "error": null,
+      "max_rss_mb": 23.3515625,
+      "method": "wavelet",
+      "nrmse": null,
+      "status": "ok",
+      "toolkit": "BART",
+      "wall_s": 0.07
+    },
+    {
+      "error": "ERROR: LoadError: ArgumentError: Package MRIReco not found in current path.\n- Run `import Pkg; Pkg.add(\"MRIReco\")` to install the MRIReco package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2559 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2542\n  [4] require\n    @ ./loading.jl:2518 [inlined]\n  [5] eval_import_path\n    @ ./module.jl:36 [inlined]\n  [6] eval_import_path_all(at::Module, path::Expr, keyword::String)\n    @ Base ./module.jl:60\n  [7] _eval_using(to::Module, path::Expr)\n    @ Base ./module.jl:137\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] top-level scope\n    @ ./timing.jl:463\n [11] include(mod::Module, _path::String)\n    @ Base ./Base.jl:309\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:344\n [13] _start()\n    @ Base ./client.jl:577\nin expression starting at /project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrireco.jl:7\n",
+      "max_rss_mb": 309.7421875,
+      "method": "cgsense",
+      "nrmse": null,
+      "status": "error",
+      "toolkit": "MRIReco",
+      "wall_s": 1.89
+    },
+    {
+      "error": "ERROR: LoadError: ArgumentError: Package MRIReco not found in current path.\n- Run `import Pkg; Pkg.add(\"MRIReco\")` to install the MRIReco package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2559 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2542\n  [4] require\n    @ ./loading.jl:2518 [inlined]\n  [5] eval_import_path\n    @ ./module.jl:36 [inlined]\n  [6] eval_import_path_all(at::Module, path::Expr, keyword::String)\n    @ Base ./module.jl:60\n  [7] _eval_using(to::Module, path::Expr)\n    @ Base ./module.jl:137\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] top-level scope\n    @ ./timing.jl:463\n [11] include(mod::Module, _path::String)\n    @ Base ./Base.jl:309\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:344\n [13] _start()\n    @ Base ./client.jl:577\nin expression starting at /project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrireco.jl:7\n",
+      "max_rss_mb": 305.08203125,
+      "method": "wavelet",
+      "nrmse": null,
+      "status": "error",
+      "toolkit": "MRIReco",
+      "wall_s": 1.81
+    },
+    {
+      "error": null,
+      "max_rss_mb": 295.8828125,
+      "method": "cgsense",
+      "nrmse": 0.38079699873924255,
+      "status": "ok",
+      "toolkit": "SigPy",
+      "wall_s": 2.72
+    },
+    {
+      "error": null,
+      "max_rss_mb": 333.9140625,
+      "method": "wavelet",
+      "nrmse": 0.29092180728912354,
+      "status": "ok",
+      "toolkit": "SigPy",
+      "wall_s": 2.97
+    },
+    {
+      "error": null,
+      "max_rss_mb": 360.5078125,
+      "method": "cgsense",
+      "nrmse": 0.38079705834388733,
+      "status": "ok",
+      "toolkit": "MRpro",
+      "wall_s": 3.33
+    },
+    {
+      "error": null,
+      "max_rss_mb": 371.91015625,
+      "method": "wavelet",
+      "nrmse": 0.2963850200176239,
+      "status": "ok",
+      "toolkit": "MRpro",
+      "wall_s": 3.53
+    }
+  ],
+  "slurm_job": "15613084",
+  "threads": 8
+}

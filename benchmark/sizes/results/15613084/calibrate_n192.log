@@ -1,0 +1,699 @@
+/project/c_mrrecon/venvs/py314-paper/lib/python3.14/site-packages/ismrmrd/image.py:45: DeprecationWarning: Due to '_pack_', the 'ImageHeader' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+  class ImageHeader(FlagsMixin, EqualityMixin, ctypes.Structure):
+/project/c_mrrecon/venvs/py314-paper/lib/python3.14/site-packages/ismrmrd/waveform.py:10: DeprecationWarning: Due to '_pack_', the 'WaveformHeader' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+  class WaveformHeader(FlagsMixin, EqualityMixin, ctypes.Structure):
+┌ Warning: You seem to be running in a SLURM allocation that doesn't cover the entire node. Most likely, only a subset of the available CPU-threads will be accessible. This might lead to unexpected/wrong pinning results.
+└ @ ThreadPinning.Pinning /scratch/c_mrrecon/julia_depot/packages/ThreadPinning/qi8Gl/src/pinning.jl:456
+┌ Info: Julia threads pinned
+└   CPU_STR = "64,65,66,67,68,69,70,71"
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU name (from build time).
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:71
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +invpcid.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vpclmulqdq.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +pku.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +shstk.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vaes.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Info: BLAS/FFTW pinned
+│   blas_threads = 8
+└   fftw_threads = 8
+┌ Warning: MATLAB is unavailable; the optional MATLAB reference cross-checks are disabled
+│   err =
+│    LoadError: ArgumentError: Package MATLAB not found in current path.
+│    - Run `import Pkg; Pkg.add("MATLAB")` to install the MATLAB package.
+│    in expression starting at /project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/src/matlab_bridge.jl:1
+└ @ Main.ComparisonHarness /project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/src/ComparisonHarness.jl:25
+┌ Info: comparison setup
+│   host = "x1000c4s0b0n1"
+│   julia = v"1.13.4"
+│   threads = 8
+│   blas = "/scratch/c_mrrecon/juliaup_depot/juliaup/julia-1.13.4+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so"
+│   mkl = false
+└   bart = "/project/c_mrrecon/bart-v1.0.01/openblas/bart"
+┌ Info: comparison precision
+└   ctype = ComplexF32 (alias for Complex{Float32})
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=8.2e-05  ρ=-         NRMSE=0.3031
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.30310407280921936
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.30310407280921936
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.0002593  ρ=-         NRMSE=0.2890
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.28900599479675293
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.28900599479675293
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.00082  ρ=-         NRMSE=0.2553
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.2552657723426819
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.2552657723426819
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.002593  ρ=-         NRMSE=0.1954
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.19543364644050598
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.19543364644050598
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.0082  ρ=-         NRMSE=0.1552
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.02593  ρ=-         NRMSE=0.2038
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.082  ρ=-         NRMSE=0.3136
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.2593  ρ=-         NRMSE=0.4197
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.004611  ρ=-         NRMSE=0.1662
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.01458  ρ=-         NRMSE=0.1687
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.006149  ρ=-         NRMSE=0.1576
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  Ristretto λ=0.01093  ρ=-         NRMSE=0.1590
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=8.2e-05  ρ=-         NRMSE=0.3101
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.31006333231925964
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.0002593  ρ=-         NRMSE=0.3090
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.3090256452560425
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.00082  ρ=-         NRMSE=0.3059
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.3058713674545288
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.002593  ρ=-         NRMSE=0.2968
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.2967689335346222
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.0082  ρ=-         NRMSE=0.2730
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.2729567289352417
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.02593  ρ=-         NRMSE=0.2231
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.22314506769180298
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.082  ρ=-         NRMSE=0.1615
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16145607829093933
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.2593  ρ=-         NRMSE=0.1697
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16145607829093933
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.04611  ρ=-         NRMSE=0.1899
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16145607829093933
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.1458  ρ=-         NRMSE=0.1533
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.1093  ρ=-         NRMSE=0.1541
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  BART    λ=0.1945  ρ=-         NRMSE=0.1586
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.16016612167631913
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=8.2e-05  ρ=-         NRMSE=0.3101
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.3101218872176498
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.0002593  ρ=-         NRMSE=0.3091
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.30908099590654753
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.00082  ρ=-         NRMSE=0.3059
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.3058950906801523
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.002593  ρ=-         NRMSE=0.2967
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.2967137516012565
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.0082  ρ=-         NRMSE=0.2727
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.2726907191243904
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.02593  ρ=-         NRMSE=0.2223
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.22231229462709798
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.082  ρ=-         NRMSE=0.1601
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.1601464906071291
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.2593  ρ=-         NRMSE=0.1694
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.1601464906071291
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.04611  ρ=-         NRMSE=0.1887
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.1601464906071291
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.1458  ρ=-         NRMSE=0.1525
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15769649583136
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.1093  ρ=-         NRMSE=0.1530
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15769649583136
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  SigPy   λ=0.1945  ρ=-         NRMSE=0.1581
+┌ Warning: You seem to be running in a SLURM allocation that doesn't cover the entire node. Most likely, only a subset of the available CPU-threads will be accessible. This might lead to unexpected/wrong pinning results.
+└ @ ThreadPinning.Pinning /scratch/c_mrrecon/julia_depot/packages/ThreadPinning/qi8Gl/src/pinning.jl:456
+┌ Info: Julia threads pinned
+└   CPU_STR = "64,65,66,67,68,69,70,71"
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU name (from build time).
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:71
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +invpcid.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vpclmulqdq.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +pku.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +shstk.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vaes.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Info: BLAS/FFTW pinned
+│   blas_threads = 8
+│   fftw_threads = 8
+└   mrireco_blas_threads = 1
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=8.2e-05  ρ=0.05      error=0.2525
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0002593  ρ=0.05      error=0.1919
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.00082  ρ=0.05      error=0.1577
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.002593  ρ=0.05      error=0.2146
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0082  ρ=0.05      error=0.3264
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.02593  ρ=0.05      error=0.4383
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.082  ρ=0.05      error=0.5937
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.2593  ρ=0.05      error=0.8399
+--> shepp_logan_2d_8ch_cartesian: L1-Wavelet (MRIReco)
+┌ Warning: You seem to be running in a SLURM allocation that doesn't cover the entire node. Most likely, only a subset of the available CPU-threads will be accessible. This might lead to unexpected/wrong pinning results.
+└ @ ThreadPinning.Pinning /scratch/c_mrrecon/julia_depot/packages/ThreadPinning/qi8Gl/src/pinning.jl:456
+┌ Info: Julia threads pinned
+└   CPU_STR = "64,65,66,67,68,69,70,71"
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU name (from build time).
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:71
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +invpcid.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vpclmulqdq.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +pku.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +shstk.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vaes.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Info: BLAS/FFTW pinned
+│   blas_threads = 8
+│   fftw_threads = 8
+└   mrireco_blas_threads = 1
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0004611  ρ=0.05      error=0.1648
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.001458  ρ=0.05      error=0.1753
+--> shepp_logan_2d_8ch_cartesian: L1-Wavelet (MRIReco)
+┌ Warning: You seem to be running in a SLURM allocation that doesn't cover the entire node. Most likely, only a subset of the available CPU-threads will be accessible. This might lead to unexpected/wrong pinning results.
+└ @ ThreadPinning.Pinning /scratch/c_mrrecon/julia_depot/packages/ThreadPinning/qi8Gl/src/pinning.jl:456
+┌ Info: Julia threads pinned
+└   CPU_STR = "64,65,66,67,68,69,70,71"
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU name (from build time).
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:71
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +invpcid.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vpclmulqdq.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +pku.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +shstk.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vaes.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Info: BLAS/FFTW pinned
+│   blas_threads = 8
+│   fftw_threads = 8
+└   mrireco_blas_threads = 1
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0006149  ρ=0.05      error=0.1581
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: The 3rd dimension is encoded as a Multi-Slice acquisition because keyword enc2D = true
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.001093  ρ=0.05      error=0.1634
+--> shepp_logan_2d_8ch_cartesian: L1-Wavelet (MRIReco)
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15769649583136
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=8.2e-05  ρ=-         NRMSE=0.2525
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0002593  ρ=-         NRMSE=0.1919
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.00082  ρ=-         NRMSE=0.1577
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.002593  ρ=-         NRMSE=0.2146
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0082  ρ=-         NRMSE=0.3264
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.02593  ρ=-         NRMSE=0.4383
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.082  ρ=-         NRMSE=0.5937
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.2593  ρ=-         NRMSE=0.8399
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0004611  ρ=-         NRMSE=0.1648
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.001458  ρ=-         NRMSE=0.1753
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.0006149  ρ=-         NRMSE=0.1581
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRIReco λ=0.001093  ρ=-         NRMSE=0.1634
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=8.2e-05  ρ=-         NRMSE=0.3110
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.31104832645419944
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.0002593  ρ=-         NRMSE=0.3105
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.3105443929852799
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.00082  ρ=-         NRMSE=0.3090
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.30898281291364965
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.002593  ρ=-         NRMSE=0.3043
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.30431230986693714
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.0082  ρ=-         NRMSE=0.2912
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.29115469095218477
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.02593  ρ=-         NRMSE=0.2589
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.2588988144370427
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.082  ρ=-         NRMSE=0.1997
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.19970849092021922
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.2593  ρ=-         NRMSE=0.1540
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.82  ρ=-         NRMSE=0.1970
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.1458  ρ=-         NRMSE=0.1687
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.4611  ρ=-         NRMSE=0.1648
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.1945  ρ=-         NRMSE=0.1583
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+[ Info: shepp_logan_2d_8ch_cartesian             wavelet  MRpro   λ=0.3458  ρ=-         NRMSE=0.1565
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
+┌ Info: calibrated
+│   c.id = "shepp_logan_2d_8ch_cartesian"
+│   method = "wavelet"
+│   target = 0.155219167470932
+│   picks = Dict{String, Float64} with 5 entries: …
+│   rhos = Dict{Any, Any}()
+└   worst = 0.15770238748525214
+┌ Info: wrote
+└   path = "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/results/lambda_n192/shepp_logan_2d_8ch_cartesian.json"
