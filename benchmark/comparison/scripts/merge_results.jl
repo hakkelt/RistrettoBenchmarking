@@ -9,9 +9,9 @@
 #   - every toolbox version its run recorded for it (and PyTorch for MRpro, CuPy for SigPy on the
 #     GPU) is the pinned one; Ristretto's commit is the pin or one of its equivalents;
 #   - on a real case, its run is not older than [harness].real_valid_from, and on one of
-#     [harness].multichannel_cases not older than [harness].multichannel_valid_from, nor, in a
-#     section that reads the λ files, than [harness].multichannel_lambda_valid_from, nor, on a
-#     row whose toolkit runs an ADMM with a calibrated ρ, than [harness].multichannel_rho_valid_from;
+#     [harness].multichannel_cases not older than [harness].multichannel_valid_from;
+#   - in a section that reads the λ files, its run is not older than any [[harness.recalibration]]
+#     entry that covers its case, method and toolkit;
 #   - on a BART L1-wavelet row, its run is not older than [harness].bart_wavelet_valid_from;
 #   - on a BART GPU row, its run timed the whole pics call (it records bart_gpu_init_s);
 #   - an accuracy-race row raced to the target the calibration files give today;
@@ -107,9 +107,11 @@ calibration(case_id) = get!(CALIBRATIONS, case_id) do
     isfile(p) ? JSON.parsefile(p) : Dict()
 end
 race_targets(case_id) = get(calibration(case_id), "race_target", Dict())
+"The method key of row `r` in the λ files (tv, atv_pd, ...), nothing for a method they do not hold."
+row_method(r) = get(LABEL_METHOD, first(split(method_key(r.method), r" \((\d+) it\)$")), nothing)
 "Whether the calibration gives `r`'s toolkit a ρ for its method: the row runs a fixed-penalty ADMM."
 function uses_rho(r)
-    m = get(LABEL_METHOD, first(split(method_key(r.method), r" \((\d+) it\)$")), nothing)
+    m = row_method(r)
     return m !== nothing && get(get(get(calibration(r.case_id), "rho", Dict()), m, Dict()), toolkit(r), nothing) isa Real
 end
 "The target `load_race_target` (_methods.jl) gives today; nothing when the case has no calibration."
@@ -133,6 +135,14 @@ end
 # The sections whose rows depend on the calibrated λ, ρ and race targets.
 const LAMBDA_SECTIONS = ("Sparsity", "Dynamic", "Accuracy race")
 
+"Whether row `r` was measured before recalibration `e` (a [[harness.recalibration]] entry) and is covered by it."
+function predates(r, e)
+    r.ts < e["from"] && r.case_id in e["cases"] || return false
+    haskey(e, "methods") && !(row_method(r) in e["methods"]) && return false
+    get(e, "admm_only", false) && !uses_rho(r) && return false
+    return true
+end
+
 "Nothing when an in-scope row `r` is valid, else the reason it is not."
 function problem(r)
     v = version_problem(r)
@@ -141,12 +151,8 @@ function problem(r)
         return "real case regularized before its own λ calibration"
     r.case_id in PINS["harness"]["multichannel_cases"] && r.ts < PINS["harness"]["multichannel_valid_from"] &&
         return "measured before its case's maps and reference were rebuilt for the pinned Ristretto"
-    r.case_id in PINS["harness"]["multichannel_cases"] && r.category in LAMBDA_SECTIONS &&
-        r.ts < PINS["harness"]["multichannel_lambda_valid_from"] &&
+    r.category in LAMBDA_SECTIONS && any(e -> predates(r, e), get(PINS["harness"], "recalibration", [])) &&
         return "regularized before its case's current λ calibration"
-    r.case_id in PINS["harness"]["multichannel_cases"] && r.category in LAMBDA_SECTIONS &&
-        r.ts < PINS["harness"]["multichannel_rho_valid_from"] && uses_rho(r) &&
-        return "ADMM row regularized before its case's current ρ calibration"
     toolkit(r) == "BART" && occursin("Wavelet", r.method) && r.ts < PINS["harness"]["bart_wavelet_valid_from"] &&
         return "BART L1-wavelet with random wavelet shifts"
     same_metric(r) || return "scored by image NRMSE, not held-out error"

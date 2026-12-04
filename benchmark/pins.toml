@@ -38,12 +38,6 @@ real_valid_from = "20261117-113000"
 # Rows of these real cases, every section, count from this run timestamp on: the pinned Ristretto
 # builds their coil maps (ESPIRiT) and references.
 multichannel_valid_from = "20261202-210240"
-# Their rows of the sections that read the λ files (Sparsity, Dynamic, Accuracy race) count from
-# this run timestamp on, the first run with the λ files in the repository.
-multichannel_lambda_valid_from = "20261203-024220"
-# Their rows of those sections that run a fixed-penalty ADMM (the λ file gives the toolkit a ρ for
-# the method) count from this run timestamp on, the first run with ρ refined in the λ files.
-multichannel_rho_valid_from = "20261203-092707"
 # BART's L1-wavelet rows count from this run timestamp on: the first run of `pics -n` (no random
 # wavelet shifts) with λ calibrated for it.
 bart_wavelet_valid_from = "20261203-013128"
@@ -51,6 +45,49 @@ multichannel_cases = [
     "real_2d_multichannel_cartesian", "real_2d_multichannel_radial", "real_multislice_multichannel_cartesian",
     "real_3d_multichannel_cartesian", "real_cine_multichannel_cartesian",
 ]
+
+# Recalibrations of the λ files. A row of a section that reads them (Sparsity, Dynamic, Accuracy
+# race) on one of `cases` counts from the run timestamp `from` on. `methods` narrows an entry to
+# those methods; `admm_only = true` narrows it to rows that run a fixed-penalty ADMM (the λ file
+# gives the toolkit a ρ for the method).
+
+# The λ files of the real multichannel cases enter the repository.
+[[harness.recalibration]]
+from = "20261203-024220"
+cases = [
+    "real_2d_multichannel_cartesian", "real_2d_multichannel_radial", "real_multislice_multichannel_cartesian",
+    "real_3d_multichannel_cartesian", "real_cine_multichannel_cartesian",
+]
+
+# ρ of their ADMM rows refined.
+[[harness.recalibration]]
+from = "20261203-092707"
+cases = [
+    "real_2d_multichannel_cartesian", "real_2d_multichannel_radial", "real_multislice_multichannel_cartesian",
+    "real_3d_multichannel_cartesian", "real_cine_multichannel_cartesian",
+]
+admm_only = true
+
+# ρ of the ADMM rows recalibrated on every toolkit's own grid, with λ picked on the best ρ.
+[[harness.recalibration]]
+from = "20261204-115605"
+cases = [
+    "shepp_logan_2d_1ch_cartesian", "shepp_logan_2d_8ch_cartesian", "shepp_logan_2d_8ch_radial",
+    "shepp_logan_3d_8ch_cartesian", "shepp_logan_multislice_8ch_cartesian", "torso_cine_8ch_cartesian",
+    "torso_cine_8ch_radial", "real_2d_1ch_cartesian",
+]
+admm_only = true
+
+# PDHG rows: Ristretto's curves remeasured (new target NRMSE), competitor curves refined around their
+# optimum.
+[[harness.recalibration]]
+from = "20261204-183000"
+cases = [
+    "shepp_logan_2d_1ch_cartesian", "shepp_logan_2d_8ch_cartesian", "shepp_logan_2d_8ch_radial",
+    "shepp_logan_3d_8ch_cartesian", "shepp_logan_multislice_8ch_cartesian", "torso_cine_8ch_cartesian",
+    "torso_cine_8ch_radial", "real_2d_1ch_cartesian",
+]
+methods = ["tv_pd", "atv_pd", "ttv_pd"]
 
 # One entry per machine. `hosts` is a regular expression over the hostname a run file records, or
 # a table of one per backend; `backends` maps each backend to the thread counts a complete result
