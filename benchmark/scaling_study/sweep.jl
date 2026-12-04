@@ -103,7 +103,7 @@ end
 
 function solve_error(c, acq, method, λ)
     reg = ristretto_regularizer(c, method, λ)
-    m = IterativeReconstruction(; regularization = reg, algorithm = ristretto_algorithm(method, maxit_of(method)))
+    m = IterativeReconstruction(; regularization = reg, algorithm = ristretto_algorithm(method, maxit_of(method); rho = admm_rho(c)))
     x = reconstruct(acq, m; verbosity = Silent())
     return Float64(mag_nrmse(Array(x), c.reference))
 end

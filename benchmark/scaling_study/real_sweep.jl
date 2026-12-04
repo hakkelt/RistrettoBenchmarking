@@ -238,7 +238,7 @@ end
 
 function solve(c, acq, method, λ, p)
     reg = ristretto_regularizer(c, method, λ)
-    m = IterativeReconstruction(; regularization = reg, algorithm = ristretto_algorithm(method, maxit_of(method)))
+    m = IterativeReconstruction(; regularization = reg, algorithm = ristretto_algorithm(method, maxit_of(method); rho = admm_rho(c)))
     return errors(Array(reconstruct(acq, m; verbosity = Silent())), p)
 end
 
