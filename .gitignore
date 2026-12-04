@@ -18,3 +18,4 @@ Manifest.toml
 /docs/build/
 # figures docs/figures.jl draws from results/ at build time
 /docs/src/assets/figures/
+__pycache__/

@@ -233,6 +233,7 @@ lscpu = Dict(strip(a) => strip(b) for (a, b) in (split(l, ":"; limit = 2) for l 
 manifest = merge(TOML.parsefile(joinpath(PROJECT, "Manifest.toml"))["deps"], TOML.parsefile(joinpath(MRIRECO_PROJECT, "Manifest.toml"))["deps"])
 pyversions = isfile(PYTHON) ? strip(read(setenv(`$PYTHON -c "import sys, sigpy, mrpro, torch, numpy; print(sys.version.split()[0], sigpy.__version__, mrpro.__version__, torch.__version__, numpy.__version__)"`, CHILD_ENV), String)) : ""
 gitref = strip(read(Cmd(`git rev-parse --short HEAD`; dir = REPO), String))
+ristretto_ref = strip(read(Cmd(`git rev-parse --short HEAD`; dir = joinpath(REPO, "Ristretto")), String))
 
 # A run restricted by `STARTUP_TOOLKITS` keeps the other toolkits' rows (and their raw samples) from
 # the previous `OUT`; each summary row records the day it was measured.
@@ -261,7 +262,8 @@ result = Dict(
     "numa_node" => NODE,
     "pinning" => string(PIN),
     "julia_version" => string(VERSION),
-    "ristretto_commit" => gitref,
+    "ristretto_commit" => ristretto_ref,
+    "benchmarking_commit" => gitref,
     "julia_packages" => Dict(p => get(manifest[p][1], "version", "dev") for p in ("MRIReco", "MIRT") if haskey(manifest, p)),
     "python" => pyversions == "" ? nothing : Dict(zip(("python", "sigpy", "mrpro", "torch", "numpy"), split(pyversions))),
     "bart_version" => isfile(BART) ? strip(read(`$BART version`, String)) : nothing,
