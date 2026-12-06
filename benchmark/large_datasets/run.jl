@@ -64,7 +64,7 @@ ensure_download_path!()
 
 # ---------------------------------------------------------------- case preparation
 
-const LARGE_CACHE_VERSION = 1
+const LARGE_CACHE_VERSION = 2
 
 # ESPIRiT takes 18 s per 320×256 slice and 38 s per 320² radial slice here, 1.6 h for the knee's
 # 320 readout positions; the calibration-region estimate takes seconds.
@@ -81,8 +81,14 @@ function prepare_knee()
     nky = maximum(Int(B._idx(p).kspace_encode_step_1) for p in raw.profiles) + 1
     nkz = maximum(Int(B._idx(p).slice) for p in raw.profiles) + 1
     nx = length(B._readout_range(raw.profiles[1]))
-    k = ComplexF32.(B._assemble_cartesian_3d_centre(raw, (nx, nky, nkz)))      # (kx, ky, kz, coil)
+    k = ComplexF32.(B._assemble_cartesian_3d_centre(raw, (nx, nky, nkz)))      # (kx, ky, z, coil)
     raw = nothing
+    # The file holds the partitions already inverse-Fourier transformed along kz, one image slice
+    # per `idx.slice`, with adjacent slices of opposite sign (an uncentred transform). Undoing the
+    # sign and transforming back along z gives the measured (kx, ky, kz) encodes, k-space centre
+    # in the middle.
+    k .*= reshape([isodd(z) ? -1.0f0 : 1.0f0 for z in 0:(nkz - 1)], 1, 1, :, 1)
+    k = centred_fft(k, (3,))
     acq = Ristretto.CartesianAcquisitionInfo(
         NamedDimsArray{(:kx, :ky, :kz, :coil)}(k); is3D = true,
     )
