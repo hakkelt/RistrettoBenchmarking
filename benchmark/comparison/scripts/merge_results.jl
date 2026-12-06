@@ -15,7 +15,8 @@
 #   - on a BART L1-wavelet row, its run is not older than [harness].bart_wavelet_valid_from;
 #   - on a BART GPU row, its run timed the whole pics call (it records bart_gpu_init_s);
 #   - an accuracy-race row raced to the target the calibration files give today;
-#   - the case and race are still run (EXCLUDED_CASES, EXCLUDED_RACE_CASES), the row is a
+#   - the case and race are still run (EXCLUDED_CASES, EXCLUDED_RACE_CASES), its toolkit and method
+#     are not left out by a [[harness.excluded]] entry, the row is a
 #     measurement of its framework (not the Ristretto reference of a competitor-only run), and
 #     held-out cases are scored by held-out error.
 #
@@ -126,7 +127,8 @@ end
 
 measured(r) = (p = get(run_of(r), "frameworks_filter", nothing); p === nothing || any(x -> occursin(x, lowercase(r.framework)), p))
 same_metric(r) = !(r.case_id in HELDOUT_CASES) || r.case_id in get(run_of(r), "heldout_cases", String[])
-excluded(r) = r.case_id in EXCLUDED_CASES || (r.category == "Accuracy race" && r.case_id in EXCLUDED_RACE_CASES)
+excluded(r) = r.case_id in EXCLUDED_CASES || (r.category == "Accuracy race" && r.case_id in EXCLUDED_RACE_CASES) ||
+    any(e -> toolkit(r) == e["toolkit"] && row_method(r) in e["methods"], get(PINS["harness"], "excluded", []))
 function in_scope(r)
     m = machine_of(r)
     return m !== nothing && haskey(PINS["machines"][m]["backends"], r.backend) && !excluded(r) && measured(r)

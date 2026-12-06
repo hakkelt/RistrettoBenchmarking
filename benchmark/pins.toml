@@ -93,6 +93,13 @@ cases = [
 ]
 methods = ["tv_pd", "atv_pd", "ttv_pd"]
 
+# Rows the published results leave out: `methods` of `toolkit`, in every section and on every backend.
+# MRpro's PDHG does not converge at the calibration budget: its NRMSE over λ has several separate
+# minima, so the λ picked on that curve does not reproduce in a run.
+[[harness.excluded]]
+toolkit = "MRpro"
+methods = ["tv_pd", "atv_pd", "ttv_pd"]
+
 # One entry per machine. `hosts` is a regular expression over the hostname a run file records, or
 # a table of one per backend; `backends` maps each backend to the thread counts a complete result
 # set has. A machine with `complete = true` is expected to run the whole suite: every row a run
