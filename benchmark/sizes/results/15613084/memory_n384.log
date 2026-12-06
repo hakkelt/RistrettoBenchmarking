@@ -4,7 +4,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "Ristretto"
 │      "method"  => "cgsense"
-│      "wall_s"  => 10.29
+│      "wall_s"  => 10.11
 └      ⋮         => ⋮
 ┌ Info: Ristretto
 │   m = "wavelet"
@@ -12,7 +12,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "Ristretto"
 │      "method"  => "wavelet"
-│      "wall_s"  => 15.26
+│      "wall_s"  => 14.68
 └      ⋮         => ⋮
 ┌ Info: BART
 │   m = "cgsense"
@@ -20,7 +20,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "BART"
 │      "method"  => "cgsense"
-│      "wall_s"  => 0.16
+│      "wall_s"  => 0.92
 └      ⋮         => ⋮
 ┌ Info: BART
 │   m = "wavelet"
@@ -28,7 +28,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "BART"
 │      "method"  => "wavelet"
-│      "wall_s"  => 0.67
+│      "wall_s"  => 1.06
 └      ⋮         => ⋮
 ┌ Info: MRIReco
 │   m = "cgsense"
@@ -36,7 +36,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "MRIReco"
 │      "method"  => "cgsense"
-│      "wall_s"  => 1.89
+│      "wall_s"  => 20.02
 └      ⋮         => ⋮
 ┌ Info: MRIReco
 │   m = "wavelet"
@@ -44,7 +44,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "MRIReco"
 │      "method"  => "wavelet"
-│      "wall_s"  => 1.9
+│      "wall_s"  => 22.23
 └      ⋮         => ⋮
 ┌ Info: SigPy
 │   m = "cgsense"
@@ -52,7 +52,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "SigPy"
 │      "method"  => "cgsense"
-│      "wall_s"  => 3.08
+│      "wall_s"  => 3.44
 └      ⋮         => ⋮
 ┌ Info: SigPy
 │   m = "wavelet"
@@ -60,7 +60,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "SigPy"
 │      "method"  => "wavelet"
-│      "wall_s"  => 6.15
+│      "wall_s"  => 6.36
 └      ⋮         => ⋮
 ┌ Info: MRpro
 │   m = "cgsense"
@@ -68,7 +68,7 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "MRpro"
 │      "method"  => "cgsense"
-│      "wall_s"  => 3.61
+│      "wall_s"  => 4.08
 └      ⋮         => ⋮
 ┌ Info: MRpro
 │   m = "wavelet"
@@ -76,5 +76,5 @@
 │    Dict{String, Any} with 7 entries:
 │      "toolkit" => "MRpro"
 │      "method"  => "wavelet"
-│      "wall_s"  => 4.81
+│      "wall_s"  => 5.04
 └      ⋮         => ⋮

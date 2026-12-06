@@ -1,102 +1,102 @@
 {
   "coils": 8,
-  "date": "2026-12-04T06:21:20.464",
-  "host": "x1000c4s0b0n1",
-  "numactl": "policy: bind\npreferred node: 3\nphyscpubind: 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 \ncpubind: 3 \nnodebind: 3 \nmembind: 3 \npreferred: 3 \n",
+  "date": "2026-12-06T14:49:29.784",
+  "host": "x1001c4s3b0n1",
+  "numactl": "policy: default\npreferred node: current\nphyscpubind: 44 45 46 47 52 53 54 55 56 57 58 59 60 61 62 63 \ncpubind: 2 3 \nnodebind: 2 3 \nmembind: 0 1 2 3 \npreferred: \n",
   "nx": 128,
   "ny": 128,
   "rows": [
     {
       "error": null,
-      "max_rss_mb": 727.71875,
+      "max_rss_mb": 705.17578125,
       "method": "cgsense",
       "nrmse": 0.37730387,
       "status": "ok",
       "toolkit": "Ristretto",
-      "wall_s": 9.75
+      "wall_s": 9.95
     },
     {
       "error": null,
-      "max_rss_mb": 719.21875,
+      "max_rss_mb": 705.34765625,
       "method": "wavelet",
       "nrmse": 0.2687072,
       "status": "ok",
       "toolkit": "Ristretto",
-      "wall_s": 12.14
+      "wall_s": 12.41
     },
     {
       "error": null,
-      "max_rss_mb": 13.34765625,
+      "max_rss_mb": 16.19140625,
       "method": "cgsense",
-      "nrmse": null,
-      "status": "ok",
-      "toolkit": "BART",
-      "wall_s": 0.03
-    },
-    {
-      "error": null,
-      "max_rss_mb": 14.51953125,
-      "method": "wavelet",
       "nrmse": null,
       "status": "ok",
       "toolkit": "BART",
       "wall_s": 0.1
     },
     {
-      "error": "ERROR: LoadError: ArgumentError: Package MRIReco not found in current path.\n- Run `import Pkg; Pkg.add(\"MRIReco\")` to install the MRIReco package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2559 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2542\n  [4] require\n    @ ./loading.jl:2518 [inlined]\n  [5] eval_import_path\n    @ ./module.jl:36 [inlined]\n  [6] eval_import_path_all(at::Module, path::Expr, keyword::String)\n    @ Base ./module.jl:60\n  [7] _eval_using(to::Module, path::Expr)\n    @ Base ./module.jl:137\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] top-level scope\n    @ ./timing.jl:463\n [11] include(mod::Module, _path::String)\n    @ Base ./Base.jl:309\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:344\n [13] _start()\n    @ Base ./client.jl:577\nin expression starting at /project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrireco.jl:7\n",
-      "max_rss_mb": 311.703125,
-      "method": "cgsense",
-      "nrmse": null,
-      "status": "error",
-      "toolkit": "MRIReco",
-      "wall_s": 1.86
-    },
-    {
-      "error": "ERROR: LoadError: ArgumentError: Package MRIReco not found in current path.\n- Run `import Pkg; Pkg.add(\"MRIReco\")` to install the MRIReco package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2559 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2542\n  [4] require\n    @ ./loading.jl:2518 [inlined]\n  [5] eval_import_path\n    @ ./module.jl:36 [inlined]\n  [6] eval_import_path_all(at::Module, path::Expr, keyword::String)\n    @ Base ./module.jl:60\n  [7] _eval_using(to::Module, path::Expr)\n    @ Base ./module.jl:137\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] top-level scope\n    @ ./timing.jl:463\n [11] include(mod::Module, _path::String)\n    @ Base ./Base.jl:309\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:344\n [13] _start()\n    @ Base ./client.jl:577\nin expression starting at /project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrireco.jl:7\n",
-      "max_rss_mb": 297.88671875,
+      "error": null,
+      "max_rss_mb": 14.2109375,
       "method": "wavelet",
       "nrmse": null,
-      "status": "error",
-      "toolkit": "MRIReco",
-      "wall_s": 1.81
+      "status": "ok",
+      "toolkit": "BART",
+      "wall_s": 0.18
     },
     {
       "error": null,
-      "max_rss_mb": 296.41015625,
+      "max_rss_mb": 850.6640625,
+      "method": "cgsense",
+      "nrmse": 0.37730176133748916,
+      "status": "ok",
+      "toolkit": "MRIReco",
+      "wall_s": 19.46
+    },
+    {
+      "error": null,
+      "max_rss_mb": 776.6796875,
+      "method": "wavelet",
+      "nrmse": 0.26804375082028636,
+      "status": "ok",
+      "toolkit": "MRIReco",
+      "wall_s": 20.57
+    },
+    {
+      "error": null,
+      "max_rss_mb": 296.546875,
       "method": "cgsense",
       "nrmse": 0.3773016631603241,
       "status": "ok",
       "toolkit": "SigPy",
-      "wall_s": 2.74
+      "wall_s": 2.78
     },
     {
       "error": null,
-      "max_rss_mb": 338.1640625,
+      "max_rss_mb": 338.28515625,
       "method": "wavelet",
-      "nrmse": 0.2741334140300751,
+      "nrmse": 0.2741594910621643,
       "status": "ok",
       "toolkit": "SigPy",
-      "wall_s": 3.07
+      "wall_s": 3.58
     },
     {
       "error": null,
-      "max_rss_mb": 375.7265625,
+      "max_rss_mb": 372.55859375,
       "method": "cgsense",
       "nrmse": 0.37730172276496887,
       "status": "ok",
       "toolkit": "MRpro",
-      "wall_s": 3.4
+      "wall_s": 3.99
     },
     {
       "error": null,
-      "max_rss_mb": 385.21484375,
+      "max_rss_mb": 380.6015625,
       "method": "wavelet",
       "nrmse": 0.27449798583984375,
       "status": "ok",
       "toolkit": "MRpro",
-      "wall_s": 3.74
+      "wall_s": 4.35
     }
   ],
-  "slurm_job": "15613084",
+  "slurm_job": "15661374",
   "threads": 8
 }

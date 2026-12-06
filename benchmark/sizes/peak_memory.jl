@@ -14,6 +14,7 @@ load_site_env!()
 const DATADIR, THREADS, OUTFILE = ARGS[1], parse(Int, ARGS[2]), ARGS[3]
 const JULIA = joinpath(Sys.BINDIR, "julia")
 const PROJECT = normpath(joinpath(@__DIR__, "..", "comparison"))
+const MRIRECO_PROJECT = normpath(joinpath(@__DIR__, "..", "mrireco"))
 const PYTHON = get(ENV, "RISTRETTO_BENCH_SIGPY_PYTHON", "")
 const BART = get(ENV, "RISTRETTO_BENCH_BART_OPENBLAS", "")
 const STARTUP = normpath(joinpath(@__DIR__, "..", "startup"))
@@ -29,7 +30,8 @@ const CHILD_ENV = merge(
         "BART_USE_FFTW_WISDOM" => "0", "PYTHONWARNINGS" => "ignore",
     ),
 )
-const JL = `$JULIA --startup-file=no --project=$PROJECT -t $THREADS`
+# MRIReco's solve runs in its own environment, as in the startup benchmark.
+julia_cmd(name) = `$JULIA --startup-file=no --project=$(name == "MRIReco" ? MRIRECO_PROJECT : PROJECT) -t $THREADS`
 
 function solve_cmd(name, m)
     args = [DATADIR, m, "1", string(NX), string(NY), string(NC), string(MAXIT[m]), string(λ(name, m))]
@@ -42,7 +44,7 @@ function solve_cmd(name, m)
             "SigPy" => "solve_sigpy.py", "MRpro" => "solve_mrpro.py"
         )[name]
     )
-    return endswith(script, ".jl") ? `$JL $script $args` : `$PYTHON $script $args`
+    return endswith(script, ".jl") ? `$(julia_cmd(name)) $script $args` : `$PYTHON $script $args`
 end
 
 rows = Any[]

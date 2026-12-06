@@ -1,102 +1,102 @@
 {
   "coils": 8,
-  "date": "2026-12-04T06:22:21.466",
-  "host": "x1000c4s0b0n1",
-  "numactl": "policy: bind\npreferred node: 3\nphyscpubind: 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 \ncpubind: 3 \nnodebind: 3 \nmembind: 3 \npreferred: 3 \n",
+  "date": "2026-12-06T14:54:15.362",
+  "host": "x1001c4s3b0n1",
+  "numactl": "policy: default\npreferred node: current\nphyscpubind: 44 45 46 47 52 53 54 55 56 57 58 59 60 61 62 63 \ncpubind: 2 3 \nnodebind: 2 3 \nmembind: 0 1 2 3 \npreferred: \n",
   "nx": 255,
   "ny": 255,
   "rows": [
     {
       "error": null,
-      "max_rss_mb": 758.94921875,
+      "max_rss_mb": 796.16015625,
       "method": "cgsense",
       "nrmse": 0.23678581,
       "status": "ok",
       "toolkit": "Ristretto",
-      "wall_s": 12.06
+      "wall_s": 38.65
     },
     {
       "error": null,
-      "max_rss_mb": 875.51171875,
+      "max_rss_mb": 810.77734375,
       "method": "wavelet",
       "nrmse": 0.15453325,
       "status": "ok",
       "toolkit": "Ristretto",
-      "wall_s": 24.72
+      "wall_s": 25.43
     },
     {
       "error": null,
-      "max_rss_mb": 68.296875,
+      "max_rss_mb": 63.73046875,
       "method": "cgsense",
       "nrmse": null,
       "status": "ok",
       "toolkit": "BART",
-      "wall_s": 0.08
+      "wall_s": 0.46
     },
     {
       "error": null,
-      "max_rss_mb": 70.28515625,
+      "max_rss_mb": 63.4140625,
       "method": "wavelet",
       "nrmse": null,
       "status": "ok",
       "toolkit": "BART",
-      "wall_s": 0.29
-    },
-    {
-      "error": "ERROR: LoadError: ArgumentError: Package MRIReco not found in current path.\n- Run `import Pkg; Pkg.add(\"MRIReco\")` to install the MRIReco package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2559 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2542\n  [4] require\n    @ ./loading.jl:2518 [inlined]\n  [5] eval_import_path\n    @ ./module.jl:36 [inlined]\n  [6] eval_import_path_all(at::Module, path::Expr, keyword::String)\n    @ Base ./module.jl:60\n  [7] _eval_using(to::Module, path::Expr)\n    @ Base ./module.jl:137\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] top-level scope\n    @ ./timing.jl:463\n [11] include(mod::Module, _path::String)\n    @ Base ./Base.jl:309\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:344\n [13] _start()\n    @ Base ./client.jl:577\nin expression starting at /project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrireco.jl:7\n",
-      "max_rss_mb": 299.64453125,
-      "method": "cgsense",
-      "nrmse": null,
-      "status": "error",
-      "toolkit": "MRIReco",
-      "wall_s": 1.79
-    },
-    {
-      "error": "ERROR: LoadError: ArgumentError: Package MRIReco not found in current path.\n- Run `import Pkg; Pkg.add(\"MRIReco\")` to install the MRIReco package.\nStacktrace:\n  [1] macro expansion\n    @ ./loading.jl:2559 [inlined]\n  [2] macro expansion\n    @ ./lock.jl:376 [inlined]\n  [3] __require(into::Module, mod::Symbol)\n    @ Base ./loading.jl:2542\n  [4] require\n    @ ./loading.jl:2518 [inlined]\n  [5] eval_import_path\n    @ ./module.jl:36 [inlined]\n  [6] eval_import_path_all(at::Module, path::Expr, keyword::String)\n    @ Base ./module.jl:60\n  [7] _eval_using(to::Module, path::Expr)\n    @ Base ./module.jl:137\n  [8] top-level scope\n    @ none:1\n  [9] eval(m::Module, e::Any)\n    @ Core ./boot.jl:489\n [10] top-level scope\n    @ ./timing.jl:463\n [11] include(mod::Module, _path::String)\n    @ Base ./Base.jl:309\n [12] exec_options(opts::Base.JLOptions)\n    @ Base ./client.jl:344\n [13] _start()\n    @ Base ./client.jl:577\nin expression starting at /project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrireco.jl:7\n",
-      "max_rss_mb": 298.75390625,
-      "method": "wavelet",
-      "nrmse": null,
-      "status": "error",
-      "toolkit": "MRIReco",
-      "wall_s": 1.79
+      "wall_s": 0.65
     },
     {
       "error": null,
-      "max_rss_mb": 322.2578125,
+      "max_rss_mb": 960.0,
+      "method": "cgsense",
+      "nrmse": 0.2367753943495112,
+      "status": "ok",
+      "toolkit": "MRIReco",
+      "wall_s": 19.09
+    },
+    {
+      "error": null,
+      "max_rss_mb": 900.265625,
+      "method": "wavelet",
+      "nrmse": 0.12736633328986202,
+      "status": "ok",
+      "toolkit": "MRIReco",
+      "wall_s": 42.62
+    },
+    {
+      "error": null,
+      "max_rss_mb": 320.984375,
       "method": "cgsense",
       "nrmse": 0.23677532374858856,
       "status": "ok",
       "toolkit": "SigPy",
-      "wall_s": 2.53
+      "wall_s": 3.08
     },
     {
       "error": null,
-      "max_rss_mb": 367.05078125,
+      "max_rss_mb": 365.11328125,
       "method": "wavelet",
-      "nrmse": 0.1507994383573532,
+      "nrmse": 0.15080565214157104,
       "status": "ok",
       "toolkit": "SigPy",
-      "wall_s": 4.61
+      "wall_s": 5.01
     },
     {
       "error": null,
-      "max_rss_mb": 433.45703125,
+      "max_rss_mb": 449.05859375,
       "method": "cgsense",
       "nrmse": 0.23677529394626617,
       "status": "ok",
       "toolkit": "MRpro",
-      "wall_s": 3.37
+      "wall_s": 4.03
     },
     {
       "error": "/project/c_mrrecon/venvs/py314-paper/lib/python3.14/site-packages/ismrmrd/image.py:45: DeprecationWarning: Due to '_pack_', the 'ImageHeader' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.\n  class ImageHeader(FlagsMixin, EqualityMixin, ctypes.Structure):\n/project/c_mrrecon/venvs/py314-paper/lib/python3.14/site-packages/ismrmrd/waveform.py:10: DeprecationWarning: Due to '_pack_', the 'WaveformHeader' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.\n  class WaveformHeader(FlagsMixin, EqualityMixin, ctypes.Structure):\nTraceback (most recent call last):\n  File \"/project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrpro.py\", line 46, in <module>\n    measure(np, solve, t_import, t_setup, ref)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/child_common.py\", line 40, in measure\n    x = solve()\n  File \"/project/c_mrrecon/RistrettoBenchmarking/benchmark/startup/solve_mrpro.py\", line 38, in solve\n    W = WaveletOp(domain_shape=tuple(b.shape[-2:]), dim=(-2, -1), wavelet_name=WAVELET_NAME, level=WAVELET_LEVELS)\n  File \"/project/c_mrrecon/venvs/py314-paper/lib/python3.14/site-packages/mrpro/operators/WaveletOp.py\", line 103, in __init__\n    raise NotImplementedError(\n    ...<2 lines>...\n    )\nNotImplementedError: ptwt only supports wavelet transforms for tensors with even number of entries for all considered dimensions.\n",
-      "max_rss_mb": 398.46484375,
+      "max_rss_mb": 398.62109375,
       "method": "wavelet",
       "nrmse": null,
       "status": "error",
       "toolkit": "MRpro",
-      "wall_s": 3.52
+      "wall_s": 4.14
     }
   ],
-  "slurm_job": "15613084",
+  "slurm_job": "15661374",
   "threads": 8
 }
