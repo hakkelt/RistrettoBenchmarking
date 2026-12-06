@@ -379,7 +379,7 @@ end
 
 # ------------------------------------------------------------------ problem size
 
-const SIZES = joinpath(BENCH, "sizes", "results", "15137010")
+const SIZES = joinpath(BENCH, "sizes", "results", "15613084")
 
 function size_rows()
     out = Dict{Tuple{String, String, Int, Int}, Any}()   # (category, toolkit, threads, n) => row
