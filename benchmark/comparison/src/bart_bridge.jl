@@ -6,7 +6,7 @@ using BartIO
     run_bart(num_outputs::Int, cmd::String, inputs...)
 
 Wrapper around `BartIO.bart` that standardises the BART environment. `TOOLBOX_PATH` must name
-the BART build; `_setup.jl` sets it from `RISTRETTO_BENCH_BART_MKL` / `RISTRETTO_BENCH_BART_OPENBLAS`,
+the BART build; `_setup.jl` sets it from `RISTRETTO_BENCH_BART_OPENBLAS` / `RISTRETTO_BENCH_BART_CUDA`,
 and sets `BART_USE_FFTW_WISDOM` (`RISTRETTO_BENCH_BART_MEASURE`).
 """
 function run_bart(num_outputs::Int, cmd::String, inputs...)
@@ -54,7 +54,7 @@ function run_bart_timed(
 end
 
 _check_toolbox_path() = haskey(ENV, "TOOLBOX_PATH") || error(
-    "TOOLBOX_PATH is not set: configure RISTRETTO_BENCH_BART_MKL / RISTRETTO_BENCH_BART_OPENBLAS in " *
+    "TOOLBOX_PATH is not set: configure RISTRETTO_BENCH_BART_OPENBLAS / RISTRETTO_BENCH_BART_CUDA in " *
         "benchmark/slurm/site.env"
 )
 

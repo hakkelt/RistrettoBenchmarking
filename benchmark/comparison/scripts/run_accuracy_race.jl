@@ -1,5 +1,5 @@
 # Section: time-to-target-accuracy — the fair cross-toolkit comparison.
-#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_accuracy_race.jl --threads=N [--use-mkl] [--data=synthetic|real|all] [--cases=...]
+#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_accuracy_race.jl --threads=N [--data=synthetic|real|all] [--cases=...]
 #
 # ## Why not a fixed iteration count
 #

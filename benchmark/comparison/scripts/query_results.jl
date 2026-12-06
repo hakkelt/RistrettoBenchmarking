@@ -5,7 +5,7 @@
 #
 #   julia --project=benchmark/comparison benchmark/comparison/scripts/query_results.jl
 #   julia --project=benchmark/comparison benchmark/comparison/scripts/query_results.jl --source=slurm
-#   julia --project=benchmark/comparison benchmark/comparison/scripts/query_results.jl --backend=mkl --threads=16 --case=shepp_logan_2d
+#   julia --project=benchmark/comparison benchmark/comparison/scripts/query_results.jl --backend=openblas --threads=16 --case=shepp_logan_2d
 using Printf
 
 include(joinpath(@__DIR__, "..", "..", "..", "Ristretto", "benchmark", "utils", "results_store.jl"))

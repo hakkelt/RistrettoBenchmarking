@@ -37,9 +37,6 @@ if [ -z "${JULIA_BIN:-}" ] || [ ! -x "$JULIA_BIN" ]; then
 fi
 export JULIA_BIN
 
-# libiomp5 (MKL) reads this once at load: without it MKL's idle workers spin and crowd out the
-# threads being measured. Kept until the BLAS-policy work shows it is no longer needed.
-export KMP_BLOCKTIME="${KMP_BLOCKTIME:-0}"
 # BartIO writes every BART input/output .cfl through `tempdir()`. Keep that on tmpfs whatever the
 # node's /tmp happens to be: on Lustre an 8 MiB `bart copy` measured 2230 ms against 130 ms on
 # tmpfs (test node, 2026-09-23). Pages land on the writer's NUMA domain under --membind.

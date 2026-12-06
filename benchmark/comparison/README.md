@@ -68,7 +68,7 @@ combinations are skipped; the table in `supports` (`_toolkits.jl`) lists what ea
 so they cannot share a process) and is the normal entry point:
 
 ```sh
-julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_all.jl --threads=N [--use-mkl]
+julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_all.jl --threads=N
 ```
 
 ## GPU
@@ -125,7 +125,7 @@ runtime is too new, so that machine runs `torch==2.5.1` from the `cu121` index w
 driver needs none of that. BART runs inside WSL 2 there (see `benchmark/local/bart_wsl/`), built with
 CUDA from conda-forge (`cuda-nvcc`, `libcufft-dev`, `libcublas-dev`; GCC 14 needs CUDA ≥ 12.8).
 
-A GPU run has one host thread and OpenBLAS as the host BLAS (`-t 1 --threads=1`, no `--use-mkl`),
+A GPU run has one host thread and OpenBLAS as the host BLAS (`-t 1 --threads=1`),
 and refuses to start otherwise. The device does the work, and MRIReco's GPU path is wrong with more than one
 Julia thread: its operators issue kernels from parallel tasks on unordered CUDA streams, which
 returned different, wrong images on every call (NaN on the radial and L1-wavelet rows), while at
@@ -165,8 +165,8 @@ subprocess:
 
 ```sh
 # re-verify one suspect BART timing without paying for the other three toolkits or 7 other sections
-julia --project=benchmark/comparison -t 16 --use-mkl benchmark/comparison/scripts/run_all.jl \
-    --threads=16 --use-mkl --sections=dynamic --cases=low-rank --frameworks=BART
+julia --project=benchmark/comparison -t 16 benchmark/comparison/scripts/run_all.jl \
+    --threads=16 --sections=dynamic --cases=low-rank --frameworks=BART
 ```
 
 Every section checks `should_run` / `should_run_framework` (`_setup.jl`) *before* paying for a

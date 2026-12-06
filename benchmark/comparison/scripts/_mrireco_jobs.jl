@@ -79,12 +79,12 @@ the knobs the toolkit code reads, and the metadata its run files record, so a qu
 with this process's.
 """
 mrireco_meta() = (;
-    device = DEVICE, threads = NUM_THREADS, use_mkl = USE_MKL, backend = BACKEND,
+    device = DEVICE, threads = NUM_THREADS, backend = BACKEND,
     framework = framework_label(:mrireco), ctype = CMP_CTYPE, cg_iters = CMP_CG_ITERS, rho = CMP_RHO,
     results_root = normpath(joinpath(@__DIR__, "..", "results")),
     record = (;
         cases_filter = CASE_FILTER, frameworks_filter = FRAMEWORK_FILTER, data = DATA,
-        small = small_mode(), cine_frames = cine_frames(), device = String(DEVICE),
+        small = small_mode(), image_n = image_n(), cine_frames = cine_frames(), device = String(DEVICE),
         placement = get(ENV, "RISTRETTO_BENCH_PLACEMENT", "isolated"),
         heldout_cases = collect(HELDOUT_CASES),
     ),

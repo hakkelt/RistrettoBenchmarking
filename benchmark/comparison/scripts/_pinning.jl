@@ -2,8 +2,7 @@
 # process (`_setup.jl`) and the MRIReco process (`mrireco/run_section.jl`), so both time their
 # toolkits on the same cores under the same settings. It loads no toolkit.
 #
-# Expects `NUM_THREADS`, `USE_MKL` and `env_flag` (Ristretto's `benchmark/utils/config.jl`) to be
-# defined, and MKL to be loaded already when `USE_MKL`.
+# Expects `NUM_THREADS` and `env_flag` (Ristretto's `benchmark/utils/config.jl`) to be defined.
 
 using LinearAlgebra
 using ThreadPinning
@@ -44,13 +43,11 @@ if Sys.iswindows()
 else
     pinthreads(PINNED_CPUS)
 end
-# No `mkl_set_dynamic(0)`: timed with and without it, MKL's own dynamic adjustment measured the same.
 const CPU_STR = join(PINNED_CPUS, ",")
 @info "Julia threads pinned" CPU_STR
 
 ENV["OMP_NUM_THREADS"] = string(NUM_THREADS)
 ENV["OPENBLAS_NUM_THREADS"] = string(NUM_THREADS)
-ENV["MKL_NUM_THREADS"] = string(NUM_THREADS)
 ENV["GOMP_CPU_AFFINITY"] = CPU_STR
 ENV["KMP_AFFINITY"] = "granularity=fine,proclist=[$CPU_STR],explicit"
 ENV["OMP_PROC_BIND"] = "close"
@@ -90,11 +87,6 @@ function check_environment()
     )
     BLAS.get_num_threads() != NUM_THREADS && error(
         "BLAS is pinned to $(BLAS.get_num_threads()) threads, not the requested $NUM_THREADS",
-    )
-    USE_MKL && get(ENV, "KMP_BLOCKTIME", "") != "0" && error(
-        "MKL is enabled but KMP_BLOCKTIME is $(get(ENV, "KMP_BLOCKTIME", "unset")), not \"0\" -- " *
-            "export it before starting Julia (see docs/src/high-level/performance.md); MKL's " *
-            "worker threads will otherwise spin and crowd out the ones being measured",
     )
     return nothing
 end

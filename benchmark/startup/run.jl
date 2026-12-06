@@ -66,7 +66,7 @@ const CHILD_ENV = merge(
     filter(p -> !startswith(p.first, "JULIA_NUM_THREADS"), Dict(ENV)),
     Dict(
         "OMP_NUM_THREADS" => string(THREADS), "OPENBLAS_NUM_THREADS" => string(THREADS),
-        "MKL_NUM_THREADS" => string(THREADS), "OMP_PROC_BIND" => "close", "OMP_PLACES" => "{$CPU_STR}",
+        "OMP_PROC_BIND" => "close", "OMP_PLACES" => "{$CPU_STR}",
         "GOMP_CPU_AFFINITY" => CPU_STR, "BART_USE_FFTW_WISDOM" => "0", "PYTHONWARNINGS" => "ignore",
     ),
 )

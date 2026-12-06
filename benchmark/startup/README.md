@@ -38,7 +38,7 @@ records the NRMSE of the harness's own Ristretto reconstruction (`ristretto_reco
 reconstruction itself, reaches a different one.
 
 Every child runs pinned to the same 8 physical cores of one NUMA domain (`numactl`), with
-OpenMP / OpenBLAS / MKL / PyTorch at 8 threads, Julia at `-t 8`, and BLAS and FFTW as
+OpenMP / OpenBLAS / PyTorch at 8 threads, Julia at `-t 8`, and BLAS and FFTW as
 `../comparison/scripts/_setup.jl` sets them (MRIReco keeps its own BLAS choice). BART is the
 OpenBLAS build. Toolkits are interleaved within each repetition.
 

@@ -10,7 +10,7 @@
 # `--cpu-model` (`AMD EPYC 7763` for the cluster the committed snapshots come from).
 #
 #   julia --project=benchmark/comparison benchmark/comparison/scripts/export_snapshot.jl
-#   julia --project=benchmark/comparison benchmark/comparison/scripts/export_snapshot.jl --backend=mkl --threads=16
+#   julia --project=benchmark/comparison benchmark/comparison/scripts/export_snapshot.jl --backend=openblas --threads=16
 #   julia --project=benchmark/comparison benchmark/comparison/scripts/export_snapshot.jl --cpu-model="AMD EPYC 7763 64-Core Processor"
 #   julia --project=benchmark/comparison benchmark/comparison/scripts/export_snapshot.jl --machine=workstation --host=<hostname>
 #

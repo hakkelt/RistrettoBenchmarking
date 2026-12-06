@@ -17,7 +17,6 @@ const JOB_FILE = only(ARGS)
 const JOBS = deserialize(JOB_FILE)
 const META = JOBS.meta
 const NUM_THREADS = META.threads
-const USE_MKL = META.use_mkl
 const DEVICE = META.device
 const ON_GPU = DEVICE === :cuda
 Threads.nthreads() == NUM_THREADS ||
@@ -33,9 +32,6 @@ if ON_GPU
     GPUEnv.activate(; include_cpu_backends = false, only_first = true, persist = true)
     using CUDA
     CUDA.functional() || error("--device=cuda but CUDA is not functional on $(gethostname())")
-end
-if USE_MKL
-    using MKL
 end
 include(joinpath(@__DIR__, "..", "_pinning.jl"))
 using FFTW
@@ -177,7 +173,7 @@ function record(name, rows)
         name, META.backend, NUM_THREADS, rows; root = META.results_root,
         hostname = gethostname(), cpu_model = Sys.cpu_info()[1].model, cpu_threads = Sys.CPU_THREADS,
         julia_version = string(VERSION), julia_threads = Threads.nthreads(),
-        blas_vendor = BLAS.get_config().loaded_libs[1].libname, use_mkl = USE_MKL, bart_binary = "",
+        blas_vendor = BLAS.get_config().loaded_libs[1].libname, bart_binary = "",
         pinned_cpus = CPU_STR, gpu = ON_GPU ? CUDA.name(CUDA.device()) : nothing,
         toolkit_versions = Dict("MRIReco" => string(pkgversion(MRIReco))), META.record...,
     )

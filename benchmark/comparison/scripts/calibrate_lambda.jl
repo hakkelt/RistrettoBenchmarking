@@ -1,7 +1,7 @@
 # Per-case, per-toolkit λ and ADMM-penalty calibration for the matched-accuracy comparison.
 #
 #   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/calibrate_lambda.jl --threads=N \
-#       [--use-mkl] [--cases=...] [--data=...] [--frameworks=ristretto,bart,...] [--methods=tv,lowrank,...]
+#       [--cases=...] [--data=...] [--frameworks=ristretto,bart,...] [--methods=tv,lowrank,...]
 #
 # For every catalog case (synthetic by default; `--cases=` narrows by case id or method label), every
 # regularized method the case admits (`--methods=` narrows by method symbol), and every toolkit that
@@ -424,7 +424,7 @@ function write_calibration!(c::BenchCase, fresh::Dict{String, Any})
             "case_id" => c.id, "data_source" => c.source, "iterations" => IT_CAL, "error_metric" => error_metric(c),
             "rho_decades" => RHO_DECADES,
             "small" => small_mode(), "image_n" => image_n(), "cine_frames" => cine_frames(),
-            "backend" => USE_MKL ? "mkl" : "openblas", "threads" => NUM_THREADS, "device" => String(DEVICE),
+            "backend" => "openblas", "threads" => NUM_THREADS, "device" => String(DEVICE),
             "git" => Dict(pairs(git_ref(normpath(joinpath(@__DIR__, "..", "..", ".."))))),
         )
         # Written aside and moved into place, so a failed write cannot truncate the case's file. The

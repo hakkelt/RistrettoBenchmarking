@@ -1,7 +1,7 @@
 # Section: non-Cartesian DCF adjoint (gridding) of every non-Cartesian catalog case — Ristretto vs BART
 # vs SigPy vs MRIReco vs MIRT vs MRpro, all on the case's own ramp DCF except MRIReco, whose `direct`
 # reconstruction applies its own density compensation.
-#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_noncart.jl --threads=N [--use-mkl] [--data=synthetic|real|all]
+#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_noncart.jl --threads=N [--data=synthetic|real|all]
 #
 # ## The toolkits do not grid at the same accuracy by default
 #

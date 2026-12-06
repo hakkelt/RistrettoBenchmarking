@@ -10,7 +10,7 @@
 #       [--backends=openblas] [--prepare] [--small] [--no-pin] [run_all.jl flags...]
 #
 #   --threads=LIST    thread counts, comma separated (default: 1..N-physical-cores, powers of two)
-#   --backends=LIST   openblas, mkl and/or cuda (default: openblas). cuda runs every section but kspace
+#   --backends=LIST   openblas and/or cuda (default: openblas). cuda runs every section but kspace
 #                     on the GPU (run_all.jl --device=cuda) at one host thread, whatever --threads says,
 #                     with no affinity mask (the driver's and the toolkits' host threads need more than one core),
 #                     with the BART build RISTRETTO_BENCH_BART_CUDA names and the Python interpreter
@@ -110,7 +110,8 @@ foreach ($t in $THREADS) {
 }
 
 # Same process-wide settings as slurm/common.sh; Windows has no /dev/shm, so the temporary directory
-# stays the user's unless TMPDIR_BENCH names one (a RAM disk, say).
+# stays the user's unless TMPDIR_BENCH names one (a RAM disk, say). PyTorch on Windows (MRpro) runs on
+# Intel's OpenMP runtime, whose idle workers spin unless KMP_BLOCKTIME is 0.
 if (-not $env:KMP_BLOCKTIME) { $env:KMP_BLOCKTIME = '0' }
 if ($env:TMPDIR_BENCH) { $env:TMPDIR = $env:TMPDIR_BENCH; $env:TEMP = $env:TMPDIR_BENCH; $env:TMP = $env:TMPDIR_BENCH }
 if (-not $env:RISTRETTO_BENCH_PLACEMENT) { $env:RISTRETTO_BENCH_PLACEMENT = 'isolated' }
@@ -150,10 +151,10 @@ foreach ($a in $PASS_ARGS) {
 
 # BART modes, as in run_comparison.sh. Without a BART build both modes would measure the same thing.
 function Get-BartBin([string]$b) {
-    switch ($b) { 'mkl' { $env:RISTRETTO_BENCH_BART_MKL } 'cuda' { $env:RISTRETTO_BENCH_BART_CUDA } default { $env:RISTRETTO_BENCH_BART_OPENBLAS } }
+    switch ($b) { 'cuda' { $env:RISTRETTO_BENCH_BART_CUDA } default { $env:RISTRETTO_BENCH_BART_OPENBLAS } }
 }
 foreach ($b in $BACKENDS) {
-    if ($b -notin 'openblas', 'mkl', 'cuda') { [Console]::Error.WriteLine("### --backends: unknown backend $b"); exit 2 }
+    if ($b -notin 'openblas', 'cuda') { [Console]::Error.WriteLine("### --backends: unknown backend $b"); exit 2 }
 }
 
 $UNITS = @()   # threads:backend:mode:section
@@ -309,7 +310,6 @@ foreach ($u in $UNITS) {
     }
     $first = $false
     $runArgs = @("--threads=$t", "--sections=$sec")
-    if ($b -eq 'mkl') { $runArgs += '--use-mkl' }
     if ($b -eq 'cuda') { $runArgs += '--device=cuda' }
     # A GPU unit gets no mask: its one Julia thread is still pinned by _setup.jl, but the CUDA driver's
     # threads and the Python toolkits' would otherwise share that core with it, and starved of it the
@@ -321,7 +321,7 @@ foreach ($u in $UNITS) {
     Write-Output "### $(Get-Date -Format HH:mm:ss) $b, $t thread(s), bart $m, section $sec, cpus $cpus -> $log"
     Set-Unit $u running 0
     $unitStart = $sw.Elapsed.TotalSeconds
-    foreach ($n in 'JULIA_NUM_THREADS', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS') { Set-Item "env:$n" $t }
+    foreach ($n in 'JULIA_NUM_THREADS', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS') { Set-Item "env:$n" $t }
     $env:RISTRETTO_BENCH_BART_MEASURE = $measure
     $rc = Invoke-Unit $cpus (@("--project=$PROJECT_DIR", '-t', $t, $SCRIPT_PATH) + $runArgs + $REST) $log
     $took = [int]($sw.Elapsed.TotalSeconds - $unitStart)

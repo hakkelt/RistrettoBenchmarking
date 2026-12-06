@@ -1,6 +1,6 @@
 # Section: CG-SENSE (10 iterations, no early stop) on every multichannel catalog case — Ristretto vs
 # SigPy vs BART vs MRIReco vs MIRT vs MRpro.
-#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_cgsense.jl --threads=N [--use-mkl] [--data=synthetic|real|all]
+#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_cgsense.jl --threads=N [--data=synthetic|real|all]
 #
 # The cases are undersampled, so the normal equations are not trivially conditioned and every
 # toolkit has ten iterations of real work to do. (On a fully sampled acquisition with normalised

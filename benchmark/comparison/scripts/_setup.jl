@@ -1,6 +1,6 @@
 # Shared prelude for the decomposed comparison suite. Every `run_<section>.jl` does
 # `include(joinpath(@__DIR__, "_setup.jl"))` first: it parses the CLI, pins threads, configures
-# the BART / OpenMP / MKL environment, loads Ristretto + BART + SigPy + MIRT + MRpro and the case
+# the BART / OpenMP / BLAS environment, loads Ristretto + BART + SigPy + MIRT + MRpro and the case
 # catalog (benchmark/utils/), and defines the timing helpers and `BenchResult`. Sections take their data
 # from the catalog only.
 #
@@ -12,7 +12,6 @@
 # No package is loaded before the GPU overlay below is active: it resolves this environment again
 # with CUDA.jl added, possibly at newer versions, and a package already loaded from this environment
 # would then meet its dependents' overlay versions (JSON 1.10 against the overlay's StructUtils, say).
-const USE_MKL = "--use-mkl" in ARGS
 let i = findfirst(a -> startswith(a, "--threads="), ARGS)
     global const NUM_THREADS = i === nothing ? Threads.nthreads() : parse(Int, split(ARGS[i], "=")[2])
 end
@@ -38,7 +37,6 @@ const DEVICE = let i = findfirst(a -> startswith(a, "--device="), ARGS)
     Symbol(d)
 end
 const ON_GPU = DEVICE === :cuda
-ON_GPU && USE_MKL && error("--device=cuda runs with OpenBLAS as the host BLAS: drop --use-mkl")
 ON_GPU && (NUM_THREADS != 1 || Threads.nthreads() != 1) &&
     error("--device=cuda runs with one host thread: pass -t 1 --threads=1 (see `DEVICE`)")
 
@@ -59,13 +57,9 @@ end
 using Printf
 using JSON
 
-# Which BART build to time against: one per BLAS backend, and one for the GPU. With no build
-# configured for this run, BART is left out of every section (see `should_run_framework`).
-if USE_MKL
-    @info "Enabling Intel MKL backend via MKL.jl"
-    using MKL
-end
-const BART_KEY = ON_GPU ? "RISTRETTO_BENCH_BART_CUDA" : USE_MKL ? "RISTRETTO_BENCH_BART_MKL" : "RISTRETTO_BENCH_BART_OPENBLAS"
+# Which BART build to time against: the OpenBLAS build on the CPU, the CUDA build on the GPU. With no
+# build configured for this run, BART is left out of every section (see `should_run_framework`).
+const BART_KEY = ON_GPU ? "RISTRETTO_BENCH_BART_CUDA" : "RISTRETTO_BENCH_BART_OPENBLAS"
 const BART_BINARY = get(ENV, BART_KEY, "")
 const BART_AVAILABLE = !isempty(BART_BINARY) && isfile(BART_BINARY)
 BART_AVAILABLE || @warn "No BART build configured for this backend, so BART rows are skipped" key = BART_KEY value = BART_BINARY
@@ -73,11 +67,11 @@ BART_AVAILABLE || @warn "No BART build configured for this backend, so BART rows
 """
     BACKEND
 
-What the run is recorded under (`record_run`): `"cuda"`, `"mkl"` or `"openblas"`, and the suffix of
+What the run is recorded under (`record_run`): `"cuda"` or `"openblas"`, and the suffix of
 every framework label.
 """
-const BACKEND = ON_GPU ? "cuda" : USE_MKL ? "mkl" : "openblas"
-const BACKEND_LABEL = ON_GPU ? "CUDA" : USE_MKL ? "MKL" : "OpenBLAS"
+const BACKEND = ON_GPU ? "cuda" : "openblas"
+const BACKEND_LABEL = ON_GPU ? "CUDA" : "OpenBLAS"
 const FW = "Ristretto ($BACKEND_LABEL)"
 const BART_MEASURE = get(ENV, "RISTRETTO_BENCH_BART_MEASURE", "0") == "1"
 const BART_FW = BART_MEASURE ? "BART ($BACKEND_LABEL, MEASURE)" : "BART ($BACKEND_LABEL)"
@@ -175,7 +169,7 @@ const sigpy = pyimport("sigpy")
 const sp_mri = pyimport("sigpy.mri")
 const sp_app = pyimport("sigpy.mri.app")
 
-@info "comparison setup" host = gethostname() julia = VERSION threads = Threads.nthreads() blas = BLAS.get_config().loaded_libs[1].libname mkl = USE_MKL bart = BART_BINARY
+@info "comparison setup" host = gethostname() julia = VERSION threads = Threads.nthreads() blas = BLAS.get_config().loaded_libs[1].libname bart = BART_BINARY
 
 """
     BART_GPU_INIT -> seconds
@@ -324,7 +318,7 @@ end
     FRAMEWORK_FILTER
 
 Parsed from `--frameworks=pat1,pat2,...`, or `nothing`. Each `pat` is a case-insensitive substring
-matched against a framework label (`"BART"` matches `"BART (MKL)"` and `"BART (OpenBLAS)"` alike).
+matched against a framework label (`"BART"` matches `"BART (OpenBLAS)"` and `"BART (CUDA)"` alike).
 Gates only the *competitor* toolkits (SigPy/BART/MRIReco/MIRT/MRpro) in each case, never Ristretto itself: Ristretto's
 own solve is the reference every other framework's `nrmse_ristretto` is computed against, so it always
 runs regardless of this filter, and stays cheap next to whichever toolkit is under suspicion.
@@ -444,7 +438,7 @@ function flush_results!(name::AbstractString)
         hostname = gethostname(), cpu_model = Sys.cpu_info()[1].model, cpu_threads = Sys.CPU_THREADS,
         julia_version = string(VERSION),
         julia_threads = Threads.nthreads(), blas_vendor = BLAS.get_config().loaded_libs[1].libname,
-        use_mkl = USE_MKL, bart_binary = BART_BINARY, pinned_cpus = CPU_STR,
+        bart_binary = BART_BINARY, pinned_cpus = CPU_STR,
         placement = get(ENV, "RISTRETTO_BENCH_PLACEMENT", "isolated"),
         cases_filter = CASE_FILTER, frameworks_filter = FRAMEWORK_FILTER, data = DATA,
         small = small_mode(), image_n = image_n(), cine_frames = cine_frames(), device = String(DEVICE),

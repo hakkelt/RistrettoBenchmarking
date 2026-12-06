@@ -77,7 +77,7 @@ powershell -ExecutionPolicy Bypass -File benchmark\local\quiet_run.ps1 --backend
 
 Every script sources `slurm/common.sh`, which reads `slurm/site.env`, resolves the depot Julia
 binary (the login-node `julia` wrapper fails inside a SLURM cgroup), and sets `TMPDIR=/dev/shm`
-for BART's `.cfl` files and `KMP_BLOCKTIME=0`. Submit through `slurm/submit.sh`, from the
+for BART's `.cfl` files. Submit through `slurm/submit.sh`, from the
 repository root. It uses the **test** partition (one hour) unless given `--production`, which
 occupies a node for hours.
 

@@ -7,7 +7,7 @@
 # none of which is autocalibrated GRAPPA kernel fitting), `sigpy.mri.app` ships SENSE / L1-wavelet /
 # TV / JSENSE but no GRAPPA app, and MRIReco's reconstruction API exposes only `direct` /
 # `multiCoil` solvers. There is nothing to compare against, not merely nothing convenient.
-#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_kspace.jl --threads=N [--use-mkl]
+#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_kspace.jl --threads=N
 include(joinpath(@__DIR__, "_setup.jl"))
 
 # GRAPPA runs on a host copy of a device acquisition, so a GPU run has nothing to time here.

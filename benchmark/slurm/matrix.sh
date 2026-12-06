@@ -13,7 +13,7 @@
 #
 # Matrix dimensions (each a comma-separated list):
 #   --matrix-threads=1,2,4,8,16          thread counts (default: 1,2,4,8,16)
-#   --matrix-backends=openblas,mkl       BLAS backends (default: both)
+#   --matrix-backends=openblas           BLAS backends (default: openblas)
 #   --swap-repeat                        queue the whole matrix a second time (with --remeasure),
 #                                        environment variants in reverse order.
 #                                        Neighbouring variants start on neighbouring domains, the
@@ -56,7 +56,7 @@ source "$REPO_ROOT/benchmark/slurm/common.sh"
 ### ---- 1. Parse flags: matrix-level vs pass-through --------------------------------------------
 
 MATRIX_THREADS=(1 2 4 8 16)
-MATRIX_BACKENDS=(openblas mkl)
+MATRIX_BACKENDS=(openblas)
 MATRIX_REFS=("")
 MATRIX_ENV=("")
 PACK=0
@@ -73,6 +73,9 @@ for a in "$@"; do
         --matrix-env=*) IFS=, read -ra MATRIX_ENV <<<"${a#*=}" ;;
         *) PASS_ARGS+=("$a") ;;
     esac
+done
+for b in "${MATRIX_BACKENDS[@]}"; do
+    [ "$b" = openblas ] || { echo "### --matrix-backends: unknown backend $b (only openblas)" >&2; exit 2; }
 done
 
 PROJECT_DIR="benchmark/comparison"
@@ -282,7 +285,6 @@ launch_task() {  # threads backend ref_index env_index repeat domain cores...
     local pin
     pin="$(tr ' ' ',' <<<"${cores[*]}")"
     local args=(--threads="$threads")
-    [ "$backend" = mkl ] && args+=(--use-mkl)
     [ "$rep" = 1 ] && args+=(--remeasure)
     local tag="${backend}_${threads}t"
     [ "$rep" = 1 ] && tag="${tag}_repeat"
@@ -314,7 +316,7 @@ launch_task() {  # threads backend ref_index env_index repeat domain cores...
     numactl --physcpubind="$pin" --membind="$domain" \
         /usr/bin/time -v \
         env JULIA_NUM_THREADS="$threads" OMP_NUM_THREADS="$threads" OPENBLAS_NUM_THREADS="$threads" \
-            MKL_NUM_THREADS="$threads" RISTRETTO_BENCH_PLACEMENT="$placement" "${envs[@]}" \
+            RISTRETTO_BENCH_PLACEMENT="$placement" "${envs[@]}" \
         "$JULIA_BIN" --project="$PROJECT_DIR" -t "$threads" "$SCRIPT_PATH" \
             "${args[@]}" "${PASS_ARGS[@]}" \
         >"$log" 2>&1 &

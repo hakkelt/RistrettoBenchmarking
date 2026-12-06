@@ -1,6 +1,6 @@
 # Section: spatial sparsity — isotropic / anisotropic TV, L1-wavelet, TGV — on every static catalog case, Ristretto vs BART vs
 # SigPy vs MRIReco vs MRpro (MRpro in the PDHG and wavelet rows only).
-#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_sparsity.jl --threads=N [--use-mkl] [--data=synthetic|real|all]
+#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_sparsity.jl --threads=N [--data=synthetic|real|all]
 #
 # Matched-effort comparison: CMP_OUTER (20) outer iterations, CMP_CG_ITERS (10) inner CG, fixed
 # ADMM ρ, no early stop for the in-process toolkits. k-space is unit-RMS normalised and each

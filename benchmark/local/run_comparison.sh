@@ -10,7 +10,7 @@
 #                                     [--small] [--no-pin] [run_all.jl flags...]
 #
 #   --threads=LIST    thread counts, comma separated (default: 1..N-physical-cores, powers of two)
-#   --backends=LIST   openblas, mkl and/or cuda (default: openblas). cuda runs every section but kspace
+#   --backends=LIST   openblas and/or cuda (default: openblas). cuda runs every section but kspace
 #                     on the GPU (run_all.jl --device=cuda) at one host thread, whatever --threads says,
 #                     unpinned (the driver's and the toolkits' host threads need more than one core),
 #                     with the BART build RISTRETTO_BENCH_BART_CUDA names and the Python interpreter
@@ -121,7 +121,6 @@ for t in "${THREADS[@]}"; do
 done
 
 # Same process-wide settings as slurm/common.sh.
-export KMP_BLOCKTIME="${KMP_BLOCKTIME:-0}"
 export TMPDIR="${TMPDIR_BENCH:-/dev/shm}"
 export RISTRETTO_BENCH_PLACEMENT="${RISTRETTO_BENCH_PLACEMENT:-isolated}"
 
@@ -161,13 +160,12 @@ done
 # "BART (<backend>, MEASURE)". Without a BART build the modes would measure the same thing: one pass.
 bart_bin() {
     case $1 in
-        mkl) echo "${RISTRETTO_BENCH_BART_MKL:-}" ;;
         cuda) echo "${RISTRETTO_BENCH_BART_CUDA:-}" ;;
         *) echo "${RISTRETTO_BENCH_BART_OPENBLAS:-}" ;;
     esac
 }
 for b in "${BACKENDS[@]}"; do
-    case $b in openblas | mkl | cuda) ;; *) echo "### --backends: unknown backend $b" >&2; exit 2 ;; esac
+    case $b in openblas | cuda) ;; *) echo "### --backends: unknown backend $b" >&2; exit 2 ;; esac
 done
 
 UNITS=()   # threads:backend:mode:section
@@ -245,7 +243,6 @@ for u in "${UNITS[@]}"; do
     fi
     first=0
     args=(--threads="$t" --sections="$sec")
-    [ "$b" = mkl ] && args+=(--use-mkl)
     [ "$b" = cuda ] && args+=(--device=cuda)
     cpus="$(IFS=,; echo "${CPU_ORDER[*]:0:t}")"
     pin=()
@@ -261,7 +258,7 @@ for u in "${UNITS[@]}"; do
     echo "### $(date +%H:%M:%S) $b, $t thread(s), bart $m, section $sec, cpus $cpus -> $log"
     set_unit "$u" running 0
     unit_start=$SECONDS
-    "${pin[@]}" env JULIA_NUM_THREADS="$t" OMP_NUM_THREADS="$t" OPENBLAS_NUM_THREADS="$t" MKL_NUM_THREADS="$t" \
+    "${pin[@]}" env JULIA_NUM_THREADS="$t" OMP_NUM_THREADS="$t" OPENBLAS_NUM_THREADS="$t" \
         RISTRETTO_BENCH_BART_MEASURE="$measure" \
         "$JULIA_BIN" --project="$PROJECT_DIR" -t "$t" "$SCRIPT_PATH" "${args[@]}" "${REST[@]}" >"$log" 2>&1
     rc=$?

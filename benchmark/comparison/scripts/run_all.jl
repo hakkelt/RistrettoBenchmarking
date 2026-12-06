@@ -2,7 +2,7 @@
 # and defines `const`s, so they must not share a process). Each section records its own rows to
 # `results/runs/` (see `benchmark/utils/results_store.jl`) as it finishes -- there is no merge step:
 # every run is an immutable file, and `query_results.jl` reads the whole directory at query time.
-#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_all.jl --threads=N [--use-mkl]
+#   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_all.jl --threads=N
 #   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_all.jl --threads=N --sections=sparsity,dynamic
 #   julia --project=benchmark/comparison -t N benchmark/comparison/scripts/run_all.jl --threads=N --data=all --cases=shepp_logan_2d,cine
 # --sections restricts which of ALL_SECTIONS to run; every other flag (--data, --cases,
