@@ -6,6 +6,9 @@
 #
 #   benchmark/slurm/submit.sh --production --time=03:00:00 ../ablation/ablation.sh
 #
+# ABLATION_TASKS, an extended regular expression, keeps only the tasks of TASKS whose line matches
+# it and skips the first-solve comparison (e.g. ABLATION_TASKS='^real_3d_' for the 3D knee alone).
+#
 #SBATCH --job-name=ablation
 #SBATCH --exclusive
 #SBATCH --nodes=1
@@ -50,6 +53,11 @@ TASKS=(
     "real_cine_multichannel_cartesian lowrank 1"
     "real_cine_multichannel_cartesian lowrank 8"
 )
+if [ -n "${ABLATION_TASKS:-}" ]; then
+    mapfile -t TASKS < <(printf '%s\n' "${TASKS[@]}" | grep -E "$ABLATION_TASKS")
+    [ "${#TASKS[@]}" -gt 0 ] || { echo "### ABLATION_TASKS=$ABLATION_TASKS matches no task" >&2; exit 1; }
+    echo "### tasks: ${TASKS[*]}"
+fi
 
 # One slot per NUMA domain; a task waits for a free domain.
 declare -A BUSY
@@ -77,6 +85,7 @@ for t in "${TASKS[@]}"; do
         --case="$case" --method="$method" --out="$OUT/$label.json" "$@"
 done
 wait
+[ -n "${ABLATION_TASKS:-}" ] && { echo "### done"; exit 0; }
 
 # precompile_workload = false: a copy of the environment at the same depth (so the relative
 # [sources] path to Ristretto still resolves) with the preference set, compiled into a depot of
