@@ -342,10 +342,19 @@ file system, where a file watcher does not see another node remove the lock file
 polled once a second instead of waited on. A lock left by a killed process on another node counts
 as stale after five times `stale_age` (FileWatching's rule for a pid it cannot check while the
 holder refreshes the lock), five minutes here; a live holder refreshes it every `stale_age / 2`.
+
+Clearing a stale lock is not atomic: two waiters that both find it stale can both take the lock.
+A warning names a lock that has gone without a refresh for `stale_age`, so a merge that may have
+overlapped another one shows in the log.
 """
 function with_lock(f, path)
     lock = nothing
+    warned = false
     while lock === nothing
+        if !warned && isfile(path) && time() - mtime(path) > 60
+            @warn "lock not refreshed for over 60 s; its holder may be dead and the lock may be cleared as stale" path
+            warned = true
+        end
         lock = try
             mkpidlock(path; stale_age = 60, wait = false)
         catch ex
@@ -418,8 +427,9 @@ function write_calibration!(c::BenchCase, fresh::Dict{String, Any})
             "backend" => USE_MKL ? "mkl" : "openblas", "threads" => NUM_THREADS, "device" => String(DEVICE),
             "git" => Dict(pairs(git_ref(normpath(joinpath(@__DIR__, "..", "..", ".."))))),
         )
-        # Written aside and moved into place, so a failed write cannot truncate the case's file.
-        tmp = path * ".tmp"
+        # Written aside and moved into place, so a failed write cannot truncate the case's file. The
+        # name is per process, so two writers never move each other's file.
+        tmp = string(path, ".", getpid(), ".tmp")
         open(io -> JSON.print(io, _json_finite(file), 4), tmp, "w")
         mv(tmp, path; force = true)
         @info "wrote" path

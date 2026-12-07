@@ -15,8 +15,10 @@
 #   cpu  --cases=real_2d_multichannel_radial --data=real --methods=tv_pd --frameworks=bart
 #   cpu  LAMBDA_SHARD=0/2 --cases=real_3d_multichannel_cartesian --data=real --methods=tv --frameworks=sigpy
 #
-# Workers run one per physical core, at most `MAX_WORKERS` (environment, default: one per core) at a
-# time; a line waits for a free core. A job without GPUs runs `cpu` lines only:
+# Each worker gets `WORKER_CORES` physical cores (environment, default 1) and as many threads; at most
+# `MAX_WORKERS` (environment, default: as many as the cores allow) run at a time, and a line waits for
+# free cores. More cores per worker suit a partition that grants memory per core when a worker needs
+# more memory than one core brings. A job without GPUs runs `cpu` lines only:
 #
 #   sbatch --partition=<CPU partition> --exclusive --mem=<a node's memory> --gres=none --time=03:00:00 \
 #       --output=benchmark/results/slurm/%x_%j.txt benchmark/slurm/calibrate_pack.sh lines.txt
@@ -43,16 +45,23 @@ mapfile -t cores < <(
     done | sort -n -k1,1 -k2,2 | awk '!seen[$1]++ {print $2}'
 )
 echo "cores: ${cores[*]}"
+per=${WORKER_CORES:-1}
+# Core groups of `per` cores each, comma-joined for taskset; leftover cores stay idle.
+groups=()
+for ((j = 0; j + per <= ${#cores[@]}; j += per)); do
+    groups+=("$(IFS=,; echo "${cores[*]:j:per}")")
+done
+[ "${#groups[@]}" -gt 0 ] || { echo "### fewer than WORKER_CORES=$per cores in the job" >&2; exit 1; }
 LOG_DIR="benchmark/results/slurm/calibrate-pack_${SLURM_JOB_ID:-local}"
 mkdir -p "$LOG_DIR"
 dirs=()
 trap 'rm -rf "${dirs[@]}"' EXIT
-max_workers=${MAX_WORKERS:-${#cores[@]}}
-[ "$max_workers" -le "${#cores[@]}" ] || max_workers=${#cores[@]}
-declare -A core_of   # worker pid -> its core
-free=("${cores[@]:0:$max_workers}")
+max_workers=${MAX_WORKERS:-${#groups[@]}}
+[ "$max_workers" -le "${#groups[@]}" ] || max_workers=${#groups[@]}
+declare -A core_of   # worker pid -> its core group
+free=("${groups[@]:0:$max_workers}")
 status=0
-# Waits for one worker to end and puts its core back into `free` (polled: `wait -n -p` needs bash 5.1).
+# Waits for one worker to end and puts its cores back into `free` (polled: `wait -n -p` needs bash 5.1).
 reap() {
     local p
     while true; do
@@ -96,12 +105,12 @@ while read -r kind args; do
         g=$((g + 1))
     else
         # shellcheck disable=SC2086
-        env ${wenv[@]+"${wenv[@]}"} CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 taskset -c "$cpu" "$JULIA_BIN" --project=benchmark/comparison -t 1 \
-            benchmark/comparison/scripts/calibrate_lambda.jl --threads=1 $args \
+        env ${wenv[@]+"${wenv[@]}"} CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=$per taskset -c "$cpu" "$JULIA_BIN" --project=benchmark/comparison -t "$per" \
+            benchmark/comparison/scripts/calibrate_lambda.jl --threads="$per" $args \
             > "$LOG_DIR/worker$i.log" 2>&1 &
     fi
     core_of[$!]=$cpu
-    echo "worker $i ($kind, CPU $cpu): ${wenv[*]} $args"
+    echo "worker $i ($kind, CPUs $cpu): ${wenv[*]} $args"
 done < "$1"
 while [ "${#core_of[@]}" -gt 0 ]; do reap; done
 exit $status
