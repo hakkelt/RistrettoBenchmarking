@@ -1,0 +1,266 @@
+{
+  "case": "shepp_logan_3d_8ch_cartesian",
+  "lambda": 0.0,
+  "method": "cgsense",
+  "nrmse": 0.29357928,
+  "profile": {
+    "compute_threads": 17,
+    "delay_s": 0.005,
+    "other_top": {
+      "#threading_run##0 @ threadingconstructs.jl": 1
+    },
+    "per_thread": {
+      "1": {
+        "blas": 2,
+        "fft": 1,
+        "gc": 4,
+        "idle": 3,
+        "pointwise": 5
+      },
+      "10": {
+        "idle": 15
+      },
+      "11": {
+        "fft": 2,
+        "idle": 13
+      },
+      "12": {
+        "idle": 15
+      },
+      "13": {
+        "fft": 1,
+        "idle": 13,
+        "operators_other": 1
+      },
+      "14": {
+        "idle": 14,
+        "pointwise": 1
+      },
+      "15": {
+        "idle": 15
+      },
+      "16": {
+        "idle": 14,
+        "pointwise": 1
+      },
+      "17": {
+        "fft": 2,
+        "idle": 12,
+        "pointwise": 1
+      },
+      "18": {
+        "gc": 2,
+        "idle": 13
+      },
+      "19": {
+        "gc": 4,
+        "idle": 11
+      },
+      "2": {
+        "idle": 15
+      },
+      "20": {
+        "gc": 2,
+        "idle": 13
+      },
+      "21": {
+        "gc": 3,
+        "idle": 12
+      },
+      "22": {
+        "gc": 3,
+        "idle": 12
+      },
+      "23": {
+        "gc": 3,
+        "idle": 12
+      },
+      "24": {
+        "gc": 3,
+        "idle": 12
+      },
+      "25": {
+        "gc": 2,
+        "idle": 13
+      },
+      "26": {
+        "gc": 2,
+        "idle": 13
+      },
+      "27": {
+        "gc": 2,
+        "idle": 13
+      },
+      "28": {
+        "gc": 4,
+        "idle": 11
+      },
+      "29": {
+        "gc": 2,
+        "idle": 13
+      },
+      "3": {
+        "idle": 13,
+        "operators_other": 1,
+        "other": 1
+      },
+      "30": {
+        "gc": 2,
+        "idle": 13
+      },
+      "31": {
+        "gc": 3,
+        "idle": 12
+      },
+      "32": {
+        "gc": 3,
+        "idle": 12
+      },
+      "4": {
+        "fft": 2,
+        "idle": 11,
+        "operators_other": 1,
+        "pointwise": 1
+      },
+      "5": {
+        "idle": 15
+      },
+      "6": {
+        "idle": 14,
+        "operators_other": 1
+      },
+      "7": {
+        "idle": 15
+      },
+      "8": {
+        "fft": 2,
+        "idle": 13
+      },
+      "9": {
+        "fft": 1,
+        "idle": 14
+      }
+    },
+    "samples": 255,
+    "share": {
+      "blas": 0.00784313725490196,
+      "fft": 0.043137254901960784,
+      "gc": 0.01568627450980392,
+      "idle": 0.8784313725490196,
+      "operators_other": 0.01568627450980392,
+      "other": 0.00392156862745098,
+      "pointwise": 0.03529411764705882
+    },
+    "thread_seconds": {
+      "blas": 0.17434494479999998,
+      "fft": 0.9588971964,
+      "gc": 0.34868988959999997,
+      "idle": 19.5266338176,
+      "operators_other": 0.34868988959999997,
+      "other": 0.08717247239999999,
+      "pointwise": 0.7845522516
+    },
+    "wall_s": 1.307587086,
+    "where": {
+      "main:blas": {
+        "_set_count @ src/registry.jl:133": 1,
+        "park_openblas @ src/NestedThreading.jl:79": 1
+      },
+      "main:fft": {
+        "_pw_core! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:422": 1
+      },
+      "main:pointwise": {
+        "_pw_kernel! @ deps/AbstractOperators/src/calculus/pointwise.jl:264": 2,
+        "#mul!##50 @ src/macros.jl:111": 2,
+        "_hand_over_normal_rhs @ src/reconstruction/solve_core.jl:577": 1
+      },
+      "workers:fft": {
+        "start_task": 10
+      },
+      "workers:operators_other": {
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:225": 3,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:226": 1
+      },
+      "workers:other": {
+        "start_task": 1
+      },
+      "workers:pointwise": {
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:216": 3,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:98": 1
+      }
+    }
+  },
+  "provenance": {
+    "benchmarking": {
+      "commit": "fd70537e5612783dd5cb18e47262168946d2ce01",
+      "branch": "master",
+      "dirty": true
+    },
+    "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+    "blas_threads": 16,
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "date": "2026-12-06T20:11:47.157",
+    "deps_subtree_split": {
+      "AbstractOperators": "f9e76f128a172c212ef8aed44fa9abd6b66c7aaf",
+      "NFFT": "9cd5b9948df96b8f889c5cb2e111ac263f927daf",
+      "OperatorCore": "f78c108b7eb09f6ca3d5137e28fc95f59b034404",
+      "ProximalAlgorithms": "77a1ba0784679aae9508febe798d777400659b04",
+      "ProximalOperators": "f77020c57cb72886f8d6cdceb8a9278fb032bb10",
+      "StructuredOptimization": "0e09d5c42f54577a72f63308c9ebc8d21d8e31bd"
+    },
+    "env": {
+      "CMP_CG_ITERS": "",
+      "CMP_OUTER": "",
+      "JULIA_EXCLUSIVE": "",
+      "KMP_BLOCKTIME": "0",
+      "MKL_DYNAMIC": "",
+      "OMP_WAIT_POLICY": "",
+      "OPENBLAS_THREAD_TIMEOUT": "",
+      "RISTRETTO_BENCH_PLACEMENT": "",
+      "RISTRETTO_BENCH_SNR_DB": "",
+      "TMPDIR": "/dev/shm"
+    },
+    "fftw_provider": "fftw",
+    "fftw_threads": 16,
+    "host": "x1000c4s0b1n1",
+    "julia": "1.13.4",
+    "node_class": "AMD EPYC 7763 64-Core Processor / cpu",
+    "numactl": "policy: bind\npreferred node: 0\nphyscpubind: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 \ncpubind: 0 \nnodebind: 0 \nmembind: 0 \npreferred: 0",
+    "ristretto": {
+      "commit": "629245a9f71ac4a7f6aad23a55705c462f568489",
+      "branch": "HEAD",
+      "dirty": false
+    },
+    "slurm_job": "15666622",
+    "small": "",
+    "spread": "0"
+  },
+  "rho": 0.05,
+  "single_run": {
+    "bytes": 1595932720,
+    "compile_s": 0.002992239,
+    "gc_s": 0.077418313,
+    "time_s": 1.154257848
+  },
+  "threads": 16,
+  "time_median_s": 1.205225209,
+  "time_min_s": 1.205225209,
+  "variant": "cg_blas_grant"
+}

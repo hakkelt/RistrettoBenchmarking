@@ -1,0 +1,18 @@
+{
+  "case": "shepp_logan_multislice_8ch_cartesian",
+  "date": "2026-12-06T20:04:45.185",
+  "depot": [
+    "/scratch/c_mrrecon/julia_depot"
+  ],
+  "first_solve_s": 11.748759543,
+  "host": "x1000c4s0b1n1",
+  "load_s": 3.898372136,
+  "method": "tv",
+  "nrmse_gt": 0.07385447,
+  "precompile_workload": true,
+  "process_s": 31.023678064346313,
+  "project": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/Project.toml",
+  "second_solve_s": 1.76308998,
+  "slurm_job": "15666621",
+  "threads": 1
+}

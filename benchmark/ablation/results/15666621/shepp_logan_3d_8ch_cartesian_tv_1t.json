@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "benchmarking": {
+      "commit": "fd70537e5612783dd5cb18e47262168946d2ce01",
+      "branch": "master",
+      "dirty": true
+    },
+    "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+    "case": "shepp_logan_3d_8ch_cartesian",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cpus": [
+      96
+    ],
+    "date": "2026-12-06T19:57:03.060",
+    "deps_trees": {
+      "AbstractOperators": "acec2d2416de38c9f66fb047830519122b0e2ee3",
+      "NFFT": "7669c2bb289f7bdd01f230fb2b76749c4197723f",
+      "OperatorCore": "aab1d9d0004044e6336b210310d72ffc2816ccd9",
+      "ProximalAlgorithms": "44e87716c7435a54fadd79f12bdbe26eb3fa9d68",
+      "ProximalOperators": "5ae8963c6e53ca343093aa1c54ab4c8dcab7791c",
+      "StructuredOptimization": "2897815436aceb49e62a4b2d307ea9c2bea983ac"
+    },
+    "host": "x1000c4s0b1n1",
+    "image_n": 128,
+    "julia": "1.13.4",
+    "lambda": 0.00016400000000000003,
+    "maxit": 20,
+    "method": "tv",
+    "node_class": "AMD EPYC 7763 64-Core Processor / cpu",
+    "numactl": "policy: bind\npreferred node: 6\nphyscpubind: 96 \ncpubind: 6 \nnodebind: 6 \nmembind: 6 \npreferred: 6 \n",
+    "reltol": 0.0,
+    "rho": 0.0021084825171429115,
+    "ristretto": {
+      "commit": "629245a9f71ac4a7f6aad23a55705c462f568489",
+      "branch": "HEAD",
+      "dirty": false
+    },
+    "slurm_job": "15666621",
+    "tasks": 1,
+    "threads": 1
+  },
+  "rows": [
+    {
+      "nrmse_gt": 0.013924748,
+      "nrmse_vs_default": 0.0,
+      "status": "ok",
+      "time_median_s": 32.838126209,
+      "time_min_s": 32.838126209,
+      "variant": "default"
+    },
+    {
+      "note": "the default already runs this case as one task",
+      "nrmse_gt": 0.013924748,
+      "nrmse_vs_default": 0.0,
+      "status": "ok",
+      "time_median_s": 32.562204621,
+      "time_min_s": 32.562204621,
+      "variant": "no_task_splitting"
+    },
+    {
+      "nrmse_gt": 0.013924748,
+      "nrmse_vs_default": 0.0,
+      "status": "ok",
+      "time_median_s": 36.606180575,
+      "time_min_s": 36.606180575,
+      "variant": "no_fusion"
+    },
+    {
+      "note": "one task: threaded = false, so nothing threads",
+      "nrmse_gt": 0.013924748,
+      "nrmse_vs_default": 0.0,
+      "status": "ok",
+      "time_median_s": 32.776185511,
+      "time_min_s": 32.776185511,
+      "variant": "no_inner_threading"
+    },
+    {
+      "dft_plan": "cFFTWPlan",
+      "nrmse_gt": 0.013924721,
+      "nrmse_vs_default": 6.8545173e-6,
+      "status": "ok",
+      "time_median_s": 39.032205844,
+      "time_min_s": 39.032205844,
+      "variant": "fftw"
+    },
+    {
+      "note": "no switch: NFFTOperators.has_optimized_normalop(::NFFTOp) is fixed to true",
+      "status": "no_switch",
+      "variant": "no_toeplitz"
+    },
+    {
+      "note": "fftshift instead of sign alternation: no switch; the encoding operators put a sign alternation next to each DFT",
+      "status": "no_switch",
+      "variant": "fftshift"
+    }
+  ]
+}
