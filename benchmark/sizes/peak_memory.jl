@@ -5,6 +5,9 @@
 #
 #   julia --project=benchmark/comparison benchmark/sizes/peak_memory.jl <datadir> <threads> <out.json>
 #
+# `PEAK_TOOLKITS` (environment, comma-separated; empty or unset means every toolkit) limits the run to
+# those toolkits.
+#
 # Placement comes from outside (numactl in part5.sh); the children inherit it.
 
 using JSON, Dates
@@ -47,8 +50,12 @@ function solve_cmd(name, m)
     return endswith(script, ".jl") ? `$(julia_cmd(name)) $script $args` : `$PYTHON $script $args`
 end
 
+const TOOLKITS = let s = get(ENV, "PEAK_TOOLKITS", "")
+    isempty(s) ? ["Ristretto", "BART", "MRIReco", "SigPy", "MRpro"] : split(s, ",")
+end
+
 rows = Any[]
-for name in ("Ristretto", "BART", "MRIReco", "SigPy", "MRpro"), m in ("cgsense", "wavelet")
+for name in TOOLKITS, m in ("cgsense", "wavelet")
     (name in ("SigPy", "MRpro") && !isfile(PYTHON)) && continue
     (name == "BART" && !isfile(BART)) && continue
     timefile = tempname()

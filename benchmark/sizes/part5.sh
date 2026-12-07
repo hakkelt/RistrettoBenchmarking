@@ -10,6 +10,10 @@
 #
 #   benchmark/slurm/submit.sh --production --time=05:00:00 ../sizes/part5.sh
 #
+# `PART5_FRAMEWORKS=ristretto` remeasures Ristretto alone: it skips step 1 and the BART MEASURE
+# pass, keeps the stored λ files, and passes the filter to steps 3 and 4 (`--frameworks`,
+# `PEAK_TOOLKITS`).
+#
 #SBATCH --job-name=part5
 #SBATCH --exclusive
 #SBATCH --nodes=1
@@ -49,8 +53,12 @@ run_on_free_domain() { # label, command...
 
 JL=("$JULIA_BIN" --project=benchmark/comparison)
 
+FRAMEWORKS="${PART5_FRAMEWORKS:-}"
+FW_ARGS=()
+[ -n "$FRAMEWORKS" ] && FW_ARGS=(--frameworks="$FRAMEWORKS")
+
 # 1. calibration
-for n in "${SIZES[@]}"; do
+[ -n "$FRAMEWORKS" ] || for n in "${SIZES[@]}"; do
     run_on_free_domain "calibrate_n$n" env RISTRETTO_BENCH_N="$n" "${JL[@]}" -t 8 benchmark/comparison/scripts/calibrate_lambda.jl \
         --threads=8 --cases=$CASE --methods=wavelet
 done
@@ -65,7 +73,8 @@ done
 for n in "${SIZES[@]}"; do
     for nt in 1 8; do
         run_on_free_domain "time_n${n}_${nt}t" env RISTRETTO_BENCH_N="$n" "${JL[@]}" -t "$nt" benchmark/comparison/scripts/run_all.jl \
-            --threads="$nt" --sections=cgsense,sparsity --cases=$CASE --methods=cgsense,wavelet
+            --threads="$nt" --sections=cgsense,sparsity --cases=$CASE --methods=cgsense,wavelet "${FW_ARGS[@]}"
+        [ -n "$FRAMEWORKS" ] && continue
         run_on_free_domain "time_n${n}_${nt}t_bart_measure" env RISTRETTO_BENCH_N="$n" RISTRETTO_BENCH_BART_MEASURE=1 "${JL[@]}" -t "$nt" benchmark/comparison/scripts/run_all.jl \
             --threads="$nt" --sections=cgsense,sparsity --cases=$CASE --methods=cgsense,wavelet --frameworks=bart
     done
@@ -75,7 +84,7 @@ wait
 # 4. peak memory, 8 threads
 for n in "${SIZES[@]}"; do
     [ -f "$DATA/n$n/meta.json" ] || continue
-    run_on_free_domain "memory_n$n" "${JL[@]}" benchmark/sizes/peak_memory.jl "$DATA/n$n" 8 "$OUT/memory_n$n.json"
+    run_on_free_domain "memory_n$n" env PEAK_TOOLKITS="${FRAMEWORKS:+Ristretto}" "${JL[@]}" benchmark/sizes/peak_memory.jl "$DATA/n$n" 8 "$OUT/memory_n$n.json"
 done
 wait
 echo "### done"
