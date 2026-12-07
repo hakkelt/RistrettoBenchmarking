@@ -4,17 +4,12 @@
 
 [ristretto]
 # Commit of the Ristretto submodule the results describe.
-pin = "35dd2462"
+pin = "c501b69c"
 # Commits whose package source differs from the pin only where the note says. Rows measured at one
-# of them stand for the pin.
-#   629245a9: identical package source; its benchmark utilities prepare the 3D knee case from the
-#             file's image slices (see [[harness.rebuilt]]).
-#   2249e9f7: the pin before a rebase; identical package source.
-#   e95ffce3: lacks the pin's L1-wavelet margin solve on padded images and its FFTL calls outside the
-#             operators (gradient-delay estimation, mask point-spread functions, SPARKLING meshes).
-#             Its rows count on synthetic cases only.
-same_source = ["629245a9", "2249e9f7"]
-synthetic_only = ["e95ffce3"]
+# of them stand for the pin. None: the pin scales the data by `KSpaceNoiseScaling` by default, which
+# every earlier commit does not, and that scale is computed inside every timed iterative solve.
+same_source = []
+synthetic_only = []
 
 # Version strings as the harness records them (`toolkit_versions` of a run file), per backend.
 [toolkits.cpu]
