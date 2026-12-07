@@ -90,6 +90,19 @@ cases = [
 ]
 methods = ["tv_pd", "atv_pd", "ttv_pd"]
 
+# Ristretto's curves of the multislice cases and the cine L1-wavelet rows recalibrated under
+# KSpaceNoiseScaling, which scales each slice or frame on its own; the picks of BART, SigPy and
+# MRIReco and the race targets of these methods moved.
+[[harness.recalibration]]
+from = "20261207-234514"
+cases = ["real_multislice_multichannel_cartesian", "shepp_logan_multislice_8ch_cartesian"]
+methods = ["tv", "atv", "tgv", "wavelet"]
+
+[[harness.recalibration]]
+from = "20261207-234514"
+cases = ["torso_cine_8ch_radial"]
+methods = ["wavelet"]
+
 # Cases whose data (k-space, maps, reference, mask) were rebuilt: their rows, every section, count
 # from the run timestamp `from` on.
 
