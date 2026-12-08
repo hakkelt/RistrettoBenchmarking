@@ -1,8 +1,8 @@
 # Fixed iteration budget
 
 Every method at a set iteration count, 8 threads. Times compare the work done at that count, not the
-time to the same error; the error tables show how far each got. Each cell is shaded by its ratio to the
-smallest value on its row, which is in bold. GRAPPA is provided by Ristretto alone;
+time to the same error; the error charts show how far each got. The smallest value of each case and method
+is in bold. GRAPPA is provided by Ristretto alone;
 its rows are in the CSV.
 
 ## Adjoint

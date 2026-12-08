@@ -12,5 +12,5 @@ Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBe
 
 Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-Each cell is shaded by its ratio to the fastest time on its row; the fastest is in bold. An empty cell: the
-toolbox does not provide the method, or no count on its ladder reached the target.
+In the bar chart the fastest time of each case and method is in bold. A toolbox without a bar does not
+provide the method, or no count on its ladder reached the target.

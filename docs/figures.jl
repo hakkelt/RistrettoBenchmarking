@@ -114,73 +114,70 @@ function toolkit_legend!(fig, pos, present; orientation = :horizontal)
     return Legend(fig[pos...], els, tks; orientation, framevisible = false, labelcolor = INK2, tellwidth = false, tellheight = true)
 end
 
-# ------------------------------------------------------------------ tables as heat maps
+# ------------------------------------------------------------------ bar charts per case
 
 # Ristretto at MRIReco.jl's NFFT setting, a column of its own in the gridding rows.
 const RISTRETTO_VARIANT = "Ristretto (m=3, σ=1.25)"
-const HEAT = cgrad([colorant"#f5f2fa", colorant"#b9a6dc", colorant"#4b2c86"])
 format_time(ms) = ms < 1 ? @sprintf("%.2f ms", ms) : ms < 1000 ? @sprintf("%.3g ms", ms) : @sprintf("%.3g s", ms / 1000)
 format_error(e) = @sprintf("%.3f", e)
 
 """
-    heatmap_figure(rows; value, label, range)
+    barchart_figure(rows; value, label, logx = true)
 
-One row per case and method (grouped under a case heading), one column per toolbox. A cell shows
-the toolbox's `value` and is shaded by its ratio to the smallest value on the row (log scale, 1 to
-`range`; the smallest is in bold). An empty cell: the toolbox has no row there.
+Horizontal bars of `value`, one group per case and method (under a heading per case), one bar per
+toolbox in its colour, each labelled with its value; the smallest value of a group is in bold.
 """
-function heatmap_figure(rows::DataFrame; value::Symbol, label, range)
+function barchart_figure(rows::DataFrame; value::Symbol, label, logx = true)
     order = [TOOLKITS[1]; RISTRETTO_VARIANT; TOOLKITS[2:end]]
     rows = filter(r -> !ismissing(r[value]) && r.series in order, rows)
-    tks = [t for t in order if t in rows.series]
     fmt = value == :time_ms ? format_time : format_error
-    ylabels = String[]
-    headers = Tuple{Int, String}[]
-    cells = Tuple{Int, Int, Float64, Float64}[]   # (column, row, value, ratio)
+    color(t) = t == RISTRETTO_VARIANT ? colorant"#8fbcef" : COLORS[t]
+    bars = NamedTuple{(:y, :v, :t, :best), Tuple{Float64, Float64, String, Bool}}[]
+    groups = Tuple{Float64, String}[]
+    headers = Tuple{Float64, String}[]
+    y = 0.0
     for c in sort(unique(rows.case_id); by = case_rank)
-        push!(ylabels, "")
-        push!(headers, (length(ylabels), case_label(c)))
+        y += 1.2
+        push!(headers, (y, case_label(c)))
+        y += 0.4
         sub = rows[rows.case_id .== c, :]
         for m in sort(unique(sub.method); by = method_rank)
-            push!(ylabels, method_name(m))
             s = sub[sub.method .== m, :]
+            s = s[sortperm([findfirst(==(t), order) for t in s.series]), :]
             best = minimum(s[!, value])
+            y0 = y + 1
             for r in eachrow(s)
-                push!(cells, (findfirst(==(r.series), tks), length(ylabels), r[value], r[value] / best))
+                y += 1
+                push!(bars, (y = y, v = r[value], t = r.series, best = r[value] == best))
             end
+            push!(groups, ((y0 + y) / 2, method_name(m)))
+            y += 0.5
         end
     end
-    n, nc = length(ylabels), length(tks)
-    M = fill(NaN, nc, n)
-    for (j, i, _, q) in cells
-        M[j, i] = log10(q)
-    end
-    lmax = log10(range)
+    vals = [b.v for b in bars]
+    lo, hi = logx ? (minimum(vals) / 2, maximum(vals) * 3) : (0.0, maximum(vals) * 1.25)
+    present = [t for t in order if any(b -> b.t == t, bars)]
     fig = with_theme(theme()) do
-        Figure(size = (230 + 96 * nc, 120 + 21 * n))
+        Figure(size = (900, 130 + 13 * y))
     end
     with_theme(theme()) do
-        ax = Axis(fig[1, 1]; yreversed = true, xaxisposition = :top, xticks = (1:nc, replace.(tks, " (" => "\n(")), yticks = (1:n, ylabels),
-            limits = ((0.5, nc + 0.5), (0.5, n + 0.5)), xgridvisible = false, ygridvisible = false,
-            xticksvisible = false, yticksvisible = false, leftspinevisible = false, rightspinevisible = false,
-            topspinevisible = false, bottomspinevisible = false, xticklabelcolor = INK, yticklabelcolor = INK)
-        heatmap!(ax, 1:nc, 1:n, M; colormap = HEAT, colorrange = (0, lmax), highclip = HEAT[end], nan_color = :transparent)
-        vlines!(ax, 1.5:1:(nc - 0.5); color = :white, linewidth = 2)
-        hlines!(ax, 1.5:1:(n - 0.5); color = :white, linewidth = 2)
-        for (i, h) in headers
-            text!(ax, 0.5, i; text = h, align = (:left, :center), font = :bold, fontsize = 12, color = INK, offset = (2, 0))
-        end
+        els = [PolyElement(color = color(t)) for t in present]
+        Legend(fig[1, 1], els, present; orientation = :horizontal, framevisible = false, labelcolor = INK2, tellheight = true,
+            tellwidth = false)
+        ax = Axis(fig[2, 1]; yreversed = true, xscale = logx ? log10 : identity, xticks = logx ? logticks : Makie.automatic,
+            yticks = ([g[1] for g in groups], [g[2] for g in groups]), xlabel = label, limits = ((lo, hi), (0, y + 0.5)),
+            ygridvisible = false, yticksvisible = false, leftspinevisible = false)
+        barplot!(ax, [b.y for b in bars], vals; direction = :x, fillto = lo, gap = 0.15, color = [color(b.t) for b in bars])
         for bold in (true, false)
-            sel = [c for c in cells if (c[4] == 1) == bold]
+            sel = filter(b -> b.best == bold, bars)
             isempty(sel) && continue
-            text!(ax, [c[1] for c in sel], [c[2] for c in sel]; text = [fmt(c[3]) for c in sel], align = (:center, :center),
-                fontsize = 11, font = bold ? :bold : :regular,
-                color = [log10(c[4]) > 0.55 * lmax ? colorant"#ffffff" : INK for c in sel])
+            text!(ax, [b.v for b in sel], [b.y for b in sel]; text = [fmt(b.v) for b in sel], align = (:left, :center),
+                offset = (4, 0), fontsize = 10, color = INK, font = bold ? :bold : :regular)
         end
-        tv = filter(v -> v <= range, [1, 1.1, 1.2, 1.5, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000])
-        length(tv) > 7 && (tv = filter(v -> v in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000), tv))
-        Colorbar(fig[2, 1]; colormap = HEAT, limits = (0, lmax), vertical = false, flipaxis = false, highclip = HEAT[end],
-            ticks = (log10.(tv), [@sprintf("%g", v) for v in tv]), label, width = Relative(0.6), labelcolor = INK2)
+        for (yh, h) in headers
+            text!(ax, lo, yh; text = h, align = (:left, :center), font = :bold, fontsize = 12, color = INK, offset = (4, 0))
+        end
+        rowgap!(fig.layout, 1, 4)
     end
     return fig
 end
@@ -633,14 +630,14 @@ function build()
         title = "Time to accuracy, CPU, 8 threads")))
     push!(paths, save("race_relative_gpu", relative_figure(race(df; backend = "cuda", threads = 1);
         title = "Time to accuracy, GPU (A100)")))
-    push!(paths, save("race_cpu8", heatmap_figure(race(df; backend = "openblas", threads = 8); value = :time_ms, label = "time ÷ fastest toolbox on the row", range = 100)))
-    push!(paths, save("race_gpu", heatmap_figure(race(df; backend = "cuda", threads = 1); value = :time_ms, label = "time ÷ fastest toolbox on the row", range = 100)))
+    push!(paths, save("race_cpu8", barchart_figure(race(df; backend = "openblas", threads = 8); value = :time_ms, label = "time to reach the target error (ms)")))
+    push!(paths, save("race_gpu", barchart_figure(race(df; backend = "cuda", threads = 1); value = :time_ms, label = "time to reach the target error (ms)")))
     for (sec, name) in (("Base", "adjoint"), ("Non-Cartesian", "gridding"), ("CG-SENSE", "cgsense"), ("Sparsity", "static"), ("Dynamic", "dynamic"))
         for (backend, threads, tag) in (("openblas", 8, "cpu8"), ("cuda", 1, "gpu"))
             rows = budget(df; section = sec, backend, threads)
             isempty(rows) && continue
-            push!(paths, save("budget_$(name)_$(tag)_time", heatmap_figure(rows; value = :time_ms, label = "time ÷ fastest toolbox on the row", range = 100)))
-            push!(paths, save("budget_$(name)_$(tag)_error", heatmap_figure(rows; value = :error, label = "error ÷ smallest error on the row (NRMSE; held-out k-space error for the radial breast case)", range = 2)))
+            push!(paths, save("budget_$(name)_$(tag)_time", barchart_figure(rows; value = :time_ms, label = "time (ms)")))
+            push!(paths, save("budget_$(name)_$(tag)_error", barchart_figure(rows; value = :error, label = "error (NRMSE; held-out k-space error for the radial breast case)", logx = false)))
         end
     end
     push!(paths, save("scaling_threads", scaling_figure(df, SCALING_PANELS)))
