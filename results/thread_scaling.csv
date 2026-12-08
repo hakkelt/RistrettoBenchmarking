@@ -1,0 +1,17 @@
+method,threads,placement,variant,time_s,error,ristretto,job
+cgsense,16,one domain,cg_blas_grant,1.341568734,0.2935793,c501b69c,15697553
+cgsense,1,one domain,default,1.791104502,0.2935793,c501b69c,15697553
+cgsense,4,one domain,default,1.109446618,0.2935793,c501b69c,15697553
+cgsense,16,one domain,default,1.115828701,0.2935793,c501b69c,15697553
+cgsense,4,spread over 4 domains,default,1.214191621,0.2935793,c501b69c,15697553
+cgsense,16,spread over 4 domains,default,0.988077708,0.2935793,c501b69c,15697553
+cgsense,16,one domain,fftw,1.117534906,0.2935793,c501b69c,15697553
+cgsense,16,one domain,gc_off,0.971248155,0.2935793,c501b69c,15697553
+tv,16,one domain,cg_blas_grant,38.689035896,0.013924763,c501b69c,15697553
+tv,1,one domain,default,29.955525212,0.013924763,c501b69c,15697553
+tv,4,one domain,default,17.781164093,0.013924763,c501b69c,15697553
+tv,16,one domain,default,18.274271898,0.013924763,c501b69c,15697553
+tv,4,spread over 4 domains,default,16.277618646,0.013924763,c501b69c,15697553
+tv,16,spread over 4 domains,default,12.596352317,0.013924763,c501b69c,15697553
+tv,16,one domain,fftw,17.733775972,0.013924727,c501b69c,15697553
+tv,16,one domain,gc_off,18.24208753,0.013924763,c501b69c,15697553

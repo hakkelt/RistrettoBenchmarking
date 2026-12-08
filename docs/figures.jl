@@ -2,7 +2,7 @@
 # is written to docs/src/assets/figures/<name>.svg; the pages embed it next to a link to its data.
 module Figures
 
-using CairoMakie, CSV, DataFrames, Printf, Statistics, TOML
+using CairoMakie, CSV, DataFrames, JSON, Printf, Random, Statistics, TOML
 
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 const RESULTS = joinpath(ROOT, "results")
@@ -191,7 +191,7 @@ function relative_figure(rows::DataFrame; title)
             limits = ((0.8, maximum(rel.ratio) * 1.5), (0.4, length(tks) + 0.6)))
         for (i, t) in enumerate(reverse(tks))
             r = rel.ratio[rel.series .== t]
-            jitter = 0.28 .* (rand(length(r)) .- 0.5)
+            jitter = 0.28 .* (rand(Xoshiro(i), length(r)) .- 0.5)
             scatter!(ax, r, i .+ jitter; color = (COLORS[t], 0.55), marker = MARKERS[t], markersize = 8)
             m = exp(mean(log.(r)))
             scatter!(ax, [m], [i]; color = :white, marker = :vline, markersize = 26, strokecolor = INK, strokewidth = 2)
@@ -246,13 +246,299 @@ function gpu_figure(df::DataFrame)
         vlines!(ax, [1.0]; color = colorant"#c2c2c2", linewidth = 1)
         for (i, t) in enumerate(reverse(tks))
             r = j.speedup[j.series .== t]
-            scatter!(ax, r, i .+ 0.28 .* (rand(length(r)) .- 0.5); color = (COLORS[t], 0.55), marker = MARKERS[t], markersize = 8)
+            scatter!(ax, r, i .+ 0.28 .* (rand(Xoshiro(i), length(r)) .- 0.5); color = (COLORS[t], 0.55), marker = MARKERS[t], markersize = 8)
             m = exp(mean(log.(r)))
             scatter!(ax, [m], [i]; color = :white, marker = :vline, markersize = 26, strokecolor = INK, strokewidth = 2)
             text!(ax, m, i + 0.32; text = @sprintf("%.2g×", m), align = (:center, :bottom), fontsize = 11, color = INK)
         end
     end
     return fig, j
+end
+
+# ------------------------------------------------------------------ studies of Ristretto and of problem size
+
+study(name) = CSV.read(joinpath(RESULTS, "$name.csv"), DataFrame; stringtype = String)
+
+# Series that are not toolboxes (ablation variants, placements, methods) take these colours in order.
+const SERIES_COLORS = [colorant"#257de0", colorant"#f47230", colorant"#00b894", colorant"#9b59b6", colorant"#f2a600", colorant"#666666"]
+const SERIES_MARKERS = [:circle, :rect, :diamond, :utriangle, :dtriangle, :cross]
+
+style(t) = t == "BART (MEASURE)" ? (COLORS["BART"], :rect, :dash) : (COLORS[t], MARKERS[t], :solid)
+
+"Time against image size, CG-SENSE and ℓ₁-wavelet at 1 and 8 threads."
+function sizes_figure()
+    df = study("sizes")
+    even = sort(unique(filter(iseven, df.n)))
+    fig = with_theme(theme()) do
+        Figure(size = (900, 640))
+    end
+    present = String[]
+    with_theme(theme()) do
+        for (i, (m, mname)) in enumerate((("CG-SENSE (10 it)", "CG-SENSE, 10 iterations"), ("L1-Wavelet (20 it)", "ℓ₁-wavelet, 20 iterations"))),
+                (j, th) in enumerate((1, 8))
+            sub = df[(df.method .== m) .& (df.threads .== th), :]
+            ax = Axis(fig[i, j]; title = "$mname, $th thread$(th == 1 ? "" : "s")", xscale = log2, yscale = log10,
+                xticks = (even, string.(even)), yticks = logticks, xlabel = i == 2 ? "image size n (n × n; open markers: n = 255)" : "",
+                ylabel = j == 1 ? "time (ms)" : "")
+            for t in [TOOLKITS[1:2]; "BART (MEASURE)"; TOOLKITS[3:end]]
+                s = sort(sub[sub.toolkit .== t, :], :n)
+                isempty(s) && continue
+                c, mk, ls = style(t)
+                e = s[iseven.(s.n), :]
+                scatterlines!(ax, e.n, e.time_ms; color = c, marker = mk, linestyle = ls, markersize = 7, linewidth = 1.6)
+                o = s[isodd.(s.n), :]
+                scatter!(ax, o.n, o.time_ms; color = :white, strokecolor = c, strokewidth = 1.5, marker = mk, markersize = 7)
+                t in present || push!(present, t)
+            end
+        end
+        tks = [t for t in [TOOLKITS[1:2]; "BART (MEASURE)"; TOOLKITS[3:end]] if t in present]
+        els = [LineElement(color = style(t)[1], linestyle = style(t)[3]) for t in tks]
+        mks = [MarkerElement(color = style(t)[1], marker = style(t)[2], markersize = 9) for t in tks]
+        Legend(fig[3, 1:2], [[l, m] for (l, m) in zip(els, mks)], tks; orientation = :horizontal, framevisible = false,
+            labelcolor = INK2, tellheight = true)
+    end
+    return fig
+end
+
+"ℓ₁-wavelet error and peak memory against image size."
+function sizes_error_memory_figure()
+    df = study("sizes")
+    mem = study("memory")
+    even = sort(unique(filter(iseven, df.n)))
+    fig = with_theme(theme()) do
+        Figure(size = (900, 360))
+    end
+    present = String[]
+    function series!(ax, s, col, t)
+        isempty(s) && return
+        e = s[iseven.(s.n), :]
+        scatterlines!(ax, e.n, e[!, col]; color = COLORS[t], marker = MARKERS[t], markersize = 7, linewidth = 1.6)
+        o = s[isodd.(s.n), :]
+        scatter!(ax, o.n, o[!, col]; color = :white, strokecolor = COLORS[t], strokewidth = 1.5, marker = MARKERS[t], markersize = 7)
+        t in present || push!(present, t)
+    end
+    with_theme(theme()) do
+        ax1 = Axis(fig[1, 1]; title = "ℓ₁-wavelet error, 8 threads", xscale = log2, xticks = (even, string.(even)),
+            xlabel = "image size n (open markers: n = 255)", ylabel = "NRMSE")
+        ax2 = Axis(fig[1, 2]; title = "peak memory, CG-SENSE, 8 threads", xscale = log2, yscale = log10, xticks = (even, string.(even)),
+            yticks = logticks, xlabel = "image size n (open markers: n = 255)", ylabel = "peak RSS (MB)")
+        for t in TOOLKITS
+            series!(ax1, sort(df[(df.toolkit .== t) .& (df.method .== "L1-Wavelet (20 it)") .& (df.threads .== 8), :], :n), :error, t)
+            series!(ax2, sort(mem[(mem.toolkit .== t) .& (mem.method .== "cgsense") .& (mem.status .== "ok"), :], :n), :max_rss_mb, t)
+        end
+        toolkit_legend!(fig, (2, 1:2), present)
+    end
+    return fig
+end
+
+"Start-up of a fresh process: import, set-up and first solve stacked, per toolbox and method."
+function startup_figure()
+    df = study("startup")
+    df.label = [string(t, ", ", m == "cgsense" ? "CG-SENSE" : "ℓ₁-wavelet") for (t, m) in zip(df.toolkit, df.method)]
+    sort!(df, [order(:toolkit; by = t -> something(findfirst(==(t), TOOLKITS), 99), rev = true), :method])
+    n = nrow(df)
+    parts = [(:import_s, "import"), (:setup_s, "set-up"), (:first_solve_s, "first solve")]
+    fig = with_theme(theme()) do
+        Figure(size = (820, 80 + 30 * n))
+    end
+    with_theme(theme()) do
+        ax = Axis(fig[1, 1]; yticks = (1:n, df.label), xlabel = "seconds from process start (8 threads)", ygridvisible = false,
+            limits = ((0, maximum(df.end_to_end_s) * 1.08), (0.4, n + 0.6)))
+        left = zeros(n)
+        for (k, (col, _)) in enumerate(parts)
+            barplot!(ax, 1:n, df[!, col]; offset = left, direction = :x, color = SERIES_COLORS[k], gap = 0.35)
+            left .+= df[!, col]
+        end
+        scatter!(ax, df.end_to_end_s, 1:n; marker = :vline, markersize = 18, color = INK)
+        els = [[PolyElement(color = SERIES_COLORS[k]) for k in 1:3]; MarkerElement(marker = :vline, color = INK, markersize = 14)]
+        Legend(fig[2, 1], els, [last.(parts); "whole process"]; orientation = :horizontal, framevisible = false, labelcolor = INK2,
+            tellheight = true)
+    end
+    return fig
+end
+
+const ABL_LABELS = Dict("no_task_splitting" => "no task splitting", "no_fusion" => "no fusion",
+    "no_inner_threading" => "no inner threading", "fftw" => "FFTW instead of FFTL")
+const ABL_ORDER = ["shepp_logan_2d_8ch_cartesian", "shepp_logan_2d_8ch_radial", "shepp_logan_multislice_8ch_cartesian",
+    "shepp_logan_3d_8ch_cartesian", "torso_cine_8ch_cartesian", "torso_cine_8ch_radial", "real_2d_multichannel_radial",
+    "real_multislice_multichannel_cartesian", "real_3d_multichannel_cartesian", "real_cine_multichannel_cartesian"]
+const ABL_CASE_LABELS = Dict("shepp_logan_multislice_8ch_cartesian" => "multi-slice TV",
+    "shepp_logan_2d_8ch_radial" => "2D radial TV", "shepp_logan_3d_8ch_cartesian" => "3D TV",
+    "torso_cine_8ch_cartesian" => "Cartesian cine, low rank", "torso_cine_8ch_radial" => "radial cine, low rank",
+    "shepp_logan_2d_8ch_cartesian" => "2D ℓ₁-wavelet", "real_multislice_multichannel_cartesian" => "brain multi-slice TV",
+    "real_2d_multichannel_radial" => "breast 2D radial TV", "real_3d_multichannel_cartesian" => "knee 3D TV",
+    "real_cine_multichannel_cartesian" => "cardiac cine, low rank")
+
+"Time of each one-change variant relative to Ristretto's default, per case, at 1 and 8 threads."
+function ablation_figure()
+    df = study("ablation")
+    filter!(r -> r.status == "ok", df)
+    base = Dict((r.case_id, r.reltol, r.threads) => r.time_ms for r in eachrow(df) if r.variant == "default")
+    df.ratio = [r.time_ms / base[(r.case_id, r.reltol, r.threads)] for r in eachrow(df)]
+    variants = [v for v in keys(ABL_LABELS) if v in df.variant]
+    sort!(variants; by = v -> findfirst(==(v), ["no_task_splitting", "no_fusion", "no_inner_threading", "fftw"]))
+    rows = sort(unique(select(df, :case_id, :reltol)), [order(:case_id; by = c -> findfirst(==(c), ABL_ORDER)), :reltol])
+    rows.label = [ABL_CASE_LABELS[c] * (t > 0 ? ", tolerance 10⁻³" : "") for (c, t) in zip(rows.case_id, rows.reltol)]
+    n = nrow(rows)
+    fig = with_theme(theme()) do
+        Figure(size = (900, 110 + 26 * n))
+    end
+    with_theme(theme()) do
+        for (j, th) in enumerate((1, 8))
+            ax = Axis(fig[1, j]; title = "$th thread$(th == 1 ? "" : "s")", xscale = log2, xticks = ([0.5, 1, 2, 4], ["0.5", "1", "2", "4"]),
+                yticks = (1:n, j == 1 ? reverse(rows.label) : fill("", n)), ygridvisible = false,
+                xlabel = "time ÷ default time", limits = ((0.6, 5), (0.4, n + 0.6)))
+            vlines!(ax, [1.0]; color = colorant"#c2c2c2", linewidth = 1)
+            for (k, v) in enumerate(variants)
+                s = df[(df.variant .== v) .& (df.threads .== th), :]
+                y = [n + 1 - findfirst(i -> rows.case_id[i] == c && rows.reltol[i] == t, 1:n) for (c, t) in zip(s.case_id, s.reltol)]
+                scatter!(ax, s.ratio, y .+ (k - 2.5) * 0.15; color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 9,
+                    strokecolor = :white, strokewidth = 1)
+            end
+        end
+        els = [MarkerElement(color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 10) for k in eachindex(variants)]
+        Legend(fig[2, 1:2], els, [ABL_LABELS[v] for v in variants]; orientation = :horizontal, framevisible = false,
+            labelcolor = INK2, tellheight = true)
+    end
+    return fig
+end
+
+"First solve in a fresh process, with and without Ristretto's precompile workload."
+function first_solve_figure()
+    df = study("first_solve")
+    cases = unique(df.case_id)
+    n = length(cases)
+    fig = with_theme(theme()) do
+        Figure(size = (900, 110 + 26 * n))
+    end
+    with_theme(theme()) do
+        for (j, th) in enumerate((1, 8))
+            ax = Axis(fig[1, j]; title = "$th thread$(th == 1 ? "" : "s")", yticks = (1:n, j == 1 ? [ABL_CASE_LABELS[c] for c in reverse(cases)] : fill("", n)),
+                ygridvisible = false, xlabel = "first solve, compilation included (s)", limits = ((0, maximum(df.first_solve_s) * 1.08), (0.4, n + 0.6)))
+            for (k, w) in enumerate((true, false))
+                s = df[(df.threads .== th) .& (df.precompile_workload .== w), :]
+                y = [n + 1 - findfirst(==(c), cases) for c in s.case_id]
+                scatter!(ax, s.first_solve_s, y; color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 10,
+                    strokecolor = :white, strokewidth = 1)
+            end
+        end
+        els = [MarkerElement(color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 10) for k in 1:2]
+        Legend(fig[2, 1:2], els, ["with the precompile workload", "without"]; orientation = :horizontal, framevisible = false,
+            labelcolor = INK2, tellheight = true)
+    end
+    return fig
+end
+
+const PROBE_LABELS = Dict("default" => "default", "gc_off" => "GC off", "cg_blas_grant" => "CG on threaded BLAS",
+    "fftw" => "FFTW instead of FFTL", "variation_serial" => "serial TV gradient", "no_inner_threads" => "nothing threaded")
+
+"One large reconstruction (3D, 128³, 8 coils): time against threads in one NUMA domain and spread over four, and the one-change variants at 16 threads."
+function probe_figure()
+    df = study("thread_scaling")
+    fig = with_theme(theme()) do
+        Figure(size = (900, 330))
+    end
+    with_theme(theme()) do
+        for (j, (m, mname)) in enumerate((("tv", "TV (ADMM)"), ("cgsense", "CG-SENSE")))
+            ax = Axis(fig[1, j]; title = "$mname, 3D Shepp–Logan", xscale = log2, xticks = [1, 4, 16], xlabel = "threads",
+                ylabel = j == 1 ? "time (s)" : "", limits = ((0.8, 20), (0, nothing)))
+            for (k, p) in enumerate(("one domain", "spread over 4 domains"))
+                s = sort(df[(df.method .== m) .& (df.variant .== "default") .& (df.placement .== p), :], :threads)
+                isempty(s) && continue
+                scatterlines!(ax, s.threads, s.time_s; color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 9, linewidth = 2)
+            end
+        end
+        els = [[LineElement(color = SERIES_COLORS[k]), MarkerElement(color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 9)] for k in 1:2]
+        Legend(fig[2, 1:2], els, ["one NUMA domain (16 cores)", "spread over 4 domains"]; orientation = :horizontal,
+            framevisible = false, labelcolor = INK2, tellheight = true)
+    end
+    return fig
+end
+
+"The one-change variants at 16 threads in one domain, relative to the default of the same job."
+function probe_variants_figure()
+    df = study("thread_scaling")
+    df = df[(df.threads .== 16) .& (df.placement .== "one domain"), :]
+    base = Dict((r.method, r.job) => r.time_s for r in eachrow(df) if r.variant == "default")
+    v = df[df.variant .!= "default", :]
+    v.ratio = [r.time_s / base[(r.method, r.job)] for r in eachrow(v)]
+    v.label = [string(r.method == "tv" ? "TV" : "CG-SENSE", ": ", PROBE_LABELS[r.variant]) for r in eachrow(v)]
+    sort!(v, [:method, :variant]; rev = true)
+    n = nrow(v)
+    fig = with_theme(theme()) do
+        Figure(size = (820, 70 + 28 * n))
+    end
+    with_theme(theme()) do
+        ax = Axis(fig[1, 1]; yticks = (1:n, v.label), xscale = log2, xticks = ([0.5, 1, 2, 4], ["0.5", "1", "2", "4"]),
+            xlabel = "time ÷ default time, 16 threads, one NUMA domain", ygridvisible = false, limits = ((0.5, 4), (0.4, n + 0.6)))
+        vlines!(ax, [1.0]; color = colorant"#c2c2c2", linewidth = 1)
+        scatter!(ax, v.ratio, 1:n; color = COLORS["Ristretto"], markersize = 10)
+    end
+    return fig
+end
+
+const LARGE_METHODS = [("cgsense", "CG-SENSE"), ("wavelet", "ℓ₁-wavelet"), ("tv", "TV (ADMM)"), ("atv_pd", "aniso. TV (PDHG)")]
+
+"Ristretto on the two large datasets: time against threads, with the A100 time as a dashed level."
+function large_figure()
+    df = study("large")
+    cases = [("large_3d_knee_cartesian", "knee 3D, 320 × 320 × 256, 8 coils"), ("large_multislice_breast_radial", "breast, 83 radial slices, 16 coils")]
+    fig = with_theme(theme()) do
+        Figure(size = (900, 380))
+    end
+    with_theme(theme()) do
+        for (j, (c, cname)) in enumerate(cases)
+            ax = Axis(fig[1, j]; title = cname, xscale = log2, yscale = log10, xticks = [1, 4, 8, 16], yticks = logticks,
+                xlabel = "threads", ylabel = j == 1 ? "time (s)" : "")
+            for (k, (m, _)) in enumerate(LARGE_METHODS)
+                s = sort(df[(df.case_id .== c) .& (df.method .== m) .& (df.backend .== "openblas"), :], :threads)
+                scatterlines!(ax, s.threads, s.time_s; color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 8, linewidth = 2)
+                g = df[(df.case_id .== c) .& (df.method .== m) .& (df.backend .== "cuda"), :]
+                isempty(g) || hlines!(ax, g.time_s; color = SERIES_COLORS[k], linestyle = :dash, linewidth = 1.4)
+            end
+        end
+        els = [[LineElement(color = SERIES_COLORS[k]), MarkerElement(color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 9)] for k in eachindex(LARGE_METHODS)]
+        Legend(fig[2, 1:2], [els; [LineElement(color = INK2, linestyle = :dash)]], [last.(LARGE_METHODS); "A100"];
+            orientation = :horizontal, framevisible = false, labelcolor = INK2, tellheight = true)
+    end
+    return fig
+end
+
+"The installation sizes (benchmark/sizes/footprint.json) as a Markdown table."
+function footprint_markdown()
+    d = JSON.parsefile(joinpath(ROOT, "benchmark", "sizes", "footprint.json"))
+    lines = ["| artifact | size on disk |", "|---|---:|"]
+    append!(lines, ["| $(r["artifact"]) | $(r["size"]) |" for r in d["rows"]])
+    return join(lines, "\n")
+end
+
+"The toolbox versions of the comparison (benchmark/pins.toml) and the dates its rows were measured, as a Markdown table."
+function versions_markdown(machine = "komondor")
+    df = comparison(machine)
+    cpu, gpu = PINS["toolkits"]["cpu"], PINS["toolkits"]["cuda"]
+    version(t) = t == "Ristretto" ? "`$(PINS["ristretto"]["pin"])`" :
+        t == "MRpro" ? "$(cpu[t]) (PyTorch $(cpu["PyTorch"]); $(gpu["PyTorch"]) on the GPU)" :
+        t == "SigPy" ? "$(cpu[t]) (CuPy $(gpu["CuPy"]) on the GPU)" : cpu[t]
+    lines = ["| toolbox | version | measured |", "|---|---|---|"]
+    for t in TOOLKITS
+        d = sort(string.(df.date[df.toolkit .== t]))
+        isempty(d) && continue
+        push!(lines, "| $t | $(version(t)) | $(first(d) == last(d) ? first(d) : "$(first(d)) to $(last(d))") |")
+    end
+    return join(lines, "\n")
+end
+
+"The cases of the comparison and the error measure of each, as a Markdown table."
+function cases_markdown(machine = "komondor")
+    df = unique(select(comparison(machine), :case_id, :data_source))
+    sort!(df, order(:case_id; by = case_rank))
+    lines = ["| case | id | error measure |", "|---|---|---|"]
+    for r in eachrow(df)
+        measure = r.data_source == "synthetic" ? "NRMSE against the phantom" :
+            r.case_id == "real_2d_multichannel_radial" ? "held-out k-space error" : "NRMSE against the fully sampled reconstruction"
+        push!(lines, "| $(case_label(r.case_id)) | `$(r.case_id)` | $measure |")
+    end
+    return join(lines, "\n")
 end
 
 # ------------------------------------------------------------------ build
@@ -285,6 +571,14 @@ function build()
     end
     push!(paths, save("scaling_threads", scaling_figure(df, SCALING_PANELS)))
     push!(paths, save("gpu_speedup", first(gpu_figure(df))))
+    push!(paths, save("sizes_time", sizes_figure()))
+    push!(paths, save("sizes_error_memory", sizes_error_memory_figure()))
+    push!(paths, save("startup", startup_figure()))
+    push!(paths, save("ablation", ablation_figure()))
+    push!(paths, save("first_solve", first_solve_figure()))
+    push!(paths, save("probe_threads", probe_figure()))
+    push!(paths, save("probe_variants", probe_variants_figure()))
+    push!(paths, save("large", large_figure()))
     return paths
 end
 

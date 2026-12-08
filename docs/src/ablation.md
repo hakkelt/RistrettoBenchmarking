@@ -1,48 +1,26 @@
 # Ablation
 
-What each of Ristretto's design choices contributes, switched off one at a time at run time. All
-variants of a case run in one process bound to one NUMA domain; each is timed with the suite's
-protocol. Iterations and λ are the catalog defaults (20 iterations; ADMM for TV and low rank, FISTA
-for ℓ₁-wavelet), not the calibrated λ of the comparison, so the errors here do not match the comparison
-tables. Raw files:
-[`benchmark/ablation/results/15697552/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/ablation/results/15697552).
+Ristretto with one design choice switched off at a time, each variant timed against the default in the
+same process (one NUMA domain, job 15697552). Iterations and λ are the catalog defaults, not the
+calibrated values of the comparison.
 
-```@eval
-Main.Tables.md(Main.Tables.ablation_meta_markdown())
-```
+![Time of each variant over the default time](assets/figures/ablation.svg)
 
-The variants:
+Data: [`results/ablation.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/ablation.csv).
 
-- **no_task_splitting:** `disable_task_splitting = true`; the multi-slice case is solved jointly instead
-  of as 12 slice tasks.
-- **no_fusion:** `AbstractOperators.POINTWISE_FUSION[] = false`; every operator of a fusable chain
-  runs on its own, through its own buffer.
-- **no_inner_threading:** where the default splits the case into tasks, the tasks run in parallel
-  and each is serial; where it is one task, `threaded = false`.
-- **fft_estimate / fft_measure:** `fft_planning = :estimate` or `:measure` instead of the automatic
-  choice.
+!!! details "Variants"
+    - **no task splitting:** `disable_task_splitting = true`; a multi-slice case is solved jointly
+      instead of as one task per slice.
+    - **no fusion:** `AbstractOperators.POINTWISE_FUSION[] = false`; each operator of a fusable chain runs
+      on its own, through its own buffer.
+    - **no inner threading:** where the default splits a case into tasks, the tasks run in parallel and
+      each is serial; otherwise `threaded = false`.
+    - **FFTW instead of FFTL:** Cartesian transforms through FFTW.
 
-```@eval
-Main.Tables.md(Main.Tables.ablation_markdown())
-```
+!!! details "What the runs show"
+    - **Task splitting** pays most with a stopping tolerance, since each slice stops on its own.
+    - **Fusion** matters for memory-bound cases (3D TV, multi-slice TV at 8 threads), not for the radial
+      and cine cases, whose time is in the NFFT or the SVD.
+    - Differences below about 10% in rows under 100 ms are within run-to-run noise.
 
-## Precompile workload
-
-Load time (`using Ristretto` and the harness), first solve (including compilation) and second solve, in
-fresh processes, with Ristretto's precompile workload and without it (compiled into a depot of its own).
-
-```@eval
-Main.Tables.md(Main.Tables.first_solve_markdown())
-```
-
-What the runs show:
-
-- **Task splitting** pays most with a stopping tolerance, since each slice stops on its own: the joint
-  multi-slice solve with `reltol = 1e-3` is 1.6× slower at 1 thread and 2.1× at 8.
-- **Fusion** matters for the memory-bound cases: 3D TV (1.12× at 1 thread, 1.38× at 8) and multi-slice
-  TV at 8 threads; not for the radial and cine cases, whose time is in the NFFT or the SVD.
-- **FFT planning:** `:estimate` is up to 5.8× slower on the radial cases, `:measure` up to 5.3× slower
-  on the 2D ℓ₁-wavelet case, a 50-80 ms solve its planning dominates. The automatic choice is right in
-  most rows; on multi-slice at 1 thread `:measure` is faster than it.
-- **Precompile workload:** `using` takes 1.1-1.5 s longer; the first solve is 5-16 s shorter.
-- Differences below about 10% in rows under 100 ms are within run-to-run noise.
+The effect of the precompile workload is on [Start-up](startup.md).

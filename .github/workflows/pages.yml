@@ -1,7 +1,7 @@
 name: Pages
 
-# Builds the site from the committed snapshots (docs/make.jl) and publishes it to GitHub Pages.
-# No benchmark runs here: the snapshots are measured elsewhere and committed.
+# Builds the site from the committed CSV files under results/ (docs/make.jl) and publishes it to
+# GitHub Pages. No benchmark runs here: the results are measured elsewhere and committed.
 
 on:
   push:

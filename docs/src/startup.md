@@ -1,29 +1,32 @@
-# Start-up and footprint
+# Start-up
 
-## Start-up
+The other pages time warm solves. A user also pays to start: a BART call is a process, a Python toolbox
+is imported, and a Julia toolbox compiles each solver on its first call. Fresh processes, one case
+(Shepp–Logan 2D, 8 coils): ℓ₁-wavelet, 20 iterations, and CG-SENSE, 10 iterations.
 
-The tables of the other pages time warm solves. A user also pays to start the toolbox: a BART call is
-a process that starts in milliseconds, a Python toolbox is imported, and a Julia toolbox also compiles
-each solver the first time it is called. Measured on one case (Shepp–Logan 2D, 8 coils, Cartesian;
-ℓ₁-wavelet, 20 iterations / CG-SENSE, 10 iterations), in fresh processes
-([`benchmark/startup/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/startup));
-each cell gives ℓ₁-wavelet / CG-SENSE.
+![Import, set-up and first solve per toolbox](assets/figures/startup.svg)
 
-```@eval
-Main.Tables.md(Main.Tables.startup_markdown())
-```
+Data: [`results/startup.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/startup.csv).
 
-The Julia rows assume precompiled packages. Since BART starts a process for every call, its first
-and warm solves are the same and include the process start and file transfer the other pages leave
-out. The first solve in a Julia session is two to three orders of magnitude slower than a warm one:
-that matters for a script that reconstructs one image, and hardly at all for a session that
-reconstructs many. The effect of Ristretto's precompile workload on these numbers is on the
-[Ablation](@ref) page.
+!!! details "Notes"
+    The Julia rows assume precompiled packages. BART starts a process for every call, so its first and
+    warm solves are the same. The first solve in a Julia session is two to three orders of magnitude slower
+    than a warm one: it matters for a script that reconstructs one image, hardly for a session that
+    reconstructs many. Scripts: [`benchmark/startup/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/startup).
+
+## Precompile workload
+
+Ristretto's first solve in a fresh process, with its precompile workload and without it (compiled into a
+depot of its own).
+
+![First solve with and without the precompile workload](assets/figures/first_solve.svg)
+
+Data: [`results/first_solve.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/first_solve.csv).
+
+With the workload, `using Ristretto` takes 1.1-1.5 s longer and the first solve is 5-16 s shorter.
 
 ## Footprint
 
-What each toolbox occupies on disk.
-
 ```@eval
-Main.Tables.md(Main.Tables.footprint_markdown())
+using Markdown; Markdown.parse(Main.Figures.footprint_markdown())
 ```

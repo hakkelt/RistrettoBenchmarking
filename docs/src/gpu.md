@@ -1,49 +1,47 @@
 # GPU
 
-Komondor's GPU node, one A100 40 GB per job, one host thread. Every toolbox runs on the device where it
-can: a row is left out for a toolbox whose solve would stay on the host, and MIRT has no rows here. Times
-include the copies to and from the device. BART's times also include the CUDA start-up that every
-BART call pays, and are shown as upper bounds, "≤" (see [Timing](@ref)).
+One A100 40 GB, one host thread. A toolbox runs on the device where it can; a row is left out when its
+solve would stay on the host, and MIRT has no GPU rows. Times include the copies to and from the device;
+BART's also include its CUDA start-up. SigPy's CPU time in the speed-up is its 1-thread time. Ristretto solves the slices of a multi-slice case jointly on the
+GPU and as one task per slice on the CPU, so its multi-slice errors differ between the two.
 
-A device reconstruction in Ristretto solves the slices of a multi-slice case jointly, where the CPU
-splits them into one task per slice, so its multi-slice errors differ between CPU and GPU.
+![CPU time over GPU time per toolbox](assets/figures/gpu_speedup.svg)
 
-## Accuracy race
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-```@eval
-Main.Tables.race(; gpu = true)
-```
+## Time to accuracy
 
-## Adjoint
+![Time to accuracy on the GPU, relative to the fastest toolbox](assets/figures/race_relative_gpu.svg)
 
-```@eval
-Main.Tables.fixed("Base"; gpu = true)
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-## Gridding
+![Time to accuracy on the GPU per case and method](assets/figures/race_gpu.svg)
 
-```@eval
-Main.Tables.fixed("Non-Cartesian"; gpu = true)
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-## CG-SENSE
+## Fixed iteration budget
 
-```@eval
-Main.Tables.fixed("CG-SENSE"; gpu = true)
-```
+!!! details "Adjoint"
+    ![Adjoint, GPU time](assets/figures/budget_adjoint_gpu_time.svg)
 
-## Static regularization
+    ![Adjoint, GPU error](assets/figures/budget_adjoint_gpu_error.svg)
 
-```@eval
-Main.Tables.fixed("Sparsity"; gpu = true)
-```
+!!! details "Gridding"
+    ![Gridding, GPU time](assets/figures/budget_gridding_gpu_time.svg)
 
-## Dynamic regularization
+    ![Gridding, GPU error](assets/figures/budget_gridding_gpu_error.svg)
 
-```@eval
-Main.Tables.fixed("Dynamic"; gpu = true)
-```
+!!! details "CG-SENSE"
+    ![CG-SENSE, GPU time](assets/figures/budget_cgsense_gpu_time.svg)
 
-```@eval
-Main.Tables.other_races(; gpu = true)
-```
+    ![CG-SENSE, GPU error](assets/figures/budget_cgsense_gpu_error.svg)
+
+!!! details "Static regularization"
+    ![Static regularization, GPU time](assets/figures/budget_static_gpu_time.svg)
+
+    ![Static regularization, GPU error](assets/figures/budget_static_gpu_error.svg)
+
+!!! details "Dynamic regularization"
+    ![Dynamic regularization, GPU time](assets/figures/budget_dynamic_gpu_time.svg)
+
+    ![Dynamic regularization, GPU error](assets/figures/budget_dynamic_gpu_error.svg)

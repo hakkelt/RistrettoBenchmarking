@@ -1,28 +1,15 @@
 # Time to accuracy
 
-The time each toolbox needs to bring its error below a common target, at its own calibrated λ (see
-[Time to accuracy and fixed budget](@ref) for the target and the iteration ladders). A cell holds the
-time, the iteration count that first reached the target and, in brackets, the error reached there.
-For BART, the count is its `-i` budget, about the number of normal-operator applications.
+The time each toolbox needs to bring its error below a common target, at its calibrated λ, on 8 threads
+(how the target and the iteration ladder are chosen: [Method](methods.md)). Other thread counts are in
+the CSV and on [Thread scaling](scaling.md).
 
-## Komondor, CPU
+![Time to accuracy relative to the fastest toolbox](assets/figures/race_relative_cpu8.svg)
 
-The 8-thread snapshot is shown; the other thread counts open below it.
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-```@eval
-Main.Tables.race()
-```
+![Time to accuracy per case and method](assets/figures/race_cpu8.svg)
 
-## Komondor, GPU
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-```@eval
-Main.Tables.race(; gpu = true)
-```
-
-```@eval
-Main.Tables.other_races()
-```
-
-```@eval
-Main.Tables.other_races(; gpu = true)
-```
+A toolbox missing from a row does not provide the method, or no count on its ladder reached the target.

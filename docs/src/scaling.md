@@ -2,84 +2,35 @@
 
 ## Every toolbox, 1 to 16 threads
 
-Each toolbox's time at 1, 2, 4, 8 and 16 threads on Komondor, every thread count in one NUMA domain
-(see [Threads and placement](@ref)), and the speed-up from 1 to 16 threads. The rows come from the
-same snapshots as the other pages; their errors are there. In the accuracy race a row's iteration
-count can differ between thread counts, when a run lands on the other side of the target.
+Each thread count in one NUMA domain ([Method](methods.md)). SigPy runs at 1 thread only.
 
-### Accuracy race
+![Time against threads per toolbox](assets/figures/scaling_threads.svg)
 
-```@eval
-Main.Tables.scaling("Accuracy race")
-```
-
-### Static regularization
-
-```@eval
-Main.Tables.scaling("Sparsity")
-```
-
-### Dynamic regularization
-
-```@eval
-Main.Tables.scaling("Dynamic")
-```
-
-### CG-SENSE
-
-```@eval
-Main.Tables.scaling("CG-SENSE")
-```
-
-### Gridding
-
-```@eval
-Main.Tables.scaling("Non-Cartesian")
-```
-
-### Adjoint
-
-```@eval
-Main.Tables.scaling("Base")
-```
-
-### GRAPPA
-
-```@eval
-Main.Tables.scaling("K-Space")
-```
-
-```@eval
-Main.Tables.others(m -> join((Main.Tables.scaling_markdown(m, c) for c in ("Accuracy race", "Sparsity", "Dynamic", "CG-SENSE")), "\n"))
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
 ## One large reconstruction
 
-Where the time of a single large Ristretto reconstruction goes as threads are added: the 3D case
-(Shepp–Logan, 128³, 8 coils), TV by ADMM (20 outer iterations of 10 CG steps) and CG-SENSE
-(10 iterations), timed with the suite's protocol on exclusive Komondor CPU nodes, Ristretto `c949d8e`.
-"One domain" is the placement of every table above (16 cores of one NUMA domain, local memory);
-"spread" takes the cores round-robin from four domains and interleaves the memory over them. Each
-"change" alters one thing in the default configuration. Scripts and raw files:
-[`benchmark/thread_scaling/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/thread_scaling).
+Ristretto on the 3D case (Shepp–Logan, 128³, 8 coils): TV by ADMM (20 outer iterations of 10 CG steps)
+and CG-SENSE (10 iterations). "One NUMA domain" is the placement of every other run; "spread" takes the
+16 cores round-robin from four domains and interleaves the memory.
 
-```@eval
-Main.Tables.md(Main.Tables.thread_probe_markdown())
-```
+![Time against threads, one domain and spread](assets/figures/probe_threads.svg)
 
-Kernels on the case's own arrays (job 15697553, one domain unless noted):
+Data: [`results/thread_scaling.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/thread_scaling.csv).
 
-```@eval
-Main.Tables.md(Main.Tables.kernels_markdown())
-```
+Each variant changes one thing in the default configuration:
 
-What the runs show:
+![One-change variants at 16 threads](assets/figures/probe_variants.svg)
 
-- **Memory bandwidth of one NUMA domain limits the solve.** A threaded copy reaches 28 GB/s at 4
-  threads and 33 GB/s at 16 in one domain; the TV solve takes the same time at 4 and 16 threads there.
-  The same 16 threads spread over four domains, with identical code, are 1.6× faster for TV and 1.5×
-  for CG-SENSE.
-- **Coil parallelism stops at 8.** The normal operator runs each of the 8 coils as one task, so at 16
-  threads half of them idle in that phase; per-coil FFT tasks scale no better than the batched FFT.
-- **Not the cause:** garbage collection (switched off, TV changes by 2%), the threaded TV gradient (serial, within
-  noise), the serial BLAS in CG (threaded BLAS makes TV 1.9× slower).
+Data: [`results/thread_scaling.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/thread_scaling.csv).
+
+!!! details "What the runs show"
+    - In one domain, TV takes 17.8 s at 4 threads and 18.3 s at 16; spread over four domains, the same
+      16 threads take 12.6 s. CG-SENSE: 1.11 s and 1.12 s in one domain, 0.99 s spread.
+    - Kernels on the case's arrays ([`results/kernels.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/kernels.csv)): a threaded copy
+      reaches 28 GB/s at 4 threads and 32 GB/s at 16 in one domain; the batched FFT of the 8 coils takes
+      19 ms at 4 threads, 12.8 ms at 16 and 7.7 ms spread.
+    - The normal operator runs each of the 8 coils as one task, so at 16 threads half of them idle there.
+    - Not the cause: garbage collection (off: TV unchanged, CG-SENSE 13% faster), the FFT library (FFTW
+      instead of FFTL: within 3%). Running CG on threaded BLAS makes TV 2.1× slower.
+

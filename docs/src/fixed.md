@@ -1,77 +1,55 @@
 # Fixed iteration budget
 
-Every method at a set iteration count. Times compare work done at that count, not time to the same
-error: the error in brackets differs between toolboxes (see [Time to accuracy and fixed budget](@ref)).
-On each section, the 8-thread snapshot of Komondor is shown and the other thread counts open below it.
+Every method at a set iteration count, 8 threads. Times compare the work done at that count, not the
+time to the same error; the error panels show how far each got. GRAPPA is provided by Ristretto alone;
+its rows are in the CSV.
 
 ## Adjoint
 
-The zero-filled, coil-combined reconstruction of the Cartesian cases, the cheapest operation every toolbox provides.
+The zero-filled, coil-combined image of the Cartesian cases.
 
-```@eval
-Main.Tables.fixed("Base")
-```
+![Adjoint, time](assets/figures/budget_adjoint_cpu8_time.svg)
 
-```@eval
-Main.Tables.other_fixed("Base")
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
+
+![Adjoint, error](assets/figures/budget_adjoint_cpu8_error.svg)
 
 ## Gridding
 
-Density-compensated gridding of the radial cases. Ristretto also runs at MRIReco's NFFT operating point (m = 3, σ = 1.25), on a row of its own.
+Density-compensated gridding of the radial cases. Ristretto also runs at MRIReco.jl's NFFT setting (m = 3, σ = 1.25) as a series of its own.
 
-```@eval
-Main.Tables.fixed("Non-Cartesian")
-```
+![Gridding, time](assets/figures/budget_gridding_cpu8_time.svg)
 
-```@eval
-Main.Tables.other_fixed("Non-Cartesian")
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
+
+![Gridding, error](assets/figures/budget_gridding_cpu8_error.svg)
 
 ## CG-SENSE
 
-Unregularized iterative SENSE, 10 conjugate-gradient iterations, on every multi-coil case.
+Unregularized iterative SENSE, 10 conjugate-gradient iterations.
 
-```@eval
-Main.Tables.fixed("CG-SENSE")
-```
+![CG-SENSE, time](assets/figures/budget_cgsense_cpu8_time.svg)
 
-```@eval
-Main.Tables.other_fixed("CG-SENSE")
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
+
+![CG-SENSE, error](assets/figures/budget_cgsense_cpu8_error.svg)
 
 ## Static regularization
 
-TV and anisotropic TV (each by ADMM, 20 iterations, and by PDHG, 200 iterations), TGV and ℓ₁-wavelet (FISTA, 20 iterations) on the static cases, each toolbox at its calibrated λ.
+TV and anisotropic TV (ADMM, 20 iterations; PDHG, 200), TGV and ℓ₁-wavelet (FISTA, 20) at each toolbox's calibrated λ.
 
-```@eval
-Main.Tables.fixed("Sparsity")
-```
+![Static regularization, time](assets/figures/budget_static_cpu8_time.svg)
 
-```@eval
-Main.Tables.other_fixed("Sparsity")
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
+
+![Static regularization, error](assets/figures/budget_static_cpu8_error.svg)
 
 ## Dynamic regularization
 
-Global low rank, locally low rank, temporal TV (ADMM and PDHG) and ℓ₁-wavelet on the cine cases, each toolbox at its calibrated λ.
+Low rank, locally low rank, temporal TV and ℓ₁-wavelet on the cine cases.
 
-```@eval
-Main.Tables.fixed("Dynamic")
-```
+![Dynamic regularization, time](assets/figures/budget_dynamic_cpu8_time.svg)
 
-```@eval
-Main.Tables.other_fixed("Dynamic")
-```
+Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-## GRAPPA
-
-GRAPPA on the regularly undersampled variants, combined by root sum of squares or with the coil maps. Only Ristretto provides GRAPPA among the compared toolboxes.
-
-```@eval
-Main.Tables.fixed("K-Space")
-```
-
-```@eval
-Main.Tables.other_fixed("K-Space")
-```
+![Dynamic regularization, error](assets/figures/budget_dynamic_cpu8_error.svg)
