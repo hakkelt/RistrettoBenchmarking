@@ -1,0 +1,8 @@
+/* Wide comparison tables: smaller type and tighter cells so every column fits the content width. */
+.content table {
+    font-size: 0.85rem;
+}
+.content table th,
+.content table td {
+    padding: 0.3em 0.5em;
+}

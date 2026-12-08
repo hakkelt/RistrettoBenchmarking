@@ -13,6 +13,7 @@ makedocs(;
     repo = Remotes.GitHub("hakkelt", "RistrettoBenchmarking"),
     format = Documenter.HTML(;
         prettyurls = get(ENV, "CI", nothing) == "true", edit_link = "master", inventory_version = "",
+        assets = ["assets/tables.css"],
     ),
     pages = [
         "Overview" => "index.md",
