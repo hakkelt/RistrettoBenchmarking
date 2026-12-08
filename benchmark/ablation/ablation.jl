@@ -15,10 +15,16 @@
 #   no_fusion           AbstractOperators.POINTWISE_FUSION[] = false
 #   no_inner_threading  slices run in parallel, each serial (MultiThreadingExecutor) where the
 #                       case splits into several tasks; threaded = false where it is one task
+#   fftshift            Cartesian only: centering by FFTShift/IFFTShift operators instead of a sign
+#                       alternation or phase ramp next to each DFT (switches.jl)
+#   no_toeplitz         non-Cartesian only: the normal operator is NFFT' * NFFT instead of the
+#                       Toeplitz embedding (switches.jl)
+#   nfft_library_reltol non-Cartesian only: every NFFT planned for NFFT.jl's default relative error
+#                       instead of Ristretto's (switches.jl)
 #   fftw                the Cartesian FFTs planned by FFTW (MEASURE) instead of FFTL (fftw_swap.jl),
 #                       timed with FFTW's wisdom kept from the warm-up on (`cold_fft = false`)
-# The FFTW variant runs last: its methods replace FFTL's plans for the rest of the process.
-# Variants with no switch in Ristretto are recorded with status "no_switch" (see NO_SWITCH).
+# A variant that does not apply to the case is recorded with status "not_applicable". The FFTW
+# variant runs last: its methods replace FFTL's plans for the rest of the process.
 #
 # λ and the ADMM penalty ρ are Ristretto's calibrated ones for the case (results/lambda/), as in the
 # comparison suite's Ristretto row.
@@ -60,12 +66,9 @@ include(joinpath(@__DIR__, "..", "comparison", "scripts", "_lambda_files.jl"))
 
 const AO = Ristretto.AbstractOperators
 
-const NO_SWITCH = Dict(
-    "fftshift" => "fftshift instead of sign alternation: no switch; the encoding operators put a sign alternation next to each DFT",
-    "no_toeplitz" => "no switch: NFFTOperators.has_optimized_normalop(::NFFTOp) is fixed to true",
-)
-
 include(joinpath(@__DIR__, "fftw_swap.jl"))
+include(joinpath(@__DIR__, "switches.jl"))
+install_switches!()
 
 c = get_case(CASE)
 acq = ristretto_acquisition(c)
@@ -96,13 +99,28 @@ variants = [
     "no_task_splitting" => (solver(; disable_task_splitting = true), () -> nothing, () -> nothing),
     "no_fusion" => (solver(), () -> (AO.POINTWISE_FUSION[] = false), () -> (AO.POINTWISE_FUSION[] = true)),
     "no_inner_threading" => (NTASKS > 1 ? solver(; task_executor = Ristretto.MultiThreadingExecutor()) : solver(; threaded = false), () -> nothing, () -> nothing),
+    "fftshift" => (latest_solver(), () -> (FFTSHIFT_CENTERING[] = true), () -> (FFTSHIFT_CENTERING[] = false)),
+    "no_toeplitz" => (latest_solver(), () -> (TOEPLITZ[] = false), () -> (TOEPLITZ[] = true)),
+    "nfft_library_reltol" => (
+        latest_solver(),
+        () -> (NFFT_RELTOL[] = Ristretto.NFFT.AbstractNFFTs.default_reltol(real(eltype(acq.kspace_data)))),
+        () -> (NFFT_RELTOL[] = nothing),
+    ),
     "fftw" => (latest_solver(), use_fftw!, () -> nothing),
 ]
+const NONCARTESIAN = acq isa Ristretto.NonCartesianAcquisitionInfo
+applies(name) = name == "fftshift" ? !NONCARTESIAN : name in ("no_toeplitz", "nfft_library_reltol") ? NONCARTESIAN : true
 
 rows = Any[]
 ref_img = nothing
 for (name, (f, on, off)) in variants
     row = Dict{String, Any}("variant" => name)
+    if !applies(name)
+        row["status"] = "not_applicable"
+        row["note"] = NONCARTESIAN ? "the case is non-Cartesian" : "the case is Cartesian"
+        push!(rows, row)
+        continue
+    end
     try
         on()
         tmin, tmed, img = time_run(f; runs = timed_runs(c), cold_fft = name != "fftw")
@@ -124,9 +142,6 @@ for (name, (f, on, off)) in variants
     name == "no_inner_threading" && (row["note"] = NTASKS > 1 ? "slices in parallel, each serial (MultiThreadingExecutor)" : "one task: threaded = false, so nothing threads")
     push!(rows, row)
     @info name row
-end
-for (name, why) in NO_SWITCH
-    push!(rows, Dict("variant" => name, "status" => "no_switch", "note" => why))
 end
 
 subtree(dir) = try
