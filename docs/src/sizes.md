@@ -14,11 +14,13 @@ Data: [`results/sizes.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blo
 Data: [`results/sizes.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/sizes.csv), [`results/memory.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/memory.csv).
 
 !!! details "Runs"
-    Ristretto: job 15697555 at `c501b69c`; the other toolboxes: job 15613084, at the versions on the
+    Ristretto: job 15709464 at `c501b69c`; the other toolboxes: job 15613084, at the versions on the
     [Overview](index.md). Peak memory is the peak resident set size (RSS: the most physical memory the process held at once) of one fresh process that loads, sets
-    up and solves twice (BART: one solve per process); Ristretto in job 15697555, the others in job
+    up and solves twice (BART: one solve per process); Ristretto in job 15709464, the others in job
     15661374. MRpro's wavelet needs even sizes, which the memory run does not pad to, so it has no n = 255
-    point there. Raw files: [`benchmark/sizes/results/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/sizes/results).
+    point there. An earlier run of Ristretto's rows (job 15697555, same commit) agrees within 12% at 1 thread and differs by up
+to 2.1× at 8 threads, so single 8-thread points of either run carry that much noise. Raw files:
+[`benchmark/sizes/results/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/sizes/results).
 
 !!! details "What the runs show"
     - **Power-of-two sizes under `FFTW_ESTIMATE`:** in BART and MIRT, 256² is slower than 320² at 1 thread,

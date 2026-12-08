@@ -12,7 +12,7 @@ const OUT = joinpath(ROOT, "results")
 # The job directories each study is read from. Sizes: the other toolboxes from the full run, Ristretto
 # from the run of Ristretto alone.
 const SIZES_ALL = joinpath(BENCH, "sizes", "results", "15613084")
-const SIZES_RISTRETTO = joinpath(BENCH, "sizes", "results", "15697555")
+const SIZES_RISTRETTO = joinpath(BENCH, "sizes", "results", "15709464")
 const ABLATION = joinpath(BENCH, "ablation", "results", "15697552")
 const THREAD_SCALING = [joinpath(BENCH, "thread_scaling", "results", j) for j in ("15697553", "15709374")]
 const LARGE = joinpath(BENCH, "large_datasets", "results")
