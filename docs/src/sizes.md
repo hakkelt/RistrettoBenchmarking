@@ -2,7 +2,8 @@
 
 The 2D 8-coil Shepp–Logan case at n × n for n = 96 to 512 (255 is the odd size); the calibration
 region, undersampling and coil maps scale with n, and λ of the ℓ₁-wavelet is calibrated per toolbox and
-size. "BART (MEASURE)" is BART with `FFTW_MEASURE` planning, paid in every run.
+size. The lines join the even sizes; n = 255, the one odd size, is an open marker off the lines, since
+an odd size can take a different FFT path. "BART (MEASURE)" is BART with `FFTW_MEASURE` planning, paid in every run.
 
 ![Time against image size](assets/figures/sizes_time.svg)
 
@@ -14,7 +15,7 @@ Data: [`results/sizes.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blo
 
 !!! details "Runs"
     Ristretto: job 15697555 at `c501b69c`; the other toolboxes: job 15613084, at the versions on the
-    [Overview](index.md). Peak memory is the peak resident set size of one fresh process that loads, sets
+    [Overview](index.md). Peak memory is the peak resident set size (RSS: the most physical memory the process held at once) of one fresh process that loads, sets
     up and solves twice (BART: one solve per process); Ristretto in job 15697555, the others in job
     15661374. MRpro's wavelet needs even sizes, which the memory run does not pad to, so it has no n = 255
     point there. Raw files: [`benchmark/sizes/results/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/sizes/results).

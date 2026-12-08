@@ -263,6 +263,10 @@ const SERIES_MARKERS = [:circle, :rect, :diamond, :utriangle, :dtriangle, :cross
 
 style(t) = t == "BART (MEASURE)" ? (COLORS["BART"], :rect, :dash) : (COLORS[t], MARKERS[t], :solid)
 
+# n = 255, the one odd size, is drawn as an open marker off the lines through the even sizes.
+const ODD_SIZE_MARKER = MarkerElement(color = :white, strokecolor = colorant"#666666", strokewidth = 1.5, marker = :circle, markersize = 9)
+const ODD_SIZE_LABEL = "open marker: n = 255 (odd size)"
+
 "Time against image size, CG-SENSE and ℓ₁-wavelet at 1 and 8 threads."
 function sizes_figure()
     df = study("sizes")
@@ -276,7 +280,7 @@ function sizes_figure()
                 (j, th) in enumerate((1, 8))
             sub = df[(df.method .== m) .& (df.threads .== th), :]
             ax = Axis(fig[i, j]; title = "$mname, $th thread$(th == 1 ? "" : "s")", xscale = log2, yscale = log10,
-                xticks = (even, string.(even)), yticks = logticks, xlabel = i == 2 ? "image size n (n × n; open markers: n = 255)" : "",
+                xticks = (even, string.(even)), yticks = logticks, xlabel = i == 2 ? "image size n (n × n pixels)" : "",
                 ylabel = j == 1 ? "time (ms)" : "")
             for t in [TOOLKITS[1:2]; "BART (MEASURE)"; TOOLKITS[3:end]]
                 s = sort(sub[sub.toolkit .== t, :], :n)
@@ -292,8 +296,8 @@ function sizes_figure()
         tks = [t for t in [TOOLKITS[1:2]; "BART (MEASURE)"; TOOLKITS[3:end]] if t in present]
         els = [LineElement(color = style(t)[1], linestyle = style(t)[3]) for t in tks]
         mks = [MarkerElement(color = style(t)[1], marker = style(t)[2], markersize = 9) for t in tks]
-        Legend(fig[3, 1:2], [[l, m] for (l, m) in zip(els, mks)], tks; orientation = :horizontal, framevisible = false,
-            labelcolor = INK2, tellheight = true)
+        Legend(fig[3, 1:2], [[[l, m] for (l, m) in zip(els, mks)]; [ODD_SIZE_MARKER]], [tks; ODD_SIZE_LABEL];
+            orientation = :horizontal, nbanks = 2, framevisible = false, labelcolor = INK2, tellheight = true)
     end
     return fig
 end
@@ -317,14 +321,17 @@ function sizes_error_memory_figure()
     end
     with_theme(theme()) do
         ax1 = Axis(fig[1, 1]; title = "ℓ₁-wavelet error, 8 threads", xscale = log2, xticks = (even, string.(even)),
-            xlabel = "image size n (open markers: n = 255)", ylabel = "NRMSE")
-        ax2 = Axis(fig[1, 2]; title = "peak memory, CG-SENSE, 8 threads", xscale = log2, yscale = log10, xticks = (even, string.(even)),
-            yticks = logticks, xlabel = "image size n (open markers: n = 255)", ylabel = "peak RSS (MB)")
+            xlabel = "image size n (n × n pixels)", ylabel = "NRMSE")
+        ax2 = Axis(fig[1, 2]; title = "peak memory of the process, CG-SENSE, 8 threads", xscale = log2, yscale = log10, xticks = (even, string.(even)),
+            yticks = logticks, xlabel = "image size n (n × n pixels)", ylabel = "peak resident memory (MB)")
         for t in TOOLKITS
             series!(ax1, sort(df[(df.toolkit .== t) .& (df.method .== "L1-Wavelet (20 it)") .& (df.threads .== 8), :], :n), :error, t)
             series!(ax2, sort(mem[(mem.toolkit .== t) .& (mem.method .== "cgsense") .& (mem.status .== "ok"), :], :n), :max_rss_mb, t)
         end
-        toolkit_legend!(fig, (2, 1:2), present)
+        tks = [t for t in TOOLKITS if t in present]
+        els = [MarkerElement(color = COLORS[t], marker = MARKERS[t], markersize = 11) for t in tks]
+        Legend(fig[2, 1:2], [els; ODD_SIZE_MARKER], [tks; ODD_SIZE_LABEL]; orientation = :horizontal, framevisible = false,
+            labelcolor = INK2, tellheight = true)
     end
     return fig
 end
