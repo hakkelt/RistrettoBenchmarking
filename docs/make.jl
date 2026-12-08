@@ -20,6 +20,7 @@ makedocs(;
         "Method" => "methods.md",
         "Comparison" => ["accuracy.md", "fixed.md", "scaling.md", "gpu.md", "sizes.md", "startup.md"],
         "Ristretto alone" => ["large.md", "ablation.md"],
+        "Images" => "images.md",
         "Features" => "features.md",
         "Reproduce" => "reproduce.md",
     ],

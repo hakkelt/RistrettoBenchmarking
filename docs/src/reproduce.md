@@ -32,3 +32,12 @@ julia --project=docs docs/make.jl
 
 On a SLURM cluster, `benchmark/slurm/matrix.sh` runs every thread count in its own NUMA domain; on a
 workstation, `benchmark/local/run_comparison.sh` or `.ps1` pins each run to its own cores.
+
+The [Images](images.md) come from `benchmark/slurm/gallery.sh`, which saves the images of the race
+rows without adding rows to the results; `docs/gallery.jl` draws them into
+`docs/src/assets/gallery/`, which is committed:
+
+```sh
+benchmark/slurm/submit.sh gallery.sh
+julia --project=docs docs/gallery.jl benchmark/gallery/images/<job id>
+```
