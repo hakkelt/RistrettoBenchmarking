@@ -9,10 +9,10 @@ Every table of this site is generated from these files when the site is built (`
 | `benchmark/comparison/results/benchmark_<backend>_<n>threads.json` | a snapshot: the latest row per (case, category, method, toolbox) of one backend and thread count, with a `run` record (dates, nodes, CPU, GPU, Julia, BLAS, toolbox versions) |
 | `benchmark/comparison/results/machines/<machine>/` | the same, for a machine other than Komondor |
 | `benchmark/comparison/results/lambda/<case>.json` | calibrated λ, ρ and race target per method and toolbox, with the calibration curves |
-| `benchmark/sizes/results/15137010/` | the problem-size runs and peak-memory files |
+| `benchmark/sizes/results/15613084/` | the problem-size runs and peak-memory files |
 | `benchmark/sizes/footprint.json` | installation sizes |
 | `benchmark/startup/results.json` | start-up timings, with every repetition |
-| `benchmark/ablation/results/15137089/` | ablation and first-solve files |
+| `benchmark/ablation/results/15697552/` | ablation and first-solve files |
 | `benchmark/thread_scaling/results/` | the 3D thread-scaling probes, with sampling profiles per thread |
 | `benchmark/paper_part6/large_datasets/` | the large-dataset runs and their logs |
 

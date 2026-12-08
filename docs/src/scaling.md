@@ -67,7 +67,7 @@ Where the time of a single large Ristretto reconstruction goes as threads are ad
 Main.Tables.md(Main.Tables.thread_probe_markdown())
 ```
 
-Kernels on the case's own arrays (job 15122806, one domain unless noted):
+Kernels on the case's own arrays (job 15697553, one domain unless noted):
 
 ```@eval
 Main.Tables.md(Main.Tables.kernels_markdown())

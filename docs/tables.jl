@@ -484,7 +484,7 @@ end
 
 # ------------------------------------------------------------------ ablation
 
-const ABL = joinpath(BENCH, "ablation", "results", "15137089")
+const ABL = joinpath(BENCH, "ablation", "results", "15697552")
 const ABL_VARIANTS = ("default", "no_task_splitting", "no_fusion", "no_inner_threading", "fft_estimate", "fft_measure")
 const ABL_CASES = ("shepp_logan_multislice_8ch_cartesian", "shepp_logan_2d_8ch_radial", "shepp_logan_3d_8ch_cartesian",
     "torso_cine_8ch_cartesian", "torso_cine_8ch_radial", "shepp_logan_2d_8ch_cartesian")
@@ -564,7 +564,7 @@ function thread_probe_markdown()
 end
 
 function kernels_markdown()
-    dir = joinpath(TS, "15122806")
+    dir = joinpath(TS, "15697553")
     fs = sort(filter(f -> startswith(f, "kernels"), readdir(dir)); by = f -> (occursin("spread", f), parse(Int, match(r"(\d+)t", f).captures[1])))
     out = map(fs) do f
         d = JSON.parsefile(joinpath(dir, f))

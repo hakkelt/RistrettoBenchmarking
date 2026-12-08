@@ -5,7 +5,7 @@ variants of a case run in one process bound to one NUMA domain; each is timed wi
 protocol. Iterations and λ are the catalog defaults (20 iterations; ADMM for TV and low rank, FISTA
 for ℓ₁-wavelet), not the calibrated λ of the comparison, so the errors here do not match the comparison
 tables. Raw files:
-[`benchmark/ablation/results/15137089/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/ablation/results/15137089).
+[`benchmark/ablation/results/15697552/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/ablation/results/15697552).
 
 ```@eval
 Main.Tables.md(Main.Tables.ablation_meta_markdown())
