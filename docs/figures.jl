@@ -195,35 +195,32 @@ at_threads(r, backend, threads) = r.backend == backend &&
 race(df; backend, threads) = filter(r -> r.section == "Accuracy race" && at_threads(r, backend, threads), df)
 budget(df; section, backend, threads) = filter(r -> r.section == section && at_threads(r, backend, threads), df)
 
-"""
-    relative_figure(rows; title)
-
-One bar per toolbox: the geometric mean, over the rows (case and method) it shares with at least one
-other toolbox, of its time divided by the fastest toolbox's time on that row; 1 means fastest on every
-row. Each bar is labeled with that mean and the number of rows the toolbox was fastest on.
-"""
+"Time of each toolbox relative to the fastest on the same row, over every row of a set."
 function relative_figure(rows::DataFrame; title)
     rows = filter(r -> !ismissing(r.time_ms) && r.series in TOOLKITS, rows)
+    g = groupby(rows, [:case_id, :method])
     rel = DataFrame(series = String[], ratio = Float64[])
-    for sub in groupby(rows, [:case_id, :method])
+    for sub in g
         nrow(sub) < 2 && continue
-        append!(rel, DataFrame(series = sub.series, ratio = sub.time_ms ./ minimum(sub.time_ms)))
+        best = minimum(sub.time_ms)
+        append!(rel, DataFrame(series = sub.series, ratio = sub.time_ms ./ best))
     end
     tks = [t for t in TOOLKITS if t in rel.series]
-    gm = [exp(mean(log.(rel.ratio[rel.series .== t]))) for t in tks]
-    n = [count(==(t), rel.series) for t in tks]
-    wins = [count(r -> r.series == t && r.ratio == 1, eachrow(rel)) for t in tks]
     fig = with_theme(theme()) do
-        Figure(size = (820, 70 + 40 * length(tks)))
+        Figure(size = (820, 60 + 46 * length(tks)))
     end
     with_theme(theme()) do
-        lo, hi = 0.8, maximum(gm) * 3
-        ax = Axis(fig[1, 1]; title, xscale = log10, xticks = logticks, yreversed = true, yticks = (1:length(tks), tks),
-            xlabel = "geometric mean of time ÷ fastest toolbox's time on the same row (1 = fastest)", ygridvisible = false,
-            yticksvisible = false, leftspinevisible = false, limits = ((lo, hi), (0.4, length(tks) + 0.6)))
-        barplot!(ax, 1:length(tks), gm; direction = :x, fillto = lo, gap = 0.3, color = [COLORS[t] for t in tks])
-        text!(ax, gm, 1:length(tks); text = [@sprintf("%.2g×   fastest on %d of %d", g, w, k) for (g, w, k) in zip(gm, wins, n)],
-            align = (:left, :center), offset = (5, 0), fontsize = 11, color = INK)
+        ax = Axis(fig[1, 1]; title, xscale = log10, xticks = logticks, yticks = (1:length(tks), reverse(tks)),
+            xlabel = "time ÷ fastest toolbox's time on the same row (1 = fastest)", ygridvisible = false,
+            limits = ((0.8, maximum(rel.ratio) * 1.5), (0.4, length(tks) + 0.6)))
+        for (i, t) in enumerate(reverse(tks))
+            r = rel.ratio[rel.series .== t]
+            jitter = 0.28 .* (rand(Xoshiro(i), length(r)) .- 0.5)
+            scatter!(ax, r, i .+ jitter; color = (COLORS[t], 0.55), marker = MARKERS[t], markersize = 8)
+            m = exp(mean(log.(r)))
+            scatter!(ax, [m], [i]; color = :white, marker = :vline, markersize = 26, strokecolor = INK, strokewidth = 2)
+            text!(ax, m, i + 0.32; text = @sprintf("%.2g×", m), align = (:center, :bottom), fontsize = 11, color = INK)
+        end
     end
     return fig
 end

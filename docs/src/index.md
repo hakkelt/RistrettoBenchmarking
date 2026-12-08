@@ -11,9 +11,8 @@ links to it.
 
 Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-Each bar is the geometric mean, over the cases and methods, of the time a toolbox needs to reach a
-common error divided by the time of the fastest toolbox on the same row; its label counts the rows it
-was fastest on.
+Each dot is one case and method: the time a toolbox needs to reach a common error, divided by the time of
+the fastest toolbox on the same row. The bar marks the geometric mean.
 
 !!! warning "Snapshots"
     The numbers hold for the releases and dates below. The toolboxes keep changing, and the
