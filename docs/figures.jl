@@ -229,12 +229,13 @@ function relative_figure(rows::DataFrame; title)
 end
 
 """
-    errorline_figure(rows; label)
+    errorpoint_figure(rows; label)
 
-Error of each toolbox as lines, one per toolbox: across the cases when the rows hold one method, or
-across the methods in one panel per case otherwise. A toolbox that lacks a point leaves a gap.
+Error of each toolbox as markers: across the cases when the rows hold one method, or across the
+methods in one panel per case otherwise. Each toolbox sits at its own small horizontal offset, so
+equal errors do not hide each other.
 """
-function errorline_figure(rows::DataFrame; label)
+function errorpoint_figure(rows::DataFrame; label)
     rows = filter(r -> !ismissing(r.error) && r.series in TOOLKITS, rows)
     cases = sort(unique(rows.case_id); by = case_rank)
     methods = sort(unique(rows.method); by = method_rank)
@@ -251,14 +252,18 @@ function errorline_figure(rows::DataFrame; label)
                 title = single ? "" : case_label(key), titlesize = 11,
                 xticks = (1:length(xs), single ? case_label.(xs) : method_name.(xs)), xticklabelrotation = π / 5,
                 xticklabelsize = 10, ylabel = (single || mod1(k, ncol) == 1) ? label : "", limits = ((0.5, length(xs) + 0.5), (0, nothing)))
-            for t in TOOLKITS
+            present = filter(in(rows.series), TOOLKITS)
+            ytop = 0.0
+            for (j, t) in enumerate(present)
                 ys = map(xs) do x
                     s = single ? rows[(rows.case_id .== x) .& (rows.series .== t), :] : rows[(rows.case_id .== key) .& (rows.method .== x) .& (rows.series .== t), :]
                     isempty(s) ? NaN : s.error[1]
                 end
                 all(isnan, ys) && continue
-                scatterlines!(ax, 1:length(xs), ys; color = COLORS[t], marker = MARKERS[t], markersize = 9, linewidth = 2)
+                ytop = max(ytop, maximum(filter(!isnan, ys)))
+                scatter!(ax, (1:length(xs)) .+ 0.12 * (j - (length(present) + 1) / 2), ys; color = COLORS[t], marker = MARKERS[t], markersize = 11)
             end
+            ylims!(ax, 0, 1.08 * ytop)
         end
         toolkit_legend!(fig, (0, 1:ncol), unique(rows.series))
     end
@@ -677,7 +682,7 @@ function build()
             rows = budget(df; section = sec, backend, threads)
             isempty(rows) && continue
             push!(paths, save("budget_$(name)_$(tag)_time", barchart_figure(rows; value = :time_ms, label = "time (ms)")))
-            push!(paths, save("budget_$(name)_$(tag)_error", errorline_figure(rows; label = "error (NRMSE)")))
+            push!(paths, save("budget_$(name)_$(tag)_error", errorpoint_figure(rows; label = "error (NRMSE)")))
         end
     end
     push!(paths, save("scaling_threads", scaling_figure(df, SCALING_PANELS)))
