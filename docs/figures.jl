@@ -342,7 +342,7 @@ function startup_figure()
     df.label = [string(t, ", ", m == "cgsense" ? "CG-SENSE" : "ℓ₁-wavelet") for (t, m) in zip(df.toolkit, df.method)]
     sort!(df, [order(:toolkit; by = t -> something(findfirst(==(t), TOOLKITS), 99), rev = true), :method])
     n = nrow(df)
-    parts = [(:import_s, "import"), (:setup_s, "set-up"), (:first_solve_s, "first solve")]
+    parts = [(:import_s, "start + import"), (:setup_s, "set-up"), (:first_solve_s, "first solve")]
     fig = with_theme(theme()) do
         Figure(size = (820, 80 + 30 * n))
     end
@@ -356,7 +356,7 @@ function startup_figure()
         end
         scatter!(ax, df.end_to_end_s, 1:n; marker = :vline, markersize = 18, color = INK)
         els = [[PolyElement(color = SERIES_COLORS[k]) for k in 1:3]; MarkerElement(marker = :vline, color = INK, markersize = 14)]
-        Legend(fig[2, 1], els, [last.(parts); "whole process"]; orientation = :horizontal, framevisible = false, labelcolor = INK2,
+        Legend(fig[2, 1], els, [last.(parts); "one process doing it all"]; orientation = :horizontal, framevisible = false, labelcolor = INK2,
             tellheight = true)
     end
     return fig

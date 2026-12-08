@@ -8,6 +8,18 @@ is imported, and a Julia toolbox compiles each solver on its first call. Fresh p
 
 Data: [`results/startup.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/startup.csv).
 
+The bars and the tick come from separate fresh processes; each number is the median of five.
+
+- **start + import:** the wall time of a process that only starts the runtime and loads the toolbox
+  (`julia -e "using Ristretto"`, `python -c "import sigpy"`, `bart version`).
+- **set-up:** timed inside the solve script: reading the case from disk and building the toolbox's
+  inputs (for Ristretto, the acquisition and the reconstruction method).
+- **first solve:** timed inside the same script, compilation included.
+- **one process doing it all (tick):** the wall time of one fresh process that starts, loads the
+  toolbox, sets up, solves once and exits. Besides the three bars it also pays what none of them
+  times: loading the libraries the script uses besides the toolbox, scoring the image against the
+  reference, and shutting the process down. That is why the tick can sit past the end of the bar.
+
 !!! details "Notes"
     The Julia rows assume precompiled packages. BART starts a process for every call, so its first and
     warm solves are the same. The first solve in a Julia session is two to three orders of magnitude slower
