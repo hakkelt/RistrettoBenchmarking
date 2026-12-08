@@ -1,16 +1,15 @@
 # Images
 
-The images behind [Time to accuracy](accuracy.md): for each case and method, the reconstruction of
-each toolbox at the first iteration count that reached the target error, next to the reference. They
-come from one run of the race on a GPU (MIRT, which has no GPU path, on 8 CPU threads), so a toolbox
-that needed a different iteration count on the CPU may differ slightly from the CPU rows of the
-charts.
+Ristretto's reconstruction of each case and method at the first iteration count that reached the
+race target of [Time to accuracy](accuracy.md), next to the reference and their difference. The images
+come from one run of the race on a GPU. Ristretto's image is scaled to the norm of the reference, as
+the error metric does; the difference is amplified by the factor in its title, the same for every
+method of a case, and its NRMSE is computed over the whole image, volume or cine.
 
-Each image is shown in grey scale from 0 to its own 99.5th percentile. Multi-slice and 3D cases show
-the middle slice; cines are videos. "no image" means that the toolbox does not provide the method or
-did not reach the target. The breast radial case has no image reference: its target is a held-out
-k-space error (see [Method](methods.md)); its reference panel shows the case's reference image, which
-that score does not use.
+Multi-slice and 3D cases show the middle slice; cines are videos. The cardiac cine (OCMR) is shown at
+its prescribed field of view (360 mm × 292.5 mm) with its rectangular pixels. The breast radial case is
+scored by held-out k-space error, not against its reference image (see [Method](methods.md)), so its
+NRMSE here is for orientation only.
 
 ## Shepp–Logan 2D, 1 coil
 

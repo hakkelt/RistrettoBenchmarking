@@ -9,8 +9,9 @@ GPU and as one task per slice on the CPU, so its multi-slice errors differ betwe
 
 Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
 
-Each dot is one case and method of the fixed budget: the toolbox's GPU time divided by the fastest
-toolbox's GPU time on the same row. The bar marks the geometric mean.
+Each bar is the geometric mean, over the cases and methods of the fixed budget, of the toolbox's GPU
+time divided by the fastest toolbox's GPU time on the same row; its label counts the rows it was
+fastest on.
 
 ## Time to accuracy
 
