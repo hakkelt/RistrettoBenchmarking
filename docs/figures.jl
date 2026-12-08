@@ -435,6 +435,8 @@ const PROBE_LABELS = Dict("default" => "default", "gc_off" => "GC off", "cg_blas
 "One large reconstruction (3D, 128³, 8 coils): time against threads in one NUMA domain and spread over four, and the one-change variants at 16 threads."
 function probe_figure()
     df = study("thread_scaling")
+    # The job that measured every thread count; the other jobs add variants at 16 threads.
+    df = df[df.job .== only(unique(df.job[df.threads .== 1])), :]
     fig = with_theme(theme()) do
         Figure(size = (900, 330))
     end

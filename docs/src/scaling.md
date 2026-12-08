@@ -28,9 +28,11 @@ Data: [`results/thread_scaling.csv`](https://github.com/hakkelt/RistrettoBenchma
     - In one domain, TV takes 17.8 s at 4 threads and 18.3 s at 16; spread over four domains, the same
       16 threads take 12.6 s. CG-SENSE: 1.11 s and 1.12 s in one domain, 0.99 s spread.
     - Kernels on the case's arrays ([`results/kernels.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/kernels.csv)): a threaded copy
-      reaches 28 GB/s at 4 threads and 32 GB/s at 16 in one domain; the batched FFT of the 8 coils takes
-      19 ms at 4 threads, 12.8 ms at 16 and 7.7 ms spread.
+      reaches 28 GB/s at 4 threads and 32 GB/s at 16 in one domain; the batched FFTL transform of the 8 coils
+      takes 16.0 ms at 4 threads, 15.0 ms at 16 and 13.0 ms spread (FFTW: 19.1, 12.8 and 7.7 ms).
     - The normal operator runs each of the 8 coils as one task, so at 16 threads half of them idle there.
+    - With nothing threaded, TV takes 30.3 s at 16 threads, the same as at 1 thread.
     - Not the cause: garbage collection (off: TV unchanged, CG-SENSE 13% faster), the FFT library (FFTW
-      instead of FFTL: within 3%). Running CG on threaded BLAS makes TV 2.1× slower.
+      instead of FFTL: within 3%), the threaded TV gradient (serial: 2-3% slower in one domain, 10%
+      slower spread). Running CG on threaded BLAS makes TV 2.1× slower.
 

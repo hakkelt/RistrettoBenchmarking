@@ -15,7 +15,7 @@ Stepping:            1
 CPU MHz:             2450.000
 CPU max MHz:         3529.0520
 CPU min MHz:         1500.0000
-BogoMIPS:            4890.98
+BogoMIPS:            4890.43
 Virtualization:      AMD-V
 L1d cache:           32K
 L1i cache:           32K

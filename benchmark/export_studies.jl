@@ -14,7 +14,7 @@ const OUT = joinpath(ROOT, "results")
 const SIZES_ALL = joinpath(BENCH, "sizes", "results", "15613084")
 const SIZES_RISTRETTO = joinpath(BENCH, "sizes", "results", "15697555")
 const ABLATION = joinpath(BENCH, "ablation", "results", "15697552")
-const THREAD_SCALING = [joinpath(BENCH, "thread_scaling", "results", j) for j in ("15697553",)]
+const THREAD_SCALING = [joinpath(BENCH, "thread_scaling", "results", j) for j in ("15697553", "15709374")]
 const LARGE = joinpath(BENCH, "large_datasets", "results")
 const STARTUP = joinpath(BENCH, "startup", "results.json")
 
