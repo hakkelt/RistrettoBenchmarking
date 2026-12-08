@@ -379,17 +379,27 @@ end
 
 # ------------------------------------------------------------------ problem size
 
+# Ristretto's rows come from a run of Ristretto alone (`PART5_FRAMEWORKS=ristretto`); every other
+# toolbox's rows from the full run.
 const SIZES = joinpath(BENCH, "sizes", "results", "15613084")
+const SIZES_RISTRETTO = joinpath(BENCH, "sizes", "results", "15697555")
 
-function size_rows()
-    out = Dict{Tuple{String, String, Int, Int}, Any}()   # (category, toolkit, threads, n) => row
-    for f in readdir(joinpath(SIZES, "runs"))
-        d = JSON.parsefile(joinpath(SIZES, "runs", f))
+# Rows of the runs in `dir` whose toolbox `keep` accepts.
+function size_rows!(out, dir, keep)
+    for f in readdir(joinpath(dir, "runs"))
+        d = JSON.parsefile(joinpath(dir, "runs", f))
         for r in d["benchmarks"]
-            out[(r["category"], first(split_framework(r["framework"])), r["threads"], d["image_n"])] = r
+            t = first(split_framework(r["framework"]))
+            keep(t) && (out[(r["category"], t, r["threads"], d["image_n"])] = r)
         end
     end
     return out
+end
+
+function size_rows()
+    out = Dict{Tuple{String, String, Int, Int}, Any}()   # (category, toolkit, threads, n) => row
+    size_rows!(out, SIZES, !=("Ristretto"))
+    return size_rows!(out, SIZES_RISTRETTO, ==("Ristretto"))
 end
 
 function sizes_markdown(category; what = :time)
@@ -409,12 +419,16 @@ function sizes_markdown(category; what = :time)
         align = [what == :time ? ["---", "---:"] : ["---"]; fill("---:", length(ns))])
 end
 
+memory_files(dir) = sort([JSON.parsefile(joinpath(dir, f)) for f in readdir(dir) if startswith(f, "memory_n") && endswith(f, ".json")]; by = d -> d["nx"])
+
 function memory_markdown()
-    ds = sort([JSON.parsefile(joinpath(SIZES, f)) for f in readdir(SIZES) if startswith(f, "memory_n") && endswith(f, ".json")]; by = d -> d["nx"])
-    tks = sort!(unique(r["toolkit"] for d in ds for r in d["rows"]); by = toolkit_rank)
+    ds = memory_files(SIZES)
+    rs = Dict(d["nx"] => d for d in memory_files(SIZES_RISTRETTO))
+    rows(d) = [filter(r -> r["toolkit"] != "Ristretto", d["rows"]); filter(r -> r["toolkit"] == "Ristretto", rs[d["nx"]]["rows"])]
+    tks = sort!(unique(r["toolkit"] for d in ds for r in rows(d)); by = toolkit_rank)
     out = map(tks) do t
         cells = map(ds) do d
-            v = Dict(r["method"] => r for r in d["rows"] if r["toolkit"] == t)
+            v = Dict(r["method"] => r for r in rows(d) if r["toolkit"] == t)
             c(m) = haskey(v, m) && v[m]["status"] == "ok" ? @sprintf("%.0f", v[m]["max_rss_mb"]) : "error"
             "$(c("cgsense")) / $(c("wavelet"))"
         end
@@ -424,8 +438,8 @@ function memory_markdown()
 end
 
 function sizes_meta_markdown()
-    d = JSON.parsefile(joinpath(SIZES, first(f for f in readdir(SIZES) if startswith(f, "memory_n") && endswith(f, ".json"))))
-    return "Measured $(d["date"][1:10])."
+    date(dir) = first(memory_files(dir))["date"][1:10]
+    return "Measured $(date(SIZES)); Ristretto $(date(SIZES_RISTRETTO))."
 end
 
 # ------------------------------------------------------------------ large datasets
