@@ -430,7 +430,7 @@ end
 
 # ------------------------------------------------------------------ large datasets
 
-const LARGE = joinpath(BENCH, "paper_part6", "large_datasets")
+const LARGE = joinpath(BENCH, "large_datasets", "results")
 
 function large_markdown()
     order(f) = f == "cuda.json" ? 1000 : parse(Int, match(r"(\d+)threads", f).captures[1])

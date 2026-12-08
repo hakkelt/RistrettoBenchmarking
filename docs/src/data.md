@@ -14,7 +14,7 @@ Every table of this site is generated from these files when the site is built (`
 | `benchmark/startup/results.json` | start-up timings, with every repetition |
 | `benchmark/ablation/results/15697552/` | ablation and first-solve files |
 | `benchmark/thread_scaling/results/` | the 3D thread-scaling probes, with sampling profiles per thread |
-| `benchmark/paper_part6/large_datasets/` | the large-dataset runs and their logs |
+| `benchmark/large_datasets/results/` | the large-dataset runs |
 
 The MKL snapshots in the same directory were measured in October 2026 with older releases of the
 toolboxes; the site does not show them.
