@@ -2,6 +2,8 @@
 # They use only the fields of a `BenchCase` and load no toolkit, so each process can include them
 # next to its own `BenchCase`.
 
+using Serialization: serialize
+
 # Sensitivity maps of a single-slice case, ones for a single-channel one.
 cart_maps(c::BenchCase) = c.smaps === nothing ? ones(ComplexF32, c.image_size..., 1) : c.smaps
 
@@ -85,3 +87,22 @@ function _score_image(c::BenchCase, method::Symbol, x)
     end
     return x
 end
+
+"""
+    save_image(c, method, framework, x)
+
+With `RISTRETTO_BENCH_IMAGE_DIR` set, write the magnitude of the scored image `x` of a row
+(`_score_image`) as an `Array{Float32}` to `<dir>/<case id>/<method>/<framework>.jls`, and the
+magnitude of the case's reference to `<dir>/<case id>/reference.jls` once. Without it, do nothing.
+The site's image gallery is drawn from these files.
+"""
+function save_image(c::BenchCase, method::Symbol, framework::AbstractString, x)
+    dir = get(ENV, "RISTRETTO_BENCH_IMAGE_DIR", "")
+    isempty(dir) && return nothing
+    d = mkpath(joinpath(dir, c.id, String(method)))
+    serialize(joinpath(d, replace(framework, r"[^A-Za-z0-9.-]+" => "_") * ".jls"), Float32.(abs.(_score_image(c, method, x))))
+    ref = joinpath(dir, c.id, "reference.jls")
+    isfile(ref) || c.reference === nothing || serialize(ref, Float32.(abs.(Array(c.reference))))
+    return nothing
+end
+

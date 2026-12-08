@@ -265,6 +265,7 @@ function race_row(job, c::BenchCase)
         err = case_error(c, job, x)
         @info @sprintf("%-40s it=%4d  %9.1f ms  NRMSE=%.5f%s", "$FW $(c.id) $(job.method)", it, t_ms, err, err <= job.target ? "  <= target" : "")
         err <= job.target || continue
+        save_image(c, job.method, FW, x)
         label = @sprintf("%s (NRMSE≤%.4g, %d it)", job.label, job.target, it)
         return BenchResult(job.section, label, FW, NUM_THREADS, t_ms, err, 0.0, c.id, c.source)
     end

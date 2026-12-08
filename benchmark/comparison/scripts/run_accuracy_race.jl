@@ -55,13 +55,14 @@ ladder(c::BenchCase, method::Symbol) = haskey(PDHG_METHODS, method) ? long_ladde
 bart_admm(m::Symbol) = m !== :wavelet
 
 """
-    race(label, c, method, ladder, target, run) -> (iterations, time_ms, nrmse) or nothing
+    race(label, c, method, ladder, target, run; framework) -> (iterations, time_ms, nrmse) or nothing
 
 Walk `ladder`, stopping at the first entry whose `method` reconstruction of case `c` reaches `target`.
-`run(it)` must return `(time_ms, image)`. Returns `nothing` when the target is never reached, which
+`run(it)` must return `(time_ms, image)`. The image that reaches the target goes to `save_image` under
+`framework`. Returns `nothing` when the target is never reached, which
 is itself a result worth reporting — it means the toolkit cannot get there at this λ.
 """
-function race(label, c::BenchCase, method::Symbol, ladder, target, run)
+function race(label, c::BenchCase, method::Symbol, ladder, target, run; framework)
     for it in ladder
         t_ms, x = try
             run(it)
@@ -74,7 +75,10 @@ function race(label, c::BenchCase, method::Symbol, ladder, target, run)
             "%-40s it=%4d  %9.1f ms  NRMSE=%.5f%s", label, it, t_ms, err,
             err <= target ? "  <= target" : ""
         )
-        err <= target && return (it, t_ms, err)
+        if err <= target
+            save_image(c, method, framework, x)
+            return (it, t_ms, err)
+        end
     end
     @warn "$label never reached target" target
     return nothing
@@ -109,7 +113,7 @@ for c in section_cases(_ -> true), method in race_methods(c)
     end
     println("--> $(c.id): $(METHOD_LABEL[method])  (target NRMSE ≤ $(round(target; sigdigits = 4)))")
 
-    addrow!(c, method, target, FW, race("Ristretto $(c.id) $method", c, method, ladder(c, method), target, ristretto_run))
+    addrow!(c, method, target, FW, race("Ristretto $(c.id) $method", c, method, ladder(c, method), target, ristretto_run; framework = FW))
     release_device_memory()
 
     for tk in COMPETITORS
@@ -124,12 +128,14 @@ for c in section_cases(_ -> true), method in race_methods(c)
         r = if tk === :bart && bart_admm(method)
             race(
                 "$fw $(c.id) $method", c, method, long_ladder(c), target,
-                it -> (RUNS[] = timed_runs(c); bart_run(c, method; λ, maxit = it, budget = it, ρ = something(ρ, CMP_RHO))),
+                it -> (RUNS[] = timed_runs(c); bart_run(c, method; λ, maxit = it, budget = it, ρ = something(ρ, CMP_RHO)));
+                framework = fw,
             )
         else
             race(
                 "$fw $(c.id) $method", c, method, ladder(c, method), target,
-                it -> toolkit_run(tk, c, method; λ, ρ, maxit = it),
+                it -> toolkit_run(tk, c, method; λ, ρ, maxit = it);
+                framework = fw,
             )
         end
         addrow!(c, method, target, fw, r)

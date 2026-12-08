@@ -7,6 +7,8 @@ Manifest.toml
 # results/runs/: one immutable file per benchmark run (see Ristretto's benchmark/utils/results_store.jl);
 # local working data; merge_results.jl turns them into results/comparison/<machine>.csv
 /benchmark/comparison/results/runs/
+# Gallery images and the run files of the job that made them (benchmark/slurm/gallery.sh).
+/benchmark/gallery/images/
 # λ calibrated on the RISTRETTO_BENCH_SMALL=1 smoke cases; meaningless at full size
 /benchmark/comparison/results/lambda_small/
 # the environment GPUEnv writes for a --device=cuda run
