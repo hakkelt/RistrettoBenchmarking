@@ -15,7 +15,8 @@ Data: [`results/ablation.csv`](https://github.com/hakkelt/RistrettoBenchmarking/
       on its own, through its own buffer.
     - **no inner threading:** where the default splits a case into tasks, the tasks run in parallel and
       each is serial; otherwise `threaded = false`.
-    - **FFTW instead of FFTL:** Cartesian transforms through FFTW.
+    - **FFTW instead of FFTL:** the Cartesian transforms through FFTW with `FFTW_MEASURE` plans, its
+      wisdom kept from the warm-up; the NFFT keeps FFTL.
 
 !!! details "What the runs show"
     - **Task splitting** pays most with a stopping tolerance, since each slice stops on its own.

@@ -54,8 +54,8 @@ using Markdown; Markdown.parse(Main.Figures.cases_markdown())
       "BART (MEASURE)" series of [Problem size and memory](sizes.md) runs it that way, files emptied
       before every run.
     - **MRIReco.jl:** `FFTW_MEASURE`, wisdom kept in memory only, so it measures in every timed run.
-    - **Ristretto:** its own FFT (FFTL) on Cartesian grids; FFTW for the NFFT, planned with
-      `FFTW_MEASURE` when the solve repays it (`fft_planning = :auto`).
+    - **Ristretto:** FFTL, an FFT in pure Julia, for its Cartesian transforms and inside its NFFT; it
+      does not call FFTW.
     - **SigPy and MRpro:** NumPy's and PyTorch's FFTs, with no measuring step. On the GPU, cuFFT.
 
 !!! details "Threads and placement"
