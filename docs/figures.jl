@@ -374,36 +374,103 @@ const ABL_CASE_LABELS = Dict("shepp_logan_multislice_8ch_cartesian" => "multi-sl
     "real_2d_multichannel_radial" => "breast 2D radial TV", "real_3d_multichannel_cartesian" => "knee 3D TV",
     "real_cine_multichannel_cartesian" => "cardiac cine, low rank")
 
-"Time of each one-change variant relative to Ristretto's default, per case, at 1 and 8 threads."
-function ablation_figure()
-    df = study("ablation")
-    filter!(r -> r.status == "ok", df)
+# Each optimization as the variant that switches it off, with the cases it can change: task splitting
+# only where the default splits the case into tasks, threading inside a task only above 1 thread.
+const ABL_OPTS = [
+    ("no_inner_threading", "threading inside a task", r -> r.threads > 1),
+    ("no_task_splitting", "task splitting", r -> r.tasks > 1),
+    ("no_fusion", "operator fusion", r -> true),
+    ("fftw", "FFTL instead of FFTW", r -> true),
+]
+const GAIN = cgrad([colorant"#d9622b", colorant"#f4f4f4", colorant"#1f8a5b"])
+
+"The ablation rows as the speed-up each optimization gives: time with it switched off ÷ default time."
+function ablation_gains()
+    df = filter(r -> r.status == "ok", study("ablation"))
     base = Dict((r.case_id, r.reltol, r.threads) => r.time_ms for r in eachrow(df) if r.variant == "default")
-    df.ratio = [r.time_ms / base[(r.case_id, r.reltol, r.threads)] for r in eachrow(df)]
-    variants = [v for v in keys(ABL_LABELS) if v in df.variant]
-    sort!(variants; by = v -> findfirst(==(v), ["no_task_splitting", "no_fusion", "no_inner_threading", "fftw"]))
-    rows = sort(unique(select(df, :case_id, :reltol)), [order(:case_id; by = c -> findfirst(==(c), ABL_ORDER)), :reltol])
-    rows.label = [ABL_CASE_LABELS[c] * (t > 0 ? ", tolerance 10⁻³" : "") for (c, t) in zip(rows.case_id, rows.reltol)]
-    n = nrow(rows)
+    out = DataFrame(case_id = String[], reltol = Float64[], threads = Int[], opt = String[], gain = Float64[], applies = Bool[])
+    for r in eachrow(df), (v, name, applies) in ABL_OPTS
+        r.variant == v || continue
+        push!(out, (r.case_id, r.reltol, r.threads, name, r.time_ms / base[(r.case_id, r.reltol, r.threads)], applies(r)))
+    end
+    return out
+end
+
+abl_row_label(c, tol) = ABL_CASE_LABELS[c] * (tol > 0 ? ", tolerance 10⁻³" : "")
+
+"Speed-up each optimization gives, one dot per case it applies to, with the geometric mean, at 1 and 8 threads."
+function ablation_summary_figure()
+    g = filter(r -> r.applies, ablation_gains())
+    opts = [name for (_, name, _) in ABL_OPTS]
+    n = length(opts)
     fig = with_theme(theme()) do
-        Figure(size = (900, 110 + 26 * n))
+        Figure(size = (900, 90 + 72 * n))
     end
     with_theme(theme()) do
-        for (j, th) in enumerate((1, 8))
-            ax = Axis(fig[1, j]; title = "$th thread$(th == 1 ? "" : "s")", xscale = log2, xticks = ([0.5, 1, 2, 4], ["0.5", "1", "2", "4"]),
-                yticks = (1:n, j == 1 ? reverse(rows.label) : fill("", n)), ygridvisible = false,
-                xlabel = "time ÷ default time", limits = ((0.6, 5), (0.4, n + 0.6)))
-            vlines!(ax, [1.0]; color = colorant"#c2c2c2", linewidth = 1)
-            for (k, v) in enumerate(variants)
-                s = df[(df.variant .== v) .& (df.threads .== th), :]
-                y = [n + 1 - findfirst(i -> rows.case_id[i] == c && rows.reltol[i] == t, 1:n) for (c, t) in zip(s.case_id, s.reltol)]
-                scatter!(ax, s.ratio, y .+ (k - 2.5) * 0.15; color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 9,
-                    strokecolor = :white, strokewidth = 1)
+        ax = Axis(fig[1, 1]; xscale = log2, xticks = ([0.75, 1, 1.5, 2, 3, 4], ["0.75", "1", "1.5", "2", "3", "4"]),
+            yticks = (1:n, reverse(opts)), ygridvisible = false, limits = ((0.7, 5), (0.4, n + 0.6)),
+            xlabel = "speed-up the optimization gives (time with it switched off ÷ time with it on)")
+        vlines!(ax, [1.0]; color = colorant"#c2c2c2", linewidth = 1)
+        for (k, th) in enumerate((1, 8))
+            for (i, o) in enumerate(reverse(opts))
+                s = g[(g.opt .== o) .& (g.threads .== th), :gain]
+                isempty(s) && continue
+                y = i + (k - 1.5) * 0.36
+                scatter!(ax, s, y .+ 0.12 .* (rand(Xoshiro(i + 10k), length(s)) .- 0.5); color = (SERIES_COLORS[k], 0.6),
+                    marker = SERIES_MARKERS[k], markersize = 9)
+                m = exp(mean(log.(s)))
+                scatter!(ax, [m], [y]; color = :white, marker = :vline, markersize = 20, strokecolor = INK, strokewidth = 2)
+                text!(ax, m, y; text = @sprintf("%.2f×", m), align = (:center, :bottom), offset = (0, 9), fontsize = 11, color = INK)
             end
         end
-        els = [MarkerElement(color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 10) for k in eachindex(variants)]
-        Legend(fig[2, 1:2], els, [ABL_LABELS[v] for v in variants]; orientation = :horizontal, framevisible = false,
-            labelcolor = INK2, tellheight = true)
+        els = [MarkerElement(color = SERIES_COLORS[k], marker = SERIES_MARKERS[k], markersize = 10) for k in 1:2]
+        Legend(fig[2, 1], [els; MarkerElement(marker = :vline, color = INK, markersize = 14)], ["1 thread", "8 threads", "geometric mean"];
+            orientation = :horizontal, framevisible = false, labelcolor = INK2, tellheight = true)
+    end
+    return fig
+end
+
+"The speed-up of every optimization on every case, as a shaded table; a dash where it cannot change the case."
+function ablation_figure()
+    g = ablation_gains()
+    rows = sort(unique(select(g, :case_id, :reltol)), [order(:case_id; by = c -> findfirst(==(c), ABL_ORDER)), :reltol])
+    cols = [(name, th) for (_, name, _) in ABL_OPTS for th in (1, 8) if any(g.applies[(g.opt .== name) .& (g.threads .== th)])]
+    n, nc = nrow(rows), length(cols)
+    lmax = log10(4)
+    fig = with_theme(theme()) do
+        Figure(size = (240 + 86 * nc, 150 + 24 * n))
+    end
+    with_theme(theme()) do
+        ax = Axis(fig[1, 1]; yreversed = true, xaxisposition = :top,
+            xticks = (1:nc, [replace(o, " " => "\n"; count = 1) * "\n$(th) thr." for (o, th) in cols]),
+            yticks = (1:n, [abl_row_label(c, t) for (c, t) in zip(rows.case_id, rows.reltol)]),
+            limits = ((0.5, nc + 0.5), (0.5, n + 0.5)), xgridvisible = false, ygridvisible = false,
+            xticksvisible = false, yticksvisible = false, leftspinevisible = false, rightspinevisible = false,
+            topspinevisible = false, bottomspinevisible = false, xticklabelsize = 11)
+        M = fill(NaN, nc, n)
+        labels = Tuple{Int, Int, String, Bool}[]
+        for r in eachrow(g)
+            i = findfirst(k -> rows.case_id[k] == r.case_id && rows.reltol[k] == r.reltol, 1:n)
+            j = findfirst(==((r.opt, r.threads)), cols)
+            j === nothing && continue
+            if r.applies
+                M[j, i] = clamp(log10(r.gain), -lmax, lmax)
+                push!(labels, (j, i, @sprintf("%.2f×", r.gain), abs(log10(r.gain)) > 0.6 * lmax))
+            else
+                push!(labels, (j, i, "–", false))
+            end
+        end
+        heatmap!(ax, 1:nc, 1:n, M; colormap = GAIN, colorrange = (-lmax, lmax), nan_color = colorant"#fafafa")
+        vlines!(ax, 1.5:1:(nc - 0.5); color = :white, linewidth = 2)
+        groups = [j for j in 2:nc if cols[j][1] != cols[j - 1][1]]
+        vlines!(ax, groups .- 0.5; color = :white, linewidth = 6)
+        hlines!(ax, 1.5:1:(n - 0.5); color = :white, linewidth = 2)
+        text!(ax, [l[1] for l in labels], [l[2] for l in labels]; text = [l[3] for l in labels], align = (:center, :center),
+            fontsize = 11, color = [l[4] ? colorant"#ffffff" : (l[3] == "–" ? INK2 : INK) for l in labels])
+        tv = [0.25, 0.5, 0.75, 1, 1.5, 2, 4]
+        Colorbar(fig[2, 1]; colormap = GAIN, limits = (-lmax, lmax), vertical = false, flipaxis = false,
+            ticks = (log10.(tv), [@sprintf("%g×", v) for v in tv]), width = Relative(0.6), labelcolor = INK2,
+            label = "speed-up the optimization gives (< 1: Ristretto is faster without it)")
     end
     return fig
 end
@@ -582,6 +649,7 @@ function build()
     push!(paths, save("sizes_time", sizes_figure()))
     push!(paths, save("sizes_error_memory", sizes_error_memory_figure()))
     push!(paths, save("startup", startup_figure()))
+    push!(paths, save("ablation_summary", ablation_summary_figure()))
     push!(paths, save("ablation", ablation_figure()))
     push!(paths, save("first_solve", first_solve_figure()))
     push!(paths, save("probe_threads", probe_figure()))
