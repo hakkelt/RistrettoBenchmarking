@@ -1,0 +1,19 @@
+{
+  "case": "torso_cine_8ch_cartesian",
+  "date": "2026-12-08T03:08:34.301",
+  "depot": [
+    "/project/c_mrrecon/RistrettoBenchmarking/benchmark/results/depot-noworkload",
+    "/scratch/c_mrrecon/julia_depot"
+  ],
+  "first_solve_s": 30.244436776,
+  "host": "x1000c0s4b0n0",
+  "load_s": 3.401703738,
+  "method": "lowrank",
+  "nrmse_gt": 0.16648225,
+  "precompile_workload": false,
+  "process_s": 60.723057985305786,
+  "project": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison_noworkload/Project.toml",
+  "second_solve_s": 5.931676843,
+  "slurm_job": "15697552",
+  "threads": 1
+}

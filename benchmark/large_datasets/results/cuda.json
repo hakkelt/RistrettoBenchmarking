@@ -6,7 +6,7 @@
   "outer_iterations": 20,
   "pdhg_iterations": 200,
   "ristretto_commit": {
-    "commit": "629245a9f71ac4a7f6aad23a55705c462f568489",
+    "commit": "c501b69c1a889668f33052c68989e224098ebab2",
     "branch": "HEAD",
     "dirty": false
   },
@@ -14,24 +14,24 @@
     {
       "case_id": "large_3d_knee_cartesian",
       "coils": 8,
-      "date": "2026-12-06T21:03:51.945",
+      "date": "2026-12-08T01:55:22.483",
       "image_size": [
         320,
         320,
         256
       ],
-      "lambda": 0.00036715026672520785,
+      "lambda": 0.04630772015102071,
       "maxit": 200,
-      "maxrss_gb": 7.802822113037109,
+      "maxrss_gb": 8.087318420410156,
       "method": "atv_pd",
-      "nrmse": 0.1620972454547882,
+      "nrmse": 0.15158186852931976,
       "rho": 0.05,
-      "time_s": 13.289049476
+      "time_s": 13.855158548
     },
     {
       "case_id": "large_3d_knee_cartesian",
       "coils": 8,
-      "date": "2026-12-06T21:02:37.802",
+      "date": "2026-12-08T01:53:57.529",
       "image_size": [
         320,
         320,
@@ -39,67 +39,67 @@
       ],
       "lambda": 0.0,
       "maxit": 10,
-      "maxrss_gb": 7.186378479003906,
+      "maxrss_gb": 7.312553405761719,
       "method": "cgsense",
       "nrmse": 0.20939403772354126,
       "rho": 0.05,
-      "time_s": 0.590200367
+      "time_s": 1.18661826
     },
     {
       "case_id": "large_3d_knee_cartesian",
       "coils": 8,
-      "date": "2026-12-06T21:03:22.063",
+      "date": "2026-12-08T01:54:49.827",
       "image_size": [
         320,
         320,
         256
       ],
-      "lambda": 0.00016400000000000003,
+      "lambda": 0.020684898781379468,
       "maxit": 20,
-      "maxrss_gb": 7.598300933837891,
+      "maxrss_gb": 7.861656188964844,
       "method": "tv",
-      "nrmse": 0.2802150845527649,
+      "nrmse": 0.2570549249649048,
       "rho": 0.0021084825171429115,
-      "time_s": 6.473762091
+      "time_s": 6.986898285
     },
     {
       "case_id": "large_3d_knee_cartesian",
       "coils": 8,
-      "date": "2026-12-06T21:03:02.435",
+      "date": "2026-12-08T01:54:27.931",
       "image_size": [
         320,
         320,
         256
       ],
-      "lambda": 0.0024753619837237645,
+      "lambda": 0.31221104927195575,
       "maxit": 20,
-      "maxrss_gb": 7.432201385498047,
+      "maxrss_gb": 7.626224517822266,
       "method": "wavelet",
-      "nrmse": 0.14270049333572388,
+      "nrmse": 0.13846558332443237,
       "rho": 0.05,
-      "time_s": 1.59900733
+      "time_s": 2.124001528
     },
     {
       "case_id": "large_multislice_breast_radial",
       "coils": 16,
-      "date": "2026-12-06T17:49:58.101",
+      "date": "2026-12-08T01:57:41.924",
       "image_size": [
         320,
         320,
         83
       ],
-      "lambda": 0.00026658000675219444,
+      "lambda": 0.25484294127658913,
       "maxit": 200,
-      "maxrss_gb": 8.718097686767578,
+      "maxrss_gb": 8.270469665527344,
       "method": "atv_pd",
-      "nrmse": 0.17969907820224762,
+      "nrmse": 0.18620307743549347,
       "rho": 0.002,
-      "time_s": 25.034253908
+      "time_s": 26.505064707
     },
     {
       "case_id": "large_multislice_breast_radial",
       "coils": 16,
-      "date": "2026-12-06T17:48:22.532",
+      "date": "2026-12-08T01:56:01.354",
       "image_size": [
         320,
         320,
@@ -107,45 +107,45 @@
       ],
       "lambda": 0.0,
       "maxit": 10,
-      "maxrss_gb": 8.718097686767578,
+      "maxrss_gb": 8.270469665527344,
       "method": "cgsense",
       "nrmse": 0.3080834448337555,
       "rho": 0.002,
-      "time_s": 12.220395468
+      "time_s": 14.995705386
     },
     {
       "case_id": "large_multislice_breast_radial",
       "coils": 16,
-      "date": "2026-12-06T17:49:12.386",
+      "date": "2026-12-08T01:56:53.356",
       "image_size": [
         320,
         320,
         83
       ],
-      "lambda": 0.00026658000675219444,
+      "lambda": 0.25484294127658913,
       "maxit": 20,
-      "maxrss_gb": 8.718097686767578,
+      "maxrss_gb": 8.270469665527344,
       "method": "tv",
-      "nrmse": 0.17094697058200836,
+      "nrmse": 0.17607027292251587,
       "rho": 0.0003556558820077846,
-      "time_s": 15.499584676
+      "time_s": 16.477693757
     },
     {
       "case_id": "large_multislice_breast_radial",
       "coils": 16,
-      "date": "2026-12-06T17:48:49.665",
+      "date": "2026-12-08T01:56:29.526",
       "image_size": [
         320,
         320,
         83
       ],
-      "lambda": 0.0025300000000000006,
+      "lambda": 2.4186083918480628,
       "maxit": 20,
-      "maxrss_gb": 8.718097686767578,
+      "maxrss_gb": 8.270469665527344,
       "method": "wavelet",
-      "nrmse": 0.31393200159072876,
+      "nrmse": 0.30711647868156433,
       "rho": 0.002,
-      "time_s": 10.713408665
+      "time_s": 11.567371237
     }
   ],
   "threads": 1

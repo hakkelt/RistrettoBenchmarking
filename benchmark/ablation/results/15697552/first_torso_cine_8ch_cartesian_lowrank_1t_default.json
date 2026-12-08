@@ -1,0 +1,18 @@
+{
+  "case": "torso_cine_8ch_cartesian",
+  "date": "2026-12-08T03:08:03.558",
+  "depot": [
+    "/scratch/c_mrrecon/julia_depot"
+  ],
+  "first_solve_s": 17.795315299,
+  "host": "x1000c0s4b0n0",
+  "load_s": 3.937214759,
+  "method": "lowrank",
+  "nrmse_gt": 0.16648225,
+  "precompile_workload": true,
+  "process_s": 44.92681312561035,
+  "project": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/Project.toml",
+  "second_solve_s": 6.548432713,
+  "slurm_job": "15697552",
+  "threads": 1
+}

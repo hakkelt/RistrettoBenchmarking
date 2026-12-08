@@ -1,0 +1,67 @@
+┌ Warning: You seem to be running in a SLURM allocation that doesn't cover the entire node. Most likely, only a subset of the available CPU-threads will be accessible. This might lead to unexpected/wrong pinning results.
+└ @ ThreadPinning.Pinning /scratch/c_mrrecon/julia_depot/packages/ThreadPinning/qi8Gl/src/pinning.jl:456
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU name (from build time).
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:71
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +invpcid.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vpclmulqdq.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +pku.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +shstk.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Warning: Runtime invalidation was disabled, but the CPU info is out-of-date.
+│ Will continue with incorrect CPU feature flag: +vaes.
+└ @ HostCPUFeatures /scratch/c_mrrecon/julia_depot/packages/HostCPUFeatures/ZTXz4/src/cpu_info.jl:56
+┌ Info: default
+│   row =
+│    Dict{String, Any} with 6 entries:
+│      "time_min_s"       => 2.06461
+│      "variant"          => "default"
+│      "nrmse_vs_default" => 0.0
+│      "nrmse_gt"         => 0.00728384
+│      "status"           => "ok"
+└      "time_median_s"    => 2.1057
+┌ Info: no_task_splitting
+│   row =
+│    Dict{String, Any} with 6 entries:
+│      "time_min_s"       => 3.73578
+│      "variant"          => "no_task_splitting"
+│      "nrmse_vs_default" => 0.00145196
+│      "nrmse_gt"         => 0.00677423
+│      "status"           => "ok"
+└      "time_median_s"    => 3.79217
+┌ Info: no_fusion
+│   row =
+│    Dict{String, Any} with 6 entries:
+│      "time_min_s"       => 2.82197
+│      "variant"          => "no_fusion"
+│      "nrmse_vs_default" => 0.0
+│      "nrmse_gt"         => 0.00728384
+│      "status"           => "ok"
+└      "time_median_s"    => 2.82448
+┌ Info: no_inner_threading
+│   row =
+│    Dict{String, Any} with 7 entries:
+│      "time_min_s"       => 1.97202
+│      "variant"          => "no_inner_threading"
+│      "nrmse_vs_default" => 0.0
+│      "note"             => "slices in parallel, each serial (MultiThreadingEx…
+│      "nrmse_gt"         => 0.00728384
+│      "status"           => "ok"
+└      "time_median_s"    => 1.98219
+┌ Info: fftw
+│   row =
+│    Dict{String, Any} with 7 entries:
+│      "time_min_s"       => 2.06248
+│      "variant"          => "fftw"
+│      "nrmse_vs_default" => 5.00932f-6
+│      "nrmse_gt"         => 0.00728369
+│      "status"           => "ok"
+│      "time_median_s"    => 2.14356
+└      "dft_plan"         => "cFFTWPlan"

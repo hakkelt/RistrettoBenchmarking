@@ -1,0 +1,19 @@
+{
+  "case": "torso_cine_8ch_radial",
+  "date": "2026-12-08T03:10:04.003",
+  "depot": [
+    "/project/c_mrrecon/RistrettoBenchmarking/benchmark/results/depot-noworkload",
+    "/scratch/c_mrrecon/julia_depot"
+  ],
+  "first_solve_s": 38.310899293,
+  "host": "x1000c0s4b0n0",
+  "load_s": 3.560229366,
+  "method": "lowrank",
+  "nrmse_gt": 0.15453033,
+  "precompile_workload": false,
+  "process_s": 80.34898591041565,
+  "project": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison_noworkload/Project.toml",
+  "second_solve_s": 17.557077001,
+  "slurm_job": "15697552",
+  "threads": 1
+}

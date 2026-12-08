@@ -1,0 +1,30 @@
+{
+  "coils": 8,
+  "date": "2026-12-08T02:42:53.478",
+  "host": "x1000c2s0b0n1",
+  "numactl": "policy: bind\npreferred node: 5\nphyscpubind: 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 \ncpubind: 5 \nnodebind: 5 \nmembind: 5 \npreferred: 5 \n",
+  "nx": 256,
+  "ny": 256,
+  "rows": [
+    {
+      "error": null,
+      "max_rss_mb": 672.89453125,
+      "method": "cgsense",
+      "nrmse": 0.2397323,
+      "status": "ok",
+      "toolkit": "Ristretto",
+      "wall_s": 9.72
+    },
+    {
+      "error": null,
+      "max_rss_mb": 717.26953125,
+      "method": "wavelet",
+      "nrmse": 0.16001636,
+      "status": "ok",
+      "toolkit": "Ristretto",
+      "wall_s": 14.38
+    }
+  ],
+  "slurm_job": "15697555",
+  "threads": 8
+}

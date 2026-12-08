@@ -1,0 +1,19 @@
+{
+  "case": "shepp_logan_2d_8ch_cartesian",
+  "date": "2026-12-08T03:09:51.887",
+  "depot": [
+    "/project/c_mrrecon/RistrettoBenchmarking/benchmark/results/depot-noworkload",
+    "/scratch/c_mrrecon/julia_depot"
+  ],
+  "first_solve_s": 20.463001353,
+  "host": "x1000c0s4b0n0",
+  "load_s": 3.481797488,
+  "method": "wavelet",
+  "nrmse_gt": 0.37560946,
+  "precompile_workload": false,
+  "process_s": 38.294349193573,
+  "project": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison_noworkload/Project.toml",
+  "second_solve_s": 0.057072772,
+  "slurm_job": "15697552",
+  "threads": 1
+}

@@ -1,0 +1,405 @@
+{
+  "case": "shepp_logan_3d_8ch_cartesian",
+  "lambda": 0.020684898781379468,
+  "method": "tv",
+  "nrmse": 0.013924763,
+  "profile": {
+    "compute_threads": 17,
+    "delay_s": 0.005,
+    "other_top": {
+      "< @ int.jl": 291,
+      "+ @ int.jl": 71,
+      "unsafe_store! @ pointer.jl": 16,
+      "== @ Base_compiler.jl": 9,
+      "ThreadTask @ threadtasks.jl": 8,
+      "_atomic_load @ atomics.jl": 6,
+      "unsafe_load @ pointer.jl": 2,
+      "jl_method_compiled_callptr @ gf.c": 2,
+      "ijl_eh_restore_state_noexcept @ rtutils.c": 1,
+      "ijl_apply_generic @ gf.c": 1,
+      "jl_lookup_generic_ @ gf.c": 1,
+      "ijl_box_int64 @ datatype.c": 1,
+      "jl_get_pgcstack_static @ loader_exe.c": 1,
+      "macro expansion @ simdloop.jl": 1,
+      " @ ": 1,
+      "getproperty @ Base_compiler.jl": 1,
+      "_setindex! @ array.jl": 1,
+      "_jl_mutex_wait @ threading.c": 1
+    },
+    "per_thread": {
+      "1": {
+        "alloc": 3,
+        "blas": 6,
+        "fft": 23,
+        "finite_diff": 37,
+        "gc": 6,
+        "idle": 123,
+        "other": 2,
+        "pointwise": 45,
+        "solver_vec": 4
+      },
+      "10": {
+        "fft": 14,
+        "idle": 153,
+        "operators_other": 50,
+        "other": 23,
+        "pointwise": 9
+      },
+      "11": {
+        "fft": 9,
+        "finite_diff": 1,
+        "idle": 155,
+        "operators_other": 50,
+        "other": 25,
+        "pointwise": 8,
+        "prox": 1
+      },
+      "12": {
+        "fft": 5,
+        "idle": 152,
+        "operators_other": 50,
+        "other": 37,
+        "pointwise": 5
+      },
+      "13": {
+        "fft": 8,
+        "finite_diff": 2,
+        "idle": 172,
+        "operators_other": 35,
+        "other": 25,
+        "pointwise": 6,
+        "prox": 1
+      },
+      "14": {
+        "fft": 5,
+        "idle": 158,
+        "operators_other": 49,
+        "other": 29,
+        "pointwise": 8
+      },
+      "15": {
+        "fft": 7,
+        "idle": 168,
+        "operators_other": 38,
+        "other": 29,
+        "pointwise": 7
+      },
+      "16": {
+        "fft": 7,
+        "finite_diff": 1,
+        "idle": 159,
+        "operators_other": 44,
+        "other": 30,
+        "pointwise": 8
+      },
+      "17": {
+        "fft": 2,
+        "idle": 239,
+        "operators_other": 4,
+        "pointwise": 4
+      },
+      "18": {
+        "gc": 3,
+        "idle": 246
+      },
+      "19": {
+        "gc": 4,
+        "idle": 245
+      },
+      "2": {
+        "fft": 8,
+        "idle": 140,
+        "operators_other": 60,
+        "other": 35,
+        "pointwise": 6
+      },
+      "20": {
+        "gc": 3,
+        "idle": 246
+      },
+      "21": {
+        "gc": 3,
+        "idle": 246
+      },
+      "22": {
+        "gc": 4,
+        "idle": 245
+      },
+      "23": {
+        "gc": 3,
+        "idle": 246
+      },
+      "24": {
+        "gc": 4,
+        "idle": 245
+      },
+      "25": {
+        "gc": 2,
+        "idle": 247
+      },
+      "26": {
+        "gc": 2,
+        "idle": 247
+      },
+      "27": {
+        "gc": 4,
+        "idle": 245
+      },
+      "28": {
+        "gc": 3,
+        "idle": 246
+      },
+      "29": {
+        "gc": 3,
+        "idle": 246
+      },
+      "3": {
+        "alloc": 2,
+        "fft": 10,
+        "idle": 137,
+        "operators_other": 66,
+        "other": 28,
+        "pointwise": 6
+      },
+      "30": {
+        "gc": 4,
+        "idle": 245
+      },
+      "31": {
+        "gc": 4,
+        "idle": 245
+      },
+      "32": {
+        "gc": 3,
+        "idle": 246
+      },
+      "4": {
+        "alloc": 1,
+        "fft": 10,
+        "idle": 128,
+        "operators_other": 65,
+        "other": 27,
+        "pointwise": 17,
+        "prox": 1
+      },
+      "5": {
+        "fft": 8,
+        "idle": 145,
+        "operators_other": 63,
+        "other": 26,
+        "pointwise": 7
+      },
+      "6": {
+        "fft": 11,
+        "finite_diff": 1,
+        "idle": 134,
+        "operators_other": 69,
+        "other": 29,
+        "pointwise": 5
+      },
+      "7": {
+        "alloc": 1,
+        "fft": 11,
+        "finite_diff": 1,
+        "idle": 141,
+        "operators_other": 66,
+        "other": 17,
+        "pointwise": 12
+      },
+      "8": {
+        "fft": 7,
+        "idle": 137,
+        "operators_other": 68,
+        "other": 28,
+        "pointwise": 8,
+        "prox": 1
+      },
+      "9": {
+        "fft": 7,
+        "finite_diff": 2,
+        "idle": 157,
+        "operators_other": 46,
+        "other": 25,
+        "pointwise": 11,
+        "prox": 1
+      }
+    },
+    "samples": 4233,
+    "share": {
+      "alloc": 0.001653673517599811,
+      "blas": 0.001417434443656981,
+      "fft": 0.03590833923931018,
+      "finite_diff": 0.010630758327427357,
+      "gc": 0.001417434443656981,
+      "idle": 0.6137491141034727,
+      "operators_other": 0.1944247578549492,
+      "other": 0.09803921568627451,
+      "pointwise": 0.040633120718166785,
+      "prox": 0.0011811953697141507,
+      "solver_vec": 0.0009449562957713206
+    },
+    "thread_seconds": {
+      "alloc": 0.5760083752570281,
+      "blas": 0.4937214645060241,
+      "fft": 12.507610434152609,
+      "finite_diff": 3.7029109837951806,
+      "gc": 0.4937214645060241,
+      "idle": 213.7813941311084,
+      "operators_other": 67.7221275480763,
+      "other": 34.14906796166667,
+      "pointwise": 14.15334864917269,
+      "prox": 0.41143455375502,
+      "solver_vec": 0.32914764300401606
+    },
+    "wall_s": 20.489440777,
+    "where": {
+      "main:alloc": {
+        "_variation_adjoint! @ deps/AbstractOperators/src/linearoperators/Variation.jl:287": 2,
+        "_pw_kernel! @ deps/AbstractOperators/src/calculus/pointwise.jl:264": 1
+      },
+      "main:blas": {
+        "#63 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:504": 2,
+        "#63 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:503": 2,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:382": 1,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:379": 1
+      },
+      "main:fft": {
+        "mul! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:271": 12,
+        "_pw_core! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:422": 11
+      },
+      "main:finite_diff": {
+        "mul! @ deps/AbstractOperators/src/linearoperators/Variation.jl:142": 16,
+        "mul! @ deps/AbstractOperators/src/linearoperators/Variation.jl:143": 9,
+        "mul! @ deps/AbstractOperators/src/linearoperators/Variation.jl:149": 8,
+        "_variation_adjoint_dim1! @ deps/AbstractOperators/src/linearoperators/Variation.jl:264": 4
+      },
+      "main:other": {
+        "_grid_radius @ src/scaling.jl:407": 1,
+        "_fill_unit_noise! @ src/scaling.jl:458": 1
+      },
+      "main:pointwise": {
+        "_pw_kernel! @ deps/AbstractOperators/src/calculus/pointwise.jl:264": 35,
+        "#mul!##50 @ src/macros.jl:111": 6,
+        "check @ deps/AbstractOperators/src/utils.jl:71": 1,
+        "_set_count @ src/registry.jl:133": 1,
+        "_enclosing_limits @ src/registry.jl:717": 1,
+        "macro expansion @ src/registry.jl:662": 1
+      },
+      "main:solver_vec": {
+        "#61 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:463": 3,
+        "prepare @ deps/StructuredOptimization/src/solvers/parse.jl:675": 1
+      },
+      "workers:alloc": {
+        "start_task": 2,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:226": 1,
+        "macro expansion @ deps/AbstractOperators/src/batching/SimpleBatchOp.jl:204": 1
+      },
+      "workers:fft": {
+        "start_task": 129
+      },
+      "workers:finite_diff": {
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:150": 3,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:163": 3,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:265": 1,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:154": 1
+      },
+      "workers:operators_other": {
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:225": 571,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:226": 245,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:155": 6,
+        "macro expansion @ deps/AbstractOperators/src/batching/SimpleBatchOp.jl:204": 1
+      },
+      "workers:other": {
+        "start_task": 413
+      },
+      "workers:pointwise": {
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:216": 69,
+        "_pw_coef @ deps/AbstractOperators/src/calculus/pointwise.jl:81": 23,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:124": 18,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:98": 7,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:232": 5,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:226": 2,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:90": 2,
+        "_pw_segment! @ deps/AbstractOperators/src/calculus/pointwise.jl:231": 1
+      },
+      "workers:prox": {
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:107": 2,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:113": 2,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:109": 1
+      }
+    }
+  },
+  "provenance": {
+    "benchmarking": {
+      "commit": "5394b14d0a0283591971a41dc8417d139cba5ea5",
+      "branch": "master",
+      "dirty": true
+    },
+    "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+    "blas_threads": 16,
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "date": "2026-12-08T02:21:06.097",
+    "deps_subtree_split": {
+      "AbstractOperators": "fd0df946d800e321e6669efdb71a614e3425e0a1",
+      "NFFT": "9cd5b9948df96b8f889c5cb2e111ac263f927daf",
+      "OperatorCore": "f78c108b7eb09f6ca3d5137e28fc95f59b034404",
+      "ProximalAlgorithms": "3835c0ec732b7cc9f4fa596dfafc6148217f8c4a",
+      "ProximalOperators": "f77020c57cb72886f8d6cdceb8a9278fb032bb10",
+      "StructuredOptimization": "64fd8d8d61a9ef8b108a5e4e0c20014dcab210cb"
+    },
+    "env": {
+      "CMP_CG_ITERS": "",
+      "CMP_OUTER": "",
+      "JULIA_EXCLUSIVE": "",
+      "KMP_BLOCKTIME": "",
+      "MKL_DYNAMIC": "",
+      "OMP_WAIT_POLICY": "",
+      "OPENBLAS_THREAD_TIMEOUT": "",
+      "RISTRETTO_BENCH_PLACEMENT": "",
+      "RISTRETTO_BENCH_SNR_DB": "",
+      "TMPDIR": "/dev/shm"
+    },
+    "fftw_provider": "fftw",
+    "fftw_threads": 16,
+    "host": "x1000c2s0b0n1",
+    "julia": "1.13.4",
+    "node_class": "AMD EPYC 7763 64-Core Processor / cpu",
+    "numactl": "policy: bind\npreferred node: 0\nphyscpubind: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 \ncpubind: 0 \nnodebind: 0 \nmembind: 0 \npreferred: 0",
+    "ristretto": {
+      "commit": "c501b69c1a889668f33052c68989e224098ebab2",
+      "branch": "HEAD",
+      "dirty": false
+    },
+    "slurm_job": "15697553",
+    "small": "",
+    "spread": "0"
+  },
+  "rho": 0.0021084825171429115,
+  "single_run": {
+    "bytes": 2432314504,
+    "compile_s": 0.003009791,
+    "gc_s": 0.158873695,
+    "time_s": 18.191804486
+  },
+  "threads": 16,
+  "time_median_s": 18.274271898,
+  "time_min_s": 18.274271898,
+  "variant": "default"
+}
