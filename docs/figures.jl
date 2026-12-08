@@ -253,35 +253,6 @@ function scaling_figure(df::DataFrame, panels)
     return fig
 end
 
-"GPU time against the best CPU time (16 threads) of the same row, as a speed-up per toolbox."
-function gpu_figure(df::DataFrame)
-    cpu = filter(r -> at_threads(r, "openblas", 16) && !ismissing(r.time_ms), df)
-    gpu = filter(r -> r.backend == "cuda" && !ismissing(r.time_ms), df)
-    j = innerjoin(select(cpu, :case_id, :section, :method, :series, :time_ms => :cpu),
-        select(gpu, :case_id, :section, :method, :series, :time_ms => :gpu); on = [:case_id, :section, :method, :series])
-    j.series = String.(j.series)
-    filter!(r -> r.series in TOOLKITS, j)
-    j.speedup = j.cpu ./ j.gpu
-    tks = [t for t in TOOLKITS if t in j.series]
-    fig = with_theme(theme()) do
-        Figure(size = (820, 60 + 46 * length(tks)))
-    end
-    with_theme(theme()) do
-        ax = Axis(fig[1, 1]; xscale = log10, xticks = logticks, yticks = (1:length(tks), reverse(tks)), ygridvisible = false,
-            xlabel = "CPU time (16 threads) ÷ GPU time, same row (> 1: the GPU is faster)",
-            limits = ((minimum(j.speedup) / 1.5, maximum(j.speedup) * 1.5), (0.4, length(tks) + 0.6)))
-        vlines!(ax, [1.0]; color = colorant"#c2c2c2", linewidth = 1)
-        for (i, t) in enumerate(reverse(tks))
-            r = j.speedup[j.series .== t]
-            scatter!(ax, r, i .+ 0.28 .* (rand(Xoshiro(i), length(r)) .- 0.5); color = (COLORS[t], 0.55), marker = MARKERS[t], markersize = 8)
-            m = exp(mean(log.(r)))
-            scatter!(ax, [m], [i]; color = :white, marker = :vline, markersize = 26, strokecolor = INK, strokewidth = 2)
-            text!(ax, m, i + 0.32; text = @sprintf("%.2g×", m), align = (:center, :bottom), fontsize = 11, color = INK)
-        end
-    end
-    return fig, j
-end
-
 # ------------------------------------------------------------------ studies of Ristretto and of problem size
 
 study(name) = CSV.read(joinpath(RESULTS, "$name.csv"), DataFrame; stringtype = String)
@@ -599,7 +570,8 @@ function build()
         end
     end
     push!(paths, save("scaling_threads", scaling_figure(df, SCALING_PANELS)))
-    push!(paths, save("gpu_speedup", first(gpu_figure(df))))
+    push!(paths, save("budget_relative_gpu", relative_figure(filter(r -> r.backend == "cuda" && r.section != "Accuracy race", df);
+        title = "Fixed iteration budget, GPU (A100)")))
     push!(paths, save("sizes_time", sizes_figure()))
     push!(paths, save("sizes_error_memory", sizes_error_memory_figure()))
     push!(paths, save("startup", startup_figure()))

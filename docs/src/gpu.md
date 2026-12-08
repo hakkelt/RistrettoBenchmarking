@@ -2,12 +2,15 @@
 
 One A100 40 GB, one host thread. A toolbox runs on the device where it can; a row is left out when its
 solve would stay on the host, and MIRT has no GPU rows. Times include the copies to and from the device;
-BART's also include its CUDA start-up. SigPy's CPU time in the speed-up is its 1-thread time. Ristretto solves the slices of a multi-slice case jointly on the
+BART's also include its CUDA start-up. Ristretto solves the slices of a multi-slice case jointly on the
 GPU and as one task per slice on the CPU, so its multi-slice errors differ between the two.
 
-![CPU time over GPU time per toolbox](assets/figures/gpu_speedup.svg)
+![Fixed-budget time on the GPU relative to the fastest toolbox](assets/figures/budget_relative_gpu.svg)
 
 Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
+
+Each dot is one case and method of the fixed budget: the toolbox's GPU time divided by the fastest
+toolbox's GPU time on the same row. The bar marks the geometric mean.
 
 ## Time to accuracy
 
