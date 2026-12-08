@@ -1,7 +1,8 @@
 # Fixed iteration budget
 
 Every method at a set iteration count, 8 threads. Times compare the work done at that count, not the
-time to the same error; the error panels show how far each got. GRAPPA is provided by Ristretto alone;
+time to the same error; the error tables show how far each got. Each cell is shaded by its ratio to the
+smallest value on its row, which is in bold. GRAPPA is provided by Ristretto alone;
 its rows are in the CSV.
 
 ## Adjoint
@@ -16,8 +17,7 @@ Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBe
 
 ## Gridding
 
-Density-compensated gridding of the radial cases. Ristretto also runs at MRIReco.jl's NFFT setting (m = 3, σ = 1.25) as a series of its own.
-
+Density-compensated gridding of the radial cases.
 ![Gridding, time](assets/figures/budget_gridding_cpu8_time.svg)
 
 Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/comparison/komondor.csv).
