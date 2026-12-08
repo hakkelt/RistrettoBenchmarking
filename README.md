@@ -4,7 +4,7 @@ Benchmarks of [Ristretto.jl](https://github.com/hakkelt/Ristretto.jl) against BA
 MRIReco.jl, MIRT.jl and MRpro, and a comparison of their features. The results are published at
 <https://hakkelt.github.io/RistrettoBenchmarking/>.
 
-Every published number is a snapshot: it records when it was measured and which release of each
+Every published number records when it was measured and which release of each
 toolbox it measured. The toolboxes keep changing and these benchmarks are not re-run on every
 release.
 
@@ -13,7 +13,7 @@ release.
 | path | what it is |
 |---|---|
 | `Ristretto/` | Ristretto.jl as a submodule, pinned to the commit that was measured; the case catalog (`Ristretto/benchmark/utils/`) comes from it |
-| `benchmark/comparison/` | the cross-toolkit suite ([its README](benchmark/comparison/README.md)) and its committed snapshots (`results/`) |
+| `benchmark/comparison/` | the cross-toolkit suite ([its README](benchmark/comparison/README.md)) and its λ calibration files (`results/lambda/`) |
 | `benchmark/startup/` | start-up and first-solve cost of each toolbox in fresh processes ([its README](benchmark/startup/README.md)) |
 | `benchmark/slurm/` | SLURM scripts; machine paths live in the untracked `slurm/site.env` (copy `site.env.example`) |
 | `benchmark/local/` | the suite on one workstation or laptop, without SLURM |
@@ -93,12 +93,12 @@ benchmark/slurm/submit.sh --array=0-6 calibrate.sh
 benchmark/slurm/submit.sh comparison_gpu.sh --sections=cgsense
 ```
 
-## Publishing a snapshot
+## Publishing results
 
-`benchmark/comparison/scripts/export_snapshot.jl` writes
-`benchmark/comparison/results/benchmark_<backend>_<n>threads.json` from the run files of a full
-cluster run (see the comparison README). Commit the snapshots together with the `Ristretto/` pin
-they measured; the Pages workflow (`.github/workflows/pages.yml`) rebuilds the site on every push
+`benchmark/comparison/scripts/merge_results.jl` writes `results/comparison/<machine>.csv` from the
+run files of the cluster runs (see the comparison README), and `benchmark/export_studies.jl` writes
+the other `results/*.csv` from the job directories of the studies. Commit them together with the
+`Ristretto/` pin and `benchmark/pins.toml` they measured; the Pages workflow (`.github/workflows/pages.yml`) rebuilds the site on every push
 to `master`. Build it locally with
 
 ```sh

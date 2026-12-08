@@ -6,7 +6,7 @@
 # ADMM ρ, no early stop for the in-process toolkits. k-space is unit-RMS normalised and each
 # toolkit uses its own calibrated λ (`load_lambda`), so the operating point, not the nominal λ, is
 # matched. See `run_accuracy_race.jl` for the time-to-target-NRMSE view; this section is the
-# fixed-effort snapshot. TV runs twice, isotropic (`tv`) and anisotropic (`atv`): the two are
+# fixed-effort view. TV runs twice, isotropic (`tv`) and anisotropic (`atv`): the two are
 # different problems, and not every toolkit has both (`supports`). Each TV runs again by PDHG
 # (`tv_pd`, `atv_pd`), a different algorithm from ADMM with step sizes in place of ρ, at
 # `PDHG_ITERATIONS` iterations — as many operator applications as an ADMM row. The volume runs 3D

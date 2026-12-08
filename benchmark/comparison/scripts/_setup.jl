@@ -396,7 +396,7 @@ Catalog cases no section runs. The real spiral speech series (`real_cine_multich
 acquires the same 3 of 13 arms in every frame, and each frame is ill-conditioned on its own, so the
 error of every penalty acting along time (low rank, LLR, temporal TV) rises with the iteration
 count at every λ: the case measures where a solver stops, not how fast it reaches an accuracy.
-`export_snapshot.jl` leaves out rows of these cases recorded before they were excluded.
+`merge_results.jl` leaves out every row of these cases.
 """
 const EXCLUDED_CASES = ("real_cine_multichannel_radial",)
 
@@ -407,8 +407,8 @@ Cases the accuracy race leaves out; their fixed-budget rows are kept. On the rea
 (`real_2d_1ch_cartesian`), the zero-filled image's error (0.1215) is below every race target
 (0.1305-0.1348): no regularizer improves on it by more than 3% at any λ, the L1 wavelet not at all,
 and raising the undersampling to R = 4-6 keeps the gain below 5%. Every row therefore meets its target
-at the first rung, and the race would time a fixed iteration count. `export_snapshot.jl` leaves out
-race rows of these cases recorded before they were excluded.
+at the first rung, and the race would time a fixed iteration count. `merge_results.jl` leaves out
+the race rows of these cases.
 """
 const EXCLUDED_RACE_CASES = ("real_2d_1ch_cartesian",)
 

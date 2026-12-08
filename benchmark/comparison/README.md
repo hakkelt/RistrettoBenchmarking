@@ -192,8 +192,7 @@ looking the same. Every row carries its `case_id`, `data_source` and `schema_ver
 written before the case catalog (schema 1) are skipped when reading, since their problems no longer
 exist.
 
-`results/runs/` is gitignored working data. Nothing merges it automatically — reading it back is a
-query, done fresh each time:
+`results/runs/` is gitignored working data. Two scripts read it back:
 
 - **`query_results.jl`** — prints the latest row per (backend, threads, case, category, method,
   framework), preferring `source = "slurm"`. Filter with `--backend=`, `--threads=`, `--case=`,
@@ -201,16 +200,14 @@ query, done fresh each time:
   ```sh
   julia --project=benchmark/comparison benchmark/comparison/scripts/query_results.jl --source=slurm --case=shepp_logan_2d
   ```
-- **`export_snapshot.jl`** — writes `results/benchmark_<backend>_<n>threads.json`, the committed
-  snapshot of a full cluster run, one per (backend, threads) pair found, from the latest
-  `source = "slurm"` row per case. A toolkit's rows measured with an older release than its
-  latest run's are left out, also where the new release recorded no row (a solver that no longer
-  reaches the accuracy target), so a table never mixes releases. A run limited to some competitors
-  (`--frameworks=`) still times Ristretto as their reference; those Ristretto rows are left out too,
-  so rerunning one competitor never replaces Ristretto's numbers. Run this after any cluster rerun
-  that should update the committed numbers:
+- **`merge_results.jl`** — writes `results/comparison/<machine>.csv` at the repository root, the
+  newest valid row per (backend, threads, case, method, framework) of each machine in
+  `benchmark/pins.toml`, which the site reads. A row is valid when its run measured the pinned
+  version of every toolkit and the current λ files and cases (the script's header lists every
+  rule). `results/comparison/todo_<machine>.csv` lists the rows a complete set still lacks. Run it
+  after any rerun that should update the published numbers:
   ```sh
-  julia --project=benchmark/comparison benchmark/comparison/scripts/export_snapshot.jl
+  julia --project=benchmark/comparison benchmark/comparison/scripts/merge_results.jl
   ```
 
 ## Calibration
