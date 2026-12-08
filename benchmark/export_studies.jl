@@ -48,20 +48,27 @@ function sizes()
     return sort!(df, [:method, :toolkit, :threads, :n])
 end
 
+"""
+Peak RSS rows from the sizes jobs. A file may remeasure rows of another file in the same directory
+(for example `memory_n255_mrpro_rerun.json`); of the rows with the same size, toolkit, method and
+thread count, the one from the newest file (its `date`) is kept.
+"""
 function memory()
     df = DataFrame(n = Int[], toolkit = String[], method = String[], threads = Int[], max_rss_mb = Union{Missing, Float64}[],
-        status = String[], job = String[])
+        status = String[], job = String[], date = String[])
     for (dir, keep) in ((SIZES_ALL, !=("Ristretto")), (SIZES_RISTRETTO, ==("Ristretto")))
         for f in filter(f -> startswith(basename(f), "memory_n"), jsons(dir))
             d = JSON.parsefile(f)
             for r in d["rows"]
                 keep(r["toolkit"]) || continue
                 push!(df, (d["nx"], r["toolkit"], r["method"], d["threads"], nothing_to_missing(get(r, "max_rss_mb", nothing)),
-                    r["status"], string(d["slurm_job"])))
+                    r["status"], string(d["slurm_job"]), d["date"]))
             end
         end
     end
-    return sort!(df, [:method, :toolkit, :n])
+    sort!(df, :date; rev = true)
+    unique!(df, [:n, :toolkit, :method, :threads])
+    return sort!(select!(df, Not(:date)), [:method, :toolkit, :n])
 end
 
 function startup()

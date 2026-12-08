@@ -9,7 +9,7 @@ from child_common import LAMBDA, MAXIT, METHOD, NC, NTHREADS, NX, NY, WAVELET_LE
 t0 = time.perf_counter()
 import torch
 import mrpro
-from mrpro.operators import CartesianMaskingOp, FastFourierOp, SensitivityOp, WaveletOp
+from mrpro.operators import CartesianMaskingOp, FastFourierOp, SensitivityOp, WaveletOp, ZeroPadOp
 from mrpro.operators.functionals import L1Norm, L2NormSquared
 from mrpro.algorithms.optimizers import pgd, cg
 t_import = time.perf_counter() - t0
@@ -35,11 +35,15 @@ def solve():
     else:
         torch.manual_seed(0)
         L2 = 1.05 * float(A.operator_norm(torch.randn_like(b), dim=None, max_iterations=30)) ** 2
-        W = WaveletOp(domain_shape=tuple(b.shape[-2:]), dim=(-2, -1), wavelet_name=WAVELET_NAME, level=WAVELET_LEVELS)
-        (z0,) = W(torch.zeros_like(b))
-        (z,) = pgd(f=L2NormSquared(target=y) @ A @ W.H, g=L1Norm(weight=LAMBDA), initial_value=z0,
+        # ptwt takes only even sizes: an odd side is synthesized on the next even size and cropped.
+        shape = tuple(b.shape[-2:])
+        even = tuple(n + n % 2 for n in shape)
+        W = WaveletOp(domain_shape=even, dim=(-2, -1), wavelet_name=WAVELET_NAME, level=WAVELET_LEVELS)
+        S = W.H if even == shape else ZeroPadOp(dim=(-2, -1), original_shape=even, padded_shape=shape) @ W.H
+        (z0,) = W(b.new_zeros(tuple(b.shape[:-2]) + even))
+        (z,) = pgd(f=L2NormSquared(target=y) @ A @ S, g=L1Norm(weight=LAMBDA), initial_value=z0,
                    stepsize=0.5 / L2, max_iterations=MAXIT)
-        (x,) = W.H(z)
+        (x,) = S(z)
     return x.cpu().numpy()[0, 0, 0]
 
 

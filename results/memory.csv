@@ -18,7 +18,7 @@ n,toolkit,method,threads,max_rss_mb,status,job
 96,MRpro,cgsense,8,360.43359375,ok,15661374
 128,MRpro,cgsense,8,372.55859375,ok,15661374
 192,MRpro,cgsense,8,408.8515625,ok,15661374
-255,MRpro,cgsense,8,449.05859375,ok,15661374
+255,MRpro,cgsense,8,443.28515625,ok,15715175
 256,MRpro,cgsense,8,443.6875,ok,15661374
 320,MRpro,cgsense,8,494.94921875,ok,15661374
 384,MRpro,cgsense,8,445.8515625,ok,15661374
@@ -58,7 +58,7 @@ n,toolkit,method,threads,max_rss_mb,status,job
 96,MRpro,wavelet,8,368.984375,ok,15661374
 128,MRpro,wavelet,8,380.6015625,ok,15661374
 192,MRpro,wavelet,8,412.02734375,ok,15661374
-255,MRpro,wavelet,8,398.62109375,error,15661374
+255,MRpro,wavelet,8,447.609375,ok,15715175
 256,MRpro,wavelet,8,462.2265625,ok,15661374
 320,MRpro,wavelet,8,516.13671875,ok,15661374
 384,MRpro,wavelet,8,565.04296875,ok,15661374
