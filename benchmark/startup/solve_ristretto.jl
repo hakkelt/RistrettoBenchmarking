@@ -1,14 +1,13 @@
 # Ristretto's row of the startup benchmark: the solve `ristretto_reconstructor` builds in the
 # comparison harness (benchmark/utils/ristretto_methods.jl), on the acquisition
-# `ristretto_acquisition` builds, with BLAS and FFTW at the thread count as `_setup.jl` sets them.
+# `ristretto_acquisition` builds, with BLAS at the thread count as `_setup.jl` sets it. Ristretto's
+# FFTs are FFTL's, so FFTW is not loaded: a user of Ristretto alone does not load it either.
 include(joinpath(@__DIR__, "child_common.jl"))
 const T_IMPORT = @elapsed @eval using Ristretto
 using LinearAlgebra: BLAS
-using FFTW: FFTW
 
 t_setup = @elapsed begin
     BLAS.set_num_threads(NTHREADS)
-    FFTW.set_num_threads(NTHREADS)
     case = load_case()
     lines = case.mask[1, :]
     acq = Ristretto.CartesianAcquisitionInfo(
