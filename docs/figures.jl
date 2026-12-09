@@ -629,7 +629,7 @@ end
 function versions_markdown(machine = "komondor")
     df = comparison(machine)
     cpu, gpu = PINS["toolkits"]["cpu"], PINS["toolkits"]["cuda"]
-    version(t) = t == "Ristretto" ? "`$(PINS["ristretto"]["pin"])`" :
+    version(t) = t == "Ristretto" ? PINS["ristretto"]["version"] :
         t == "MRpro" ? "$(cpu[t]) (PyTorch $(cpu["PyTorch"]); $(gpu["PyTorch"]) on the GPU)" :
         t == "SigPy" ? "$(cpu[t]) (CuPy $(gpu["CuPy"]) on the GPU)" : cpu[t]
     lines = ["| toolbox | version | measured |", "|---|---|---|"]

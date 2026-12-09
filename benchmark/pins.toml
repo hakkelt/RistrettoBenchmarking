@@ -5,6 +5,8 @@
 [ristretto]
 # Commit of the Ristretto submodule the results describe.
 pin = "1df061ef"
+# Registered version of Ristretto at the pin, the one the documentation names.
+version = "0.2.0"
 # Commits whose package source differs from the pin only where the note says. Rows measured at one
 # of them stand for the pin.
 # 46d52778: the low-rank terms take `time_dim` instead of `row_dims` and `column_dim`, and their rows
