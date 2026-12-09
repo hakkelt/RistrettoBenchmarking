@@ -194,11 +194,11 @@ radial_acq(k, t, maps, image_size) = Ristretto.NonCartesianAcquisitionInfo(Named
     sensitivity_maps = NamedDimsArray{(:x, :y, :coil)}(ComplexF32.(maps)))
 
 function regularization(method, λ)
-    method === :lowrank && return LowRank(λ; time_dim = :time)
-    method === :llr && return LocallyLowRank(λ; block_size = (8, 8), time_dim = :time)
+    method === :lowrank && return LowRank(λ; column_dim = :time)
+    method === :llr && return LocallyLowRank(λ; block_size = (8, 8), column_dim = :time)
     method in (:ttv, :ttv_pd) && return TemporalTotalVariation(λ; time_dim = :time)
     method === :tfft && return L1TemporalFourier(λ; time_dim = :time)
-    method === :lps && return (Component(:lowrank, LowRank(λ; time_dim = :time)), Component(:sparse, L1TemporalFourier(λ; time_dim = :time)))
+    method === :lps && return (Component(:lowrank, LowRank(λ; column_dim = :time)), Component(:sparse, L1TemporalFourier(λ; time_dim = :time)))
     method === :wavelet && return L1Wavelet(λ; wavelet = Ristretto.WT.db2, levels = BU.WAVELET_LEVELS)
     throw(ArgumentError("unknown method $method"))
 end
