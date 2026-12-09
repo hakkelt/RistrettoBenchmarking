@@ -4,11 +4,14 @@
 
 [ristretto]
 # Commit of the Ristretto submodule the results describe.
-pin = "c501b69c"
+pin = "46d52778"
 # Commits whose package source differs from the pin only where the note says. Rows measured at one
-# of them stand for the pin. None: the pin scales the data by `KSpaceNoiseScaling` by default, which
-# every earlier commit does not, and that scale is computed inside every timed iterative solve.
-same_source = []
+# of them stand for the pin.
+# c501b69c: DSP and FFTW load only as package extensions, which changes load time (the startup
+# benchmark is measured at the pin), and ADMM runs its threaded regularizer blocks under
+# NestedThreading's thread budget, which changes the time of a multi-block ADMM (TGV) above 1 thread
+# by up to about 20%; Ristretto's CPU TGV rows are measured at the pin, the results are identical.
+same_source = ["c501b69c"]
 synthetic_only = []
 
 # Version strings as the harness records them (`toolkit_versions` of a run file), per backend.
