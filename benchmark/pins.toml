@@ -11,7 +11,14 @@ pin = "46d52778"
 # benchmark is measured at the pin), and ADMM runs its threaded regularizer blocks under
 # NestedThreading's thread budget, which changes the time of a multi-block ADMM (TGV) above 1 thread
 # by up to about 20%; Ristretto's CPU TGV rows are measured at the pin, the results are identical.
-same_source = ["c501b69c"]
+# 1df061ef: the low-rank terms take `row_dims` and `column_dim` instead of `time_dim` (the
+# submodule's benchmark/utils follows; benchmark/scaling_study/dyn_sweep.jl still passes `time_dim`
+# and runs only at the pin), and their rows default to the spatial dimensions, which changes nothing
+# for the (:x, :y, :time) cine cases; NormalGetIndex skips its index checks, which removes host
+# readbacks on the GPU and leaves every result unchanged; the rest is docstrings. Low-rank, LLR,
+# multi-scale LR, temporal TV, Cartesian wavelet and TV solves give bitwise identical images at both
+# commits, with times within noise (0.93-1.05).
+same_source = ["c501b69c", "1df061ef"]
 synthetic_only = []
 
 # Version strings as the harness records them (`toolkit_versions` of a run file), per backend.
