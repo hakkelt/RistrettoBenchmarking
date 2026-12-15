@@ -73,6 +73,11 @@ every framework label.
 const BACKEND = ON_GPU ? "cuda" : "openblas"
 const BACKEND_LABEL = ON_GPU ? "CUDA" : "OpenBLAS"
 const FW = "Ristretto ($BACKEND_LABEL)"
+# Hardware-counter regions when the process runs under benchmark/simd_counters/perfcount; no-ops
+# otherwise.
+include(joinpath(@__DIR__, "..", "..", "simd_counters", "Counters.jl"))
+using .Counters: counting, mark!, region!, counted_time_run
+
 const BART_MEASURE = get(ENV, "RISTRETTO_BENCH_BART_MEASURE", "0") == "1"
 const BART_FW = BART_MEASURE ? "BART ($BACKEND_LABEL, MEASURE)" : "BART ($BACKEND_LABEL)"
 
@@ -207,7 +212,16 @@ scratch, as [`time_run`](@ref) makes the in-process toolkits do.
 function time_bart(cmd::AbstractString, inputs...; nout::Int = 1, num_runs::Int = RUNS[])
     # `WARMUP[] == 0` (calibration) wants the image only: one run, no warm-up.
     warmup, runs = WARMUP[] == 0 ? (0, 1) : (WARMUP[], num_runs)
-    res, seconds = run_bart_timed(nout, cmd, inputs...; runs = warmup + runs, before_each = clear_bart_wisdom)
+    # Under perfcount, each run is a region from the mark before its process to the next mark.
+    marks = Int[]
+    before = counting() ? () -> (clear_bart_wisdom(); push!(marks, mark!())) : clear_bart_wisdom
+    res, seconds = run_bart_timed(nout, cmd, inputs...; runs = warmup + runs, before_each = before)
+    if counting()
+        push!(marks, mark!())
+        for k in eachindex(seconds)
+            region!(k > warmup ? "timed" : "warmup", marks[k], marks[k + 1]; seconds = seconds[k])
+        end
+    end
     times = seconds[(warmup + 1):end]
     return max(1.0e-5, minimum(times)), max(1.0e-5, median(times)), res
 end
@@ -234,7 +248,9 @@ const WARMUP = Ref(1)
 `time_run` (`WARMUP[]` warm-ups, then the minimum and median of `num_runs`) for the in-process
 toolkits, Ristretto's timing function in the harness too. BART goes through [`time_bart`](@ref) instead.
 """
-time_reconstruction(f; num_runs::Int = RUNS[]) = time_run(f; warmup = WARMUP[], runs = num_runs)
+time_reconstruction(f; num_runs::Int = RUNS[]) = counting() ?
+    counted_time_run(f; warmup = WARMUP[], runs = num_runs, before_each = FFTW.forget_wisdom) :
+    time_run(f; warmup = WARMUP[], runs = num_runs)
 
 """
     BenchResult

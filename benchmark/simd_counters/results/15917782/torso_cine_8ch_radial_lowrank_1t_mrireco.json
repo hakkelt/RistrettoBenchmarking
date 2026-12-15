@@ -1,0 +1,32 @@
+{
+  "bart_binary": "",
+  "benchmarking": {
+    "commit": "35e1879e55c1457c1ff5f2693bc83bd23c4d3a19",
+    "branch": "master",
+    "dirty": true
+  },
+  "case": "torso_cine_8ch_radial",
+  "counters": "",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpu_target": "native",
+  "fftl_reg_bytes": 32,
+  "framework": "MRIReco",
+  "host": "x1000c5s1b0n1",
+  "julia": "1.13.4",
+  "julia_threads": 1,
+  "label": "Global Low-Rank (20 it)",
+  "lambda": 0.01499459708154813,
+  "maxit": 20,
+  "method": "lowrank",
+  "mrireco_jobs": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/simd_counters/results/15917782/torso_cine_8ch_radial_lowrank_1t_mrireco.jobs.jls",
+  "rho": 0.021084825171429115,
+  "ristretto": {
+    "commit": "1df061ef576a638bb52091a7515a18a7bcd83dcd",
+    "branch": "HEAD",
+    "dirty": false
+  },
+  "runs": 1,
+  "slurm_job": "15917782",
+  "threads": 1,
+  "toolkit": "MRIReco"
+}

@@ -17,6 +17,7 @@ const ABLATION = joinpath(BENCH, "ablation", "results", "15697552")
 const THREAD_SCALING = [joinpath(BENCH, "thread_scaling", "results", j) for j in ("15697553", "15709374")]
 const LARGE = joinpath(BENCH, "large_datasets", "results")
 const STARTUP = joinpath(BENCH, "startup", "results.json")
+const COUNTERS = [joinpath(BENCH, "simd_counters", "results", j, "summary.csv") for j in ("15917782", "15921863")]
 
 toolkit_of(framework) = first(split(framework, " ("))
 jsons(dir) = sort(filter(f -> endswith(f, ".json"), readdir(dir; join = true)))
@@ -127,6 +128,29 @@ function thread_scaling()
     return sort!(df, [:method, :variant, :placement, :threads]), sort!(kernels, [:kernel, :placement, :threads])
 end
 
+# The build a counted row ran: Ristretto's Julia CPU target (`native` or `x86-64`); for BART the
+# published binary (`published`), its rebuild with the same flags (`rebuilt`), and the rebuilds for
+# Zen 3 (`znver3-O2`, `znver3-O3`); `default` for the other toolboxes.
+function counter_build(toolkit, cpu_target, bart_binary)
+    toolkit == "Ristretto" && return cpu_target
+    toolkit == "BART" || return "default"
+    b = basename(dirname(bart_binary))
+    return b == "openblas" ? "published" : b == "openblas-base" ? "rebuilt" : replace(b, "openblas-" => "")
+end
+
+function counters()
+    df = DataFrame(case_id = String[], method = String[], toolkit = String[], build = String[], threads = Int[],
+        iterations = Int[], gflop_per_iter = Float64[], mcycles_per_iter = Float64[], sse_avx_instr_per_iter_m = Float64[],
+        instructions_per_iter_m = Float64[], flops_per_cycle = Float64[], nrmse = Union{Missing, Float64}[], job = String[])
+    for f in COUNTERS, r in CSV.File(f; stringtype = String)
+        it = r.maxit
+        push!(df, (r.case, r.method, r.toolkit, counter_build(r.toolkit, r.cpu_target, coalesce(r.bart_binary, "")), r.threads,
+            it, r.flops / it / 1e9, r.cycles / it / 1e6, r.sse_instr / it / 1e6, r.instructions / it / 1e6, r.flops_per_cycle,
+            r.nrmse_gt, string(r.job)))
+    end
+    return sort!(df, [:case_id, :method, :threads, :toolkit, :build])
+end
+
 function large()
     df = DataFrame(case_id = String[], method = String[], backend = String[], threads = Int[], time_s = Float64[],
         error = Float64[], maxit = Int[], date = String[])
@@ -150,3 +174,4 @@ ts, ks = thread_scaling()
 write_csv("thread_scaling", ts)
 write_csv("kernels", ks)
 write_csv("large", large())
+write_csv("counters", counters())

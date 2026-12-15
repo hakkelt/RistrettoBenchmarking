@@ -1,0 +1,34 @@
+{
+  "bart_binary": "",
+  "benchmarking": {
+    "commit": "35e1879e55c1457c1ff5f2693bc83bd23c4d3a19",
+    "branch": "master",
+    "dirty": true
+  },
+  "case": "real_2d_multichannel_radial",
+  "counters": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/simd_counters/results/15921863/real_2d_multichannel_radial_tv_1t_ristretto_x86-64.cnt",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpu_target": "x86-64",
+  "fftl_reg_bytes": 16,
+  "framework": "Ristretto (OpenBLAS)",
+  "host": "x1001c4s3b0n1",
+  "image_eltype": "ComplexF32",
+  "julia": "1.13.4",
+  "julia_threads": 1,
+  "label": "Total Variation (20 it)",
+  "lambda": 2.4430374467812026,
+  "maxit": 20,
+  "method": "tv",
+  "nrmse_gt": 0.4467439586737246,
+  "rho": 0.003556558820077846,
+  "ristretto": {
+    "commit": "1df061ef576a638bb52091a7515a18a7bcd83dcd",
+    "branch": "HEAD",
+    "dirty": false
+  },
+  "runs": 3,
+  "slurm_job": "15921863",
+  "threads": 1,
+  "time_min_ms": 10143.22135,
+  "toolkit": "Ristretto"
+}

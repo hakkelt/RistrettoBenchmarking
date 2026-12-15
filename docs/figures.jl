@@ -654,6 +654,35 @@ function cases_markdown(machine = "komondor")
     return join(lines, "\n")
 end
 
+const COUNTER_METHODS = Dict("tv" => "TV (ADMM)", "atv" => "aniso. TV (ADMM)", "wavelet" => "ℓ₁-wavelet",
+    "cgsense" => "CG-SENSE", "lowrank" => "low rank")
+const COUNTER_BUILDS = Dict("native" => "", "x86-64" => ", x86-64 target", "published" => "", "rebuilt" => ", rebuilt",
+    "znver3-O2" => ", Zen 3 -O2", "znver3-O3" => ", Zen 3 -O3", "default" => "")
+
+"""
+The hardware-event counts of results/counters.csv at `threads` threads as a Markdown table: per row
+and build, GFLOP and million cycles per iteration, and cycles per iteration relative to Ristretto's.
+"""
+function counters_markdown(threads = 1)
+    df = CSV.read(joinpath(RESULTS, "counters.csv"), DataFrame)
+    df = df[df.threads .== threads, :]
+    lines = ["| case | method | toolbox | GFLOP / it | Mcycles / it | FLOP / cycle | cycles vs Ristretto |", "|---|---|---|---:|---:|---:|---:|"]
+    keys = unique(select(df, :case_id, :method))
+    sort!(keys, [order(:case_id; by = case_rank), :method])
+    for k in eachrow(keys)
+        rows = df[(df.case_id .== k.case_id) .& (df.method .== k.method), :]
+        ref = rows.mcycles_per_iter[(rows.toolkit .== "Ristretto") .& (rows.build .== "native")]
+        sort!(rows, [order(:toolkit; by = t -> t == "Ristretto" ? "" : t), :build])
+        for r in eachrow(rows)
+            rel = isempty(ref) ? "" : @sprintf("%.2f×", r.mcycles_per_iter / only(ref))
+            push!(lines, @sprintf("| %s | %s | %s%s | %.3g | %.4g | %.2f | %s |", case_label(r.case_id),
+                get(COUNTER_METHODS, r.method, r.method), r.toolkit, get(COUNTER_BUILDS, r.build, ", " * r.build),
+                r.gflop_per_iter, r.mcycles_per_iter, r.flops_per_cycle, rel))
+        end
+    end
+    return join(lines, "\n")
+end
+
 # ------------------------------------------------------------------ build
 
 const SCALING_PANELS = [

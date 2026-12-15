@@ -150,7 +150,11 @@ const CMP_CG_ITERS = META.cg_iters
 const CMP_RHO = META.rho
 const RUNS = Ref(3)
 const WARMUP = Ref(1)
-time_reconstruction(f; num_runs::Int = RUNS[]) = time_run(f; warmup = WARMUP[], runs = num_runs)
+include(joinpath(@__DIR__, "..", "..", "..", "simd_counters", "Counters.jl"))
+using .Counters: counting, counted_time_run
+time_reconstruction(f; num_runs::Int = RUNS[]) = counting() ?
+    counted_time_run(f; warmup = WARMUP[], runs = num_runs, before_each = FFTW.forget_wisdom) :
+    time_run(f; warmup = WARMUP[], runs = num_runs)
 
 include(joinpath(@__DIR__, "_toolkit.jl"))
 

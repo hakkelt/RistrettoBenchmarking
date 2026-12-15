@@ -1,0 +1,12 @@
+name	expected_flops	has_ymm	first	last	seconds
+scalar_fma_Float32	671088640	false	0	1	0.387062383
+vector_fma_Float32	671088640	true	2	3	0.018579723
+vector_mul_Float32	335544320	true	4	5	0.015575384
+gemm_Float32	42949672960	missing	6	7	0.421649194
+gemm_ComplexFloat32	21474836480	missing	8	9	0.209837968
+scalar_fma_Float64	671088640	false	10	11	0.383156664
+vector_fma_Float64	671088640	true	12	13	0.048304298
+vector_mul_Float64	335544320	true	14	15	0.048328806
+gemm_Float64	42949672960	missing	16	17	0.868586851
+gemm_ComplexFloat64	21474836480	missing	18	19	0.412342209
+# cpu_target=native CPU_NAME=znver3 blas=LBTConfig([ILP64] libopenblas64_.so)

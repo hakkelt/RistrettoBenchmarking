@@ -21,3 +21,8 @@ Manifest.toml
 # figures docs/figures.jl draws from results/ at build time
 /docs/src/assets/figures/
 __pycache__/
+# executable that benchmark/simd_counters/counters.sh builds from perfcount.c
+/benchmark/simd_counters/perfcount
+# MRIReco job inputs of a counted row (case files, serialized jobs)
+/benchmark/simd_counters/results/*/*.mrireco_jobs
+/benchmark/simd_counters/results/*/mrireco_runs/
