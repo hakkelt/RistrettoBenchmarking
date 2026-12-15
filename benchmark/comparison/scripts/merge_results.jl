@@ -80,6 +80,7 @@ function version_problem(r)
         c = ristretto_commit(string(get(tv, "Ristretto", "")))
         rp = PINS["ristretto"]
         any(p -> same_commit(c, p), [rp["pin"]; rp["same_source"]]) && return nothing
+        any(p -> same_commit(c, p), get(rp, "same_source_except_admm", String[])) && !uses_rho(r) && return nothing
         any(p -> same_commit(c, p), rp["synthetic_only"]) && r.data_source == "synthetic" && return nothing
         return "Ristretto $(isempty(c) ? "?" : c) is not the pin $(rp["pin"])"
     end

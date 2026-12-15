@@ -4,22 +4,29 @@
 
 [ristretto]
 # Commit of the Ristretto submodule the results describe.
-pin = "1df061ef"
+pin = "92fe12f9"
 # Registered version of Ristretto at the pin, the one the documentation names.
-version = "0.2.0"
+version = "0.2.1"
 # Commits whose package source differs from the pin only where the note says. Rows measured at one
 # of them stand for the pin.
-# 46d52778: the low-rank terms take `time_dim` instead of `row_dims` and `column_dim`, and their rows
-# are every dimension before `time_dim`, the same as the pin's default for the (:x, :y, :time) cine
-# cases; NormalGetIndex checks its indices on every application, which reads back to the host on the
-# GPU but gives the same results; the rest is docstrings. Low-rank, LLR, multi-scale LR, temporal TV,
-# Cartesian wavelet and TV solves give bitwise identical images at both commits, with times within
-# noise (0.93-1.05). The start-up rows and Ristretto's CPU TGV rows are measured at 46d52778.
+same_source = []
+# Commits whose rows stand for the pin except those that run a fixed-penalty ADMM (the λ file gives
+# the row a ρ): the pin starts ADMM's split zᵢ at prox_{gᵢ/ρᵢ}(Bᵢx₀) instead of at Bᵢx₀, which
+# changes every ADMM solve. The pin also draws variable-density sampling patterns without
+# StatsBase, from the same random stream (the same masks), and loads SparseArrays only as a package
+# extension, which changes load time: start-up rows from these commits do not stand for the pin.
+# 1df061ef: nothing else.
+# 46d52778: also, the low-rank terms take `time_dim` instead of `row_dims` and `column_dim`, and
+# their rows are every dimension before `time_dim`, the same as the pin's default for the (:x, :y,
+# :time) cine cases; NormalGetIndex checks its indices on every application, which reads back to the
+# host on the GPU but gives the same results; the rest is docstrings. Low-rank, LLR, multi-scale LR,
+# temporal TV, Cartesian wavelet and TV solves give bitwise identical images at 46d52778 and
+# 1df061ef, with times within noise (0.93-1.05). Ristretto's CPU TGV rows are measured at 46d52778.
 # c501b69c: as 46d52778, and also loads DSP and FFTW with Ristretto instead of as package
-# extensions, which changes load time, and runs ADMM's threaded regularizer blocks without
-# NestedThreading's thread budget, which changes the time of a multi-block ADMM (TGV) above 1 thread
-# by up to about 20%; the results are identical.
-same_source = ["46d52778", "c501b69c"]
+# extensions, and runs ADMM's threaded regularizer blocks without NestedThreading's thread budget,
+# which changes the time of a multi-block ADMM (TGV) above 1 thread by up to about 20%; the results
+# are identical.
+same_source_except_admm = ["1df061ef", "46d52778", "c501b69c"]
 synthetic_only = []
 
 # Version strings as the harness records them (`toolkit_versions` of a run file), per backend.
