@@ -1,0 +1,34 @@
+{
+  "bart_binary": "/project/c_mrrecon/bart-v1.0.01/openblas/bart",
+  "benchmarking": {
+    "commit": "fd241f2ee96270c7aaebfe3e8f4dd3f5600fd4c1",
+    "branch": "master",
+    "dirty": false
+  },
+  "case": "real_2d_multichannel_radial",
+  "counters": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/simd_counters/results/15924661/real_2d_multichannel_radial_tv_1t_bart.cnt",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpu_target": "native",
+  "fftl_reg_bytes": 32,
+  "framework": "BART (OpenBLAS)",
+  "host": "x1000c6s1b0n0",
+  "image_eltype": "ComplexF32",
+  "julia": "1.13.4",
+  "julia_threads": 1,
+  "label": "Total Variation (20 it)",
+  "lambda": 0.08430000000000001,
+  "maxit": 20,
+  "method": "tv",
+  "nrmse_gt": 0.44672540432477975,
+  "rho": 0.037494710466622796,
+  "ristretto": {
+    "commit": "92fe12f9dea1a9dc979d1c99f2852c7cd3756685",
+    "branch": "HEAD",
+    "dirty": false
+  },
+  "runs": 3,
+  "slurm_job": "15924661",
+  "threads": 1,
+  "time_min_ms": 76416.27200000001,
+  "toolkit": "BART"
+}

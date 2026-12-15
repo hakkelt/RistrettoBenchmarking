@@ -1,0 +1,62 @@
+Precompiling packages...
+  80.4 s  ✓ Ristretto
+WARNING: Constructor for type "QuadraticDirect" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+  NOTE: Assumed "QuadraticDirect" refers to `ProximalOperators.QuadraticDirect`. This behavior is deprecated and may differ in future versions.
+  NOTE: This behavior may have differed in Julia versions prior to 1.12.
+  Hint: If you intended to create a new generic function of the same name, use `function QuadraticDirect end`.
+  Hint: To silence the warning, qualify `QuadraticDirect` as `ProximalOperators.QuadraticDirect` in the method signature or explicitly `import ProximalOperators: QuadraticDirect`.
+WARNING: Constructor for type "LeastSquaresDirect" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+  NOTE: Assumed "LeastSquaresDirect" refers to `ProximalOperators.LeastSquaresDirect`. This behavior is deprecated and may differ in future versions.
+  NOTE: This behavior may have differed in Julia versions prior to 1.12.
+  Hint: If you intended to create a new generic function of the same name, use `function LeastSquaresDirect end`.
+  Hint: To silence the warning, qualify `LeastSquaresDirect` as `ProximalOperators.LeastSquaresDirect` in the method signature or explicitly `import ProximalOperators: LeastSquaresDirect`.
+WARNING: Constructor for type "IndAffineDirect" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+  NOTE: Assumed "IndAffineDirect" refers to `ProximalOperators.IndAffineDirect`. This behavior is deprecated and may differ in future versions.
+  NOTE: This behavior may have differed in Julia versions prior to 1.12.
+  Hint: If you intended to create a new generic function of the same name, use `function IndAffineDirect end`.
+  Hint: To silence the warning, qualify `IndAffineDirect` as `ProximalOperators.IndAffineDirect` in the method signature or explicitly `import ProximalOperators: IndAffineDirect`.
+WARNING: Constructor for type "IndGraphSparse" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+  NOTE: Assumed "IndGraphSparse" refers to `ProximalOperators.IndGraphSparse`. This behavior is deprecated and may differ in future versions.
+  NOTE: This behavior may have differed in Julia versions prior to 1.12.
+  Hint: If you intended to create a new generic function of the same name, use `function IndGraphSparse end`.
+  Hint: To silence the warning, qualify `IndGraphSparse` as `ProximalOperators.IndGraphSparse` in the method signature or explicitly `import ProximalOperators: IndGraphSparse`.
+WARNING: Constructor for type "EpicomposeQuadratic" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+  NOTE: Assumed "EpicomposeQuadratic" refers to `ProximalOperators.EpicomposeQuadratic`. This behavior is deprecated and may differ in future versions.
+  NOTE: This behavior may have differed in Julia versions prior to 1.12.
+  Hint: If you intended to create a new generic function of the same name, use `function EpicomposeQuadratic end`.
+  Hint: To silence the warning, qualify `EpicomposeQuadratic` as `ProximalOperators.EpicomposeQuadratic` in the method signature or explicitly `import ProximalOperators: EpicomposeQuadratic`.
+   2.8 s  ✓ Ristretto → RistrettoFFTWExt
+   3.0 s  ✓ Ristretto → RistrettoSparseArraysExt
+   3.1 s  ✓ Ristretto → RistrettoMRIBaseExt
+   3.4 s  ✓ Ristretto → RistrettoDSPExt
+   3.6 s  ✓ Ristretto → RistrettoMRIFilesExt
+  6 dependencies successfully precompiled in 98 seconds. 297 already precompiled.
+
+  1 dependency had output during precompilation:
+┌ Ristretto → RistrettoSparseArraysExt
+│  WARNING: Constructor for type "QuadraticDirect" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+│    NOTE: Assumed "QuadraticDirect" refers to `ProximalOperators.QuadraticDirect`. This behavior is deprecated and may differ in future versions.
+│    NOTE: This behavior may have differed in Julia versions prior to 1.12.
+│    Hint: If you intended to create a new generic function of the same name, use `function QuadraticDirect end`.
+│    Hint: To silence the warning, qualify `QuadraticDirect` as `ProximalOperators.QuadraticDirect` in the method signature or explicitly `import ProximalOperators: QuadraticDirect`.
+│  WARNING: Constructor for type "LeastSquaresDirect" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+│    NOTE: Assumed "LeastSquaresDirect" refers to `ProximalOperators.LeastSquaresDirect`. This behavior is deprecated and may differ in future versions.
+│    NOTE: This behavior may have differed in Julia versions prior to 1.12.
+│    Hint: If you intended to create a new generic function of the same name, use `function LeastSquaresDirect end`.
+│    Hint: To silence the warning, qualify `LeastSquaresDirect` as `ProximalOperators.LeastSquaresDirect` in the method signature or explicitly `import ProximalOperators: LeastSquaresDirect`.
+│  WARNING: Constructor for type "IndAffineDirect" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+│    NOTE: Assumed "IndAffineDirect" refers to `ProximalOperators.IndAffineDirect`. This behavior is deprecated and may differ in future versions.
+│    NOTE: This behavior may have differed in Julia versions prior to 1.12.
+│    Hint: If you intended to create a new generic function of the same name, use `function IndAffineDirect end`.
+│    Hint: To silence the warning, qualify `IndAffineDirect` as `ProximalOperators.IndAffineDirect` in the method signature or explicitly `import ProximalOperators: IndAffineDirect`.
+│  WARNING: Constructor for type "IndGraphSparse" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+│    NOTE: Assumed "IndGraphSparse" refers to `ProximalOperators.IndGraphSparse`. This behavior is deprecated and may differ in future versions.
+│    NOTE: This behavior may have differed in Julia versions prior to 1.12.
+│    Hint: If you intended to create a new generic function of the same name, use `function IndGraphSparse end`.
+│    Hint: To silence the warning, qualify `IndGraphSparse` as `ProximalOperators.IndGraphSparse` in the method signature or explicitly `import ProximalOperators: IndGraphSparse`.
+│  WARNING: Constructor for type "EpicomposeQuadratic" was extended in `ProximalOperatorsSparseArraysExt` without explicit qualification or import.
+│    NOTE: Assumed "EpicomposeQuadratic" refers to `ProximalOperators.EpicomposeQuadratic`. This behavior is deprecated and may differ in future versions.
+│    NOTE: This behavior may have differed in Julia versions prior to 1.12.
+│    Hint: If you intended to create a new generic function of the same name, use `function EpicomposeQuadratic end`.
+│    Hint: To silence the warning, qualify `EpicomposeQuadratic` as `ProximalOperators.EpicomposeQuadratic` in the method signature or explicitly `import ProximalOperators: EpicomposeQuadratic`.
+└  

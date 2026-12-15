@@ -17,7 +17,7 @@ const ABLATION = joinpath(BENCH, "ablation", "results", "15697552")
 const THREAD_SCALING = [joinpath(BENCH, "thread_scaling", "results", j) for j in ("15697553", "15709374")]
 const LARGE = joinpath(BENCH, "large_datasets", "results")
 const STARTUP = joinpath(BENCH, "startup", "results.json")
-const COUNTERS = [joinpath(BENCH, "simd_counters", "results", j, "summary.csv") for j in ("15917782", "15921863")]
+const COUNTERS = [joinpath(BENCH, "simd_counters", "results", j, "summary.csv") for j in ("15917782", "15924661")]
 
 toolkit_of(framework) = first(split(framework, " ("))
 jsons(dir) = sort(filter(f -> endswith(f, ".json"), readdir(dir; join = true)))

@@ -6,9 +6,9 @@ CG-SENSE) under hardware event counters: floating-point operations retired by th
 SSE/AVX instructions, all instructions, and core cycles. The counts cover the toolbox's process and
 all its threads, and the mean of the timed runs is divided by the iteration count. One process runs
 per NUMA domain of an exclusive `cpu` node (AMD EPYC 7763, Zen 3), job 15917782. The multi-slice and
-real-data rows were counted later, at 1 thread only, on a shared node of the same processor (job
-15921863): the counts are those of the toolbox's own process and threads, so other jobs on the node
-do not change them.
+real-data rows were counted later, at 1 thread only, in the same way (job 15924661), with Ristretto at
+92fe12f9, whose ADMM starts its split at the z-update of the start image: one more proximal step per
+solve, which changes the counts per iteration by less than 0.1%.
 
 The comparison is iteration-matched: a row's counts are for the same number of iterations in every
 toolbox, not for the same accuracy. A toolbox's cost to reach the accuracy race's target is its
