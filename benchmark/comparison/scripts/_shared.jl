@@ -106,3 +106,38 @@ function save_image(c::BenchCase, method::Symbol, framework::AbstractString, x)
     return nothing
 end
 
+
+"""
+    first_reaching(probe, ladder) -> (iterations, result) or nothing
+
+The smallest iteration count whose solve reaches the accuracy race's target, to one iteration.
+`probe(it)` solves with `it` iterations and returns `(reached::Bool, result)`, or `nothing` when the
+solve failed. `ladder` is walked up to the first rung that reaches the target; the counts between
+that rung and the one below it (0 below the first rung) are then bisected. The error after `it`
+iterations is taken to fall with `it`, as it does for every solver of the race once past its first
+iterations, so the bisection costs about log₂ of the gap in extra solves, where walking every count
+would cost the gap. `nothing` when no rung reaches the target.
+"""
+function first_reaching(probe, ladder)
+    lo, hi, best = 0, 0, nothing
+    for it in ladder
+        r = probe(it)
+        r === nothing && (lo = it; continue)
+        if r[1]
+            hi, best = it, r[2]
+            break
+        end
+        lo = it
+    end
+    best === nothing && return nothing
+    while hi - lo > 1
+        mid = (lo + hi) ÷ 2
+        r = probe(mid)
+        if r !== nothing && r[1]
+            hi, best = mid, r[2]
+        else
+            lo = mid
+        end
+    end
+    return (hi, best)
+end

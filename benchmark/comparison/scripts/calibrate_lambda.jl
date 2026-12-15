@@ -16,8 +16,10 @@
 # A row that runs a fixed-penalty ADMM (`uses_admm`) sweeps ρ as well, on a grid of decades
 # (`RHO_DECADES`) around the toolkit's uncalibrated default: `admm_rho(c)` for Ristretto, whose ρ is
 # relative to `‖𝒜‖²`, and `CMP_RHO` for the others, whose ρ is absolute in their own operator
-# scaling. One number cannot mean the same thing to all of them, so each gets the ρ at which it
-# reaches its best NRMSE, and its λ is then picked on that ρ's curve. Both grids grow past an edge
+# scaling. One number cannot mean the same thing to all of them, so each toolkit's λ is picked on
+# the curve of the ρ at which it reaches its best NRMSE. The ρ its rows run with is then picked by
+# speed (`race_rho`): the ρ that reaches the accuracy race's target at that λ in the fewest
+# iterations, raced exactly as `run_accuracy_race.jl` runs the row (`--no-rho-race` skips this). Both grids grow past an edge
 # that holds a toolkit's best point (`sweep_toolkit`), since one toolkit's optimum can lie far from
 # another's. The grids step λ by 3-5× and ρ by 10×, wider than the dip of a sharp curve, so the best
 # point is then refined by geometric midpoints over λ and ρ (`REFINE_STEP`) for every toolkit alike.
@@ -301,7 +303,10 @@ end
 """Best (lowest) finite NRMSE on a curve."""
 best(curve) = minimum(e for (_, _, e) in curve if isfinite(e); init = Inf)
 
-"""The ρ of a curve's best point: the penalty the toolkit is calibrated to (`nothing` if none)."""
+"""
+The ρ of a curve's best point (`nothing` if the row has none): the slice of the curve the toolkit's λ
+is picked on. The ρ its rows then run with is [`race_rho`](@ref)'s, where one was found.
+"""
 function best_rho(curve)
     fin = [(ρ, e) for (_, ρ, e) in curve if isfinite(e)]
     isempty(fin) && return nothing
@@ -410,14 +415,21 @@ function write_calibration!(c::BenchCase, fresh::Dict{String, Any})
             # (best) point.
             target = haskey(merged, "Ristretto") ? best(merged["Ristretto"]) : nothing
             picks = Dict(tk => pick_lambda(curve, target) for (tk, curve) in merged)
-            rhos = Dict(tk => best_rho(curve) for (tk, curve) in merged if best_rho(curve) !== nothing)
             # A toolkit with no finite point (every solve failed) has no accuracy to race to.
             worst = maximum((best(curve) for curve in values(merged) if isfinite(best(curve))); init = -Inf)
+            race_target = isfinite(worst) ? race_margin(c) * worst : nothing
+            # A speed-picked ρ holds only for the λ and target it was raced at.
+            raced = get!(file, "rho_race", Dict{String, Any}())
+            entries = get!(raced, method, Dict{String, Any}())
+            for (tk, e) in collect(entries)
+                (isequal(e["lambda"], get(picks, tk, nothing)) && isequal(e["own_target"], race_target)) || delete!(entries, tk)
+            end
+            rhos = Dict(tk => (haskey(entries, tk) ? entries[tk]["rho"] : best_rho(curve)) for (tk, curve) in merged if best_rho(curve) !== nothing)
             @info "calibrated" c.id method target picks rhos worst
             file["lambda"][method] = picks
             file["rho"][method] = rhos
             file["target_nrmse"][method] = target
-            file["race_target"][method] = isfinite(worst) ? race_margin(c) * worst : nothing
+            file["race_target"][method] = race_target
             file["sweeps"][method] = Dict(tk => _curve_to_json(curve) for (tk, curve) in merged)
         end
         file["meta"] = Dict(
@@ -436,6 +448,182 @@ function write_calibration!(c::BenchCase, fresh::Dict{String, Any})
     end
 end
 
+# ---------------------------------------------------------------- ρ by speed
+
+"""
+    RHO_RACE
+
+Whether the run picks each ADMM row's ρ by speed ([`race_rho`](@ref)) after its curves are written;
+`--no-rho-race` leaves the rows at the ρ of their best accuracy ([`best_rho`](@ref)).
+"""
+const RHO_RACE = !("--no-rho-race" in ARGS)
+
+# The ladder the accuracy race climbs for toolkit `tk` on `method` (`run_accuracy_race.jl`).
+race_ladder(c::BenchCase, method::Symbol, tk::Symbol) = tk === :bart && bart_admm(method) ? long_ladder(c) : ladder(c, method)
+
+# The error of one untimed solve of `it` iterations at each ρ of `ρs`, run as the accuracy race runs
+# it (BART's ADMM in `-i` budget units); `NaN` for a solve that failed.
+function race_errors(c::BenchCase, method::Symbol, tk::Symbol, λ, ρs, it::Int)
+    tk === :mrireco && return mrireco_sweep(c, method, [(λ, ρ) for ρ in ρs]; maxit = it)
+    return map(ρs) do ρ
+        x = try
+            if tk === :ristretto
+                parent(ristretto_reconstructor(c, method; λ, rho = ρ, maxit = it, device = RISTRETTO_DEVICE)())
+            elseif tk === :bart && bart_admm(method)
+                last(bart_run(c, method; λ, maxit = it, budget = it, ρ))
+            else
+                last(toolkit_run(tk, c, method; λ, ρ, maxit = it, runs = 1))
+            end
+        catch ex
+            @warn "$tk $(c.id) $method ρ=$ρ it=$it failed" exception = (ex, catch_backtrace())
+            nothing
+        end
+        e = x === nothing ? NaN : case_error(c, method, x)
+        @info @sprintf("%-40s %-8s %-9s λ=%.4g  ρ=%-10.4g it=%4d  NRMSE=%.5f", c.id, method, tk, λ, ρ, it, e)
+        flush(stderr)
+        return e
+    end
+end
+
+"""
+    fastest_rho!(probes, errors, ρs, ladder, target) -> (ρ, iterations) or nothing
+
+The ρ of `ρs` that reaches `target` in the fewest iterations, and that count. `errors(ρs, it)`
+gives the error of each ρ after `it` iterations; `probes[(ρ, it)]` caches it. All of `ρs` climb
+`ladder` together up to the first rung that one of them reaches; only those that reached it then
+bisect the counts below it, as [`first_reaching`](@ref) does for one solve. Of the ρ that reach the
+target at the smallest count, the one with the lowest error there wins. `nothing` when none
+reaches it on the ladder.
+"""
+function fastest_rho!(probes, errors, ρs, ladder, target)
+    function reaching(cands, it)
+        todo = [ρ for ρ in cands if !haskey(probes, (ρ, it))]
+        isempty(todo) || foreach((ρ, e) -> probes[(ρ, it)] = e, todo, errors(todo, it))
+        return [ρ for ρ in cands if probes[(ρ, it)] <= target]
+    end
+    lo, hi, win = 0, 0, Float64[]
+    for it in ladder
+        win = reaching(ρs, it)
+        isempty(win) || (hi = it; break)
+        lo = it
+    end
+    isempty(win) && return nothing
+    while hi - lo > 1
+        mid = (lo + hi) ÷ 2
+        w = reaching(win, mid)
+        isempty(w) ? (lo = mid) : (hi = mid; win = w)
+    end
+    return (win[argmin([probes[(ρ, hi)] for ρ in win])], hi)
+end
+
+"""
+    race_rho(errors, ρs, ladder, target) -> (ρ, iterations, probes) or nothing
+
+The ADMM penalty a toolkit's rows run with: the ρ that reaches the accuracy race's `target` at the
+toolkit's calibrated λ in the fewest iterations ([`fastest_rho!`](@ref)), searched over `ρs`, then
+refined as `sweep_toolkit` refines a curve: the geometric midpoints between the winner and its
+neighbours while they lie more than `REFINE_STEP` apart, and a decade past an edge that holds the
+winner (at most `MAX_GRID_EXTENSIONS` times), each new ρ racing the winner below its count.
+
+λ stays the accuracy pick: ADMM converges to the same image for every ρ, so ρ only sets how fast it
+gets there, and the race measures exactly that. The error after a fixed count is flat over a decade
+or more of ρ, which is why ρ is not picked on it.
+"""
+function race_rho(errors, ρs, ladder, target)
+    probes = Dict{Tuple{Float64, Int}, Float64}()
+    axis = sort!(unique(Float64.(ρs)))
+    r = fastest_rho!(probes, errors, axis, ladder, target)
+    r === nothing && return nothing
+    ρ, it = r
+    extended = 0
+    while true
+        i = searchsortedfirst(axis, ρ)
+        new = Float64[]
+        for j in (i - 1, i + 1)
+            checkbounds(Bool, axis, j) || continue
+            n = axis[j]
+            max(ρ, n) / min(ρ, n) > REFINE_STEP && push!(new, sqrt(ρ * n))
+        end
+        if extended < MAX_GRID_EXTENSIONS && (ρ == first(axis) || ρ == last(axis))
+            push!(new, ρ == first(axis) ? ρ / 10 : ρ * 10)
+            extended += 1
+        end
+        filter!(n -> !(n in axis), new)
+        isempty(new) && break
+        append!(axis, new)
+        sort!(axis)
+        ρ, it = something(fastest_rho!(probes, errors, [ρ; new], [it], target))
+    end
+    return (ρ, it, probes)
+end
+
+"""
+    write_rho_race!(c, method, key, entry)
+
+Store `entry` (from [`race_rho`](@ref)) as toolkit `key`'s speed-picked ρ for `method` in the case's
+file, and make it the ρ the sections load, under the file's lock.
+"""
+function write_rho_race!(c::BenchCase, method::Symbol, key, entry)
+    path = joinpath(LAMBDA_DIR, "$(c.id).json")
+    return with_lock(path * ".lock") do
+        file = JSON.parsefile(path)
+        m = String(method)
+        get!(get!(file, "rho_race", Dict{String, Any}()), m, Dict{String, Any}())[key] = entry
+        get!(file["rho"], m, Dict{String, Any}())[key] = entry["rho"]
+        tmp = string(path, ".", getpid(), ".tmp")
+        open(io -> JSON.print(io, _json_finite(file), 4), tmp, "w")
+        mv(tmp, path; force = true)
+        @info "raced ρ" c.id method key entry["rho"] entry["iterations"]
+    end
+end
+
+"""
+    rho_race!(c, method)
+
+Pick the ρ of every ADMM row of `method` on `c` that this run [`calibrates`](@ref) by
+[`race_rho`](@ref), at the λ and race target stored in the case's file. A row whose stored entry was
+raced at the same λ and target is left as it is. The candidates are the toolkit's ρ grid
+([`rho_grid`](@ref)) and the ρ of its best accuracy.
+"""
+function rho_race!(c::BenchCase, method::Symbol)
+    path = joinpath(LAMBDA_DIR, "$(c.id).json")
+    isfile(path) || return nothing
+    file = JSON.parsefile(path)
+    target = load_race_target(c, method, NaN)
+    own = get(get(file, "race_target", Dict()), String(method), nothing)
+    isfinite(target) || return nothing
+    for tk in (:ristretto, COMPETITORS...)
+        (tk === :ristretto || supports(tk, c, method)) && calibrates(tk) && uses_admm(tk, c, method) || continue
+        key = tk === :ristretto ? "Ristretto" : toolkit_key(tk)
+        λ = get(get(file["lambda"], String(method), Dict()), key, nothing)
+        λ isa Real && isfinite(λ) || continue
+        sweep = get(get(file["sweeps"], String(method), Dict()), key, nothing)
+        sweep === nothing && continue
+        old = get(get(get(file, "rho_race", Dict()), String(method), Dict()), key, nothing)
+        lad = race_ladder(c, method, tk)
+        if old !== nothing && isequal(old["lambda"], λ) && isequal(old["target"], target) && old["ladder"] == lad
+            continue
+        end
+        ρ_acc = best_rho(_curve_from_json(sweep))
+        cands = [Float64(ρ) for ρ in rho_grid(c, method, tk) if ρ !== nothing]
+        ρ_acc === nothing || push!(cands, Float64(ρ_acc))
+        r = race_rho((ρs, it) -> race_errors(c, method, tk, λ, ρs, it), cands, lad, target)
+        if r === nothing
+            @warn "$key $(c.id) $method: no ρ reaches the race target $target on the ladder; the row keeps its accuracy ρ" lad
+            continue
+        end
+        ρ, it, probes = r
+        entry = Dict{String, Any}(
+            "rho" => ρ, "iterations" => it, "lambda" => λ, "target" => target, "own_target" => own,
+            "ladder" => lad, "accuracy_rho" => ρ_acc,
+            "probes" => sort!([[p, i, e] for ((p, i), e) in probes]),
+        )
+        write_rho_race!(c, method, key, entry)
+        release_device_memory()
+    end
+    return nothing
+end
+
 mkpath(LAMBDA_DIR)
 for c in section_cases(c -> !isempty(regularized_methods(c)))
     fresh = Dict{String, Any}()
@@ -447,4 +635,8 @@ for c in section_cases(c -> !isempty(regularized_methods(c)))
         fresh[String(method)] = curves
     end
     isempty(fresh) || write_calibration!(c, fresh)
+    LAMBDA_SHARD === nothing && RHO_RACE || continue
+    for method in keys(fresh)
+        rho_race!(c, Symbol(method))
+    end
 end

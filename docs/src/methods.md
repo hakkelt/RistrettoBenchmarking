@@ -21,15 +21,22 @@ using Markdown; Markdown.parse(Main.Figures.cases_markdown())
     The toolboxes scale data and penalties differently, so one λ does not mean the same to all of them.
     `calibrate_lambda.jl` sweeps λ for every case, method and toolbox (30 iterations per solve) and, for
     ADMM, the penalty ρ. Ristretto's best error sets the operating point; every other toolbox gets the λ
-    whose error is closest to it. The values are in
+    whose error is closest to it, on the ρ where it reaches its best error. ADMM converges to the same
+    image for every ρ, so ρ only sets the speed, and the error after 30 iterations is often flat over a
+    decade or more of ρ. Each toolbox's ADMM rows therefore run with the ρ that reaches the accuracy
+    race's target at that λ in the fewest iterations, raced the same way as the race below: its ρ grid
+    (five decades) and its best-accuracy ρ, then geometric midpoints around the winner down to a factor
+    of 1.6, and a decade further where the winner lies on an edge. The values are in
     [`benchmark/comparison/results/lambda/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/comparison/results/lambda).
 
 !!! details "Time to accuracy and fixed budget"
     An iteration does different work in different solvers (BART's ADMM `-i N` is a budget of about N
     normal-operator applications; a PDHG iteration applies the operator once, an ADMM iteration runs an
-    inner CG). The **accuracy race** therefore climbs a ladder of iteration counts per toolbox (3 to 50;
-    5 to 40 for 3D and cine; 10 to 300 and 20 to 400 for PDHG and BART's ADMM) and reports the time of the
-    first count that reaches the target: 1.10 × the worst toolbox's best calibrated error (1.01 × on the
+    inner CG). The **accuracy race** therefore finds, per toolbox, the smallest iteration count that
+    reaches the target and reports its time. It climbs a ladder of counts (3, 5, 8, 12, 20, 30, 50; 5, 10,
+    20, 40 for 3D and cine; 10 to 300 and 20 to 400 for PDHG and BART's ADMM) to the first rung that
+    reaches the target, then bisects the counts between that rung and the one below it, so the count is
+    exact to one iteration. The target is 1.10 × the worst toolbox's best calibrated error (1.01 × on the
     radial breast case, where the noise floor is close). The ADMM and PDHG rows of one TV share the larger
     of their two targets. The single-coil knee is left out of the race: its zero-filled image is already
     within 3% of the best regularized error.

@@ -256,25 +256,29 @@ function sweep(job, c::BenchCase)
     return nothing
 end
 
-# The ladder walk of `run_accuracy_race.jl`'s `race`: the first iteration count whose NRMSE reaches
-# the target, or no row when none does.
+# The ladder walk of `run_accuracy_race.jl`'s `race` (`first_reaching`): the smallest iteration count
+# whose NRMSE reaches the target, or no row when none does.
 function race_row(job, c::BenchCase)
-    for it in job.ladder
+    function probe(it)
         t_ms, x = try
             run_job(c, job, it)
         catch e
             @warn "$FW $(c.id) $(job.method) failed" it exception = (e, catch_backtrace())
-            continue
+            return nothing
         end
         err = case_error(c, job, x)
         @info @sprintf("%-40s it=%4d  %9.1f ms  NRMSE=%.5f%s", "$FW $(c.id) $(job.method)", it, t_ms, err, err <= job.target ? "  <= target" : "")
-        err <= job.target || continue
-        save_image(c, job.method, FW, x)
-        label = @sprintf("%s (NRMSE≤%.4g, %d it)", job.label, job.target, it)
-        return BenchResult(job.section, label, FW, NUM_THREADS, t_ms, err, 0.0, c.id, c.source)
+        return (err <= job.target, (t_ms, x, err))
     end
-    @warn "$FW $(c.id) $(job.method) never reached target" job.target
-    return nothing
+    r = first_reaching(probe, job.ladder)
+    if r === nothing
+        @warn "$FW $(c.id) $(job.method) never reached target" job.target
+        return nothing
+    end
+    it, (t_ms, x, err) = r
+    save_image(c, job.method, FW, x)
+    label = @sprintf("%s (NRMSE≤%.4g, %d it)", job.label, job.target, it)
+    return BenchResult(job.section, label, FW, NUM_THREADS, t_ms, err, 0.0, c.id, c.source)
 end
 
 for job in JOBS.jobs

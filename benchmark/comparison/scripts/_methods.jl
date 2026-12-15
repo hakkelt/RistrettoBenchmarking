@@ -240,3 +240,23 @@ function run_method_rows!(
     flush_results!(lowercase(replace(section, r"[^A-Za-z0-9]+" => "_")))
     return xm
 end
+
+# ---------------------------------------------------------------- accuracy race
+
+# Iteration ladders, walked to the first rung that reaches the target before the counts below it are
+# bisected (`race` in `run_accuracy_race.jl`), so a row's count is exact to one iteration whatever the rungs. BART's ADMM ladder
+# is in `-i` budget units, hence much larger numbers; the heavy cases (3D, cine) climb a shorter
+# ladder, since each rung is a full solve.
+const LADDER = [3, 5, 8, 12, 20, 30, 50]
+const LADDER_HEAVY = [5, 10, 20, 40]
+const LADDER_BART_ADMM = [10, 20, 40, 80, 150, 300]
+const LADDER_BART_ADMM_HEAVY = [20, 50, 100, 200, 400]
+
+# A PDHG iteration applies the operator about once, where an ADMM iteration applies it once per
+# inner CG step (see `PDHG_ITERATIONS`), so a PDHG row climbs the longer ladder of normal-operator
+# budgets that BART's rows already use. Every toolkit gets it: on the 50-iteration ladder no PDHG
+# row but MRpro's reached the target, while BART's reached it on this one.
+ladder(c::BenchCase) = c.heavy ? LADDER_HEAVY : LADDER
+long_ladder(c::BenchCase) = c.heavy ? LADDER_BART_ADMM_HEAVY : LADDER_BART_ADMM
+ladder(c::BenchCase, method::Symbol) = haskey(PDHG_METHODS, method) ? long_ladder(c) : ladder(c)
+bart_admm(m::Symbol) = m !== :wavelet

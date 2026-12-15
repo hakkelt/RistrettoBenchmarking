@@ -38,50 +38,38 @@ include(joinpath(@__DIR__, "_setup.jl"))
 include(joinpath(@__DIR__, "_toolkits.jl"))
 include(joinpath(@__DIR__, "_methods.jl"))
 
-# Iteration ladders. BART's ADMM ladder is in `-i` budget units, hence much larger numbers; the
-# heavy cases (3D, cine) climb a shorter ladder, since each rung is a full solve.
-const LADDER = [3, 5, 8, 12, 20, 30, 50]
-const LADDER_HEAVY = [5, 10, 20, 40]
-const LADDER_BART_ADMM = [10, 20, 40, 80, 150, 300]
-const LADDER_BART_ADMM_HEAVY = [20, 50, 100, 200, 400]
-
-# A PDHG iteration applies the operator about once, where an ADMM iteration applies it once per
-# inner CG step (see `PDHG_ITERATIONS`), so a PDHG row climbs the longer ladder of normal-operator
-# budgets that BART's rows already use. Every toolkit gets it: on the 50-iteration ladder no PDHG
-# row but MRpro's reached the target, while BART's reached it on this one.
-ladder(c::BenchCase) = c.heavy ? LADDER_HEAVY : LADDER
-long_ladder(c::BenchCase) = c.heavy ? LADDER_BART_ADMM_HEAVY : LADDER_BART_ADMM
-ladder(c::BenchCase, method::Symbol) = haskey(PDHG_METHODS, method) ? long_ladder(c) : ladder(c)
-bart_admm(m::Symbol) = m !== :wavelet
-
 """
     race(label, c, method, ladder, target, run; framework) -> (iterations, time_ms, nrmse) or nothing
 
-Walk `ladder`, stopping at the first entry whose `method` reconstruction of case `c` reaches `target`.
-`run(it)` must return `(time_ms, image)`. The image that reaches the target goes to `save_image` under
-`framework`. Returns `nothing` when the target is never reached, which
-is itself a result worth reporting — it means the toolkit cannot get there at this λ.
+The smallest iteration count whose `method` reconstruction of case `c` reaches `target`: `ladder` is
+walked to the first rung that reaches it, then the counts below that rung are bisected
+([`first_reaching`](@ref)). `run(it)` must return `(time_ms, image)`. The image that reaches the
+target goes to `save_image` under `framework`. Returns `nothing` when the target is never reached,
+which is itself a result worth reporting — it means the toolkit cannot get there at this λ.
 """
 function race(label, c::BenchCase, method::Symbol, ladder, target, run; framework)
-    for it in ladder
+    function probe(it)
         t_ms, x = try
             run(it)
         catch e
             @warn "$label failed" it exception = (e, catch_backtrace())
-            continue
+            return nothing
         end
         err = case_error(c, method, x)
         @info @sprintf(
             "%-40s it=%4d  %9.1f ms  NRMSE=%.5f%s", label, it, t_ms, err,
             err <= target ? "  <= target" : ""
         )
-        if err <= target
-            save_image(c, method, framework, x)
-            return (it, t_ms, err)
-        end
+        return (err <= target, (t_ms, x, err))
     end
-    @warn "$label never reached target" target
-    return nothing
+    r = first_reaching(probe, ladder)
+    if r === nothing
+        @warn "$label never reached target" target
+        return nothing
+    end
+    it, (t_ms, x, err) = r
+    save_image(c, method, framework, x)
+    return (it, t_ms, err)
 end
 
 function addrow!(c::BenchCase, method::Symbol, target, fw, r)
