@@ -42,3 +42,10 @@ With the workload, `using Ristretto` takes 0.3-0.6 s longer and the first solve 
 ```@eval
 using Markdown; Markdown.parse(Main.Figures.footprint_markdown())
 ```
+
+A fresh `using Ristretto` (Julia 1.13.4, Ristretto 92fe12f9) loads neither SparseArrays nor
+SuiteSparse, FFTW or MKL. Its only binary dependencies are those of Julia itself: OpenBLAS through
+libblastrampoline, OpenLibm, OpenSpecFun and the compiler support libraries (libgfortran, libgomp,
+libquadmath). The check is `benchmark/startup/loaded_libraries.jl`, which compares `Libdl.dllist()`
+and `Base.loaded_modules` before and after `using Ristretto`. Its output is
+[`benchmark/startup/loaded_libraries.json`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/benchmark/startup/loaded_libraries.json).
