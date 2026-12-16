@@ -26,7 +26,10 @@ using Markdown; Markdown.parse(Main.Figures.cases_markdown())
     decade or more of ρ. Each toolbox's ADMM rows therefore run with the ρ that reaches the accuracy
     race's target at that λ in the fewest iterations, raced the same way as the race below: its ρ grid
     (five decades) and its best-accuracy ρ, then geometric midpoints around the winner down to a factor
-    of 1.6, and a decade further where the winner lies on an edge. The values are in
+    of 1.6, and a decade further where the winner lies on an edge. Among the ρ that reach the target at
+    the same count, the one with the lowest error at that count wins. Where every ρ reaches the target
+    in one iteration (the real single-coil 2D, 3D and multislice cases), that winner can lie a decade or more
+    from the best-accuracy ρ. The values are in
     [`benchmark/comparison/results/lambda/`](https://github.com/hakkelt/RistrettoBenchmarking/tree/master/benchmark/comparison/results/lambda).
 
 !!! details "Time to accuracy and fixed budget"

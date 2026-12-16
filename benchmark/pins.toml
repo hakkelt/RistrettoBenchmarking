@@ -121,6 +121,20 @@ from = "20261207-234514"
 cases = ["torso_cine_8ch_radial"]
 methods = ["wavelet"]
 
+# ADMM rows of every case: Ristretto's ADMM starts z at the z-update of B x0, so its curves were
+# remeasured; every toolbox's ρ is the fastest to the race target, and the race targets of these
+# methods moved with Ristretto's picks.
+[[harness.recalibration]]
+from = "20261216-112547"
+cases = [
+    "shepp_logan_2d_1ch_cartesian", "shepp_logan_2d_8ch_cartesian", "shepp_logan_2d_8ch_radial",
+    "shepp_logan_3d_8ch_cartesian", "shepp_logan_multislice_8ch_cartesian", "torso_cine_8ch_cartesian",
+    "torso_cine_8ch_radial", "real_2d_1ch_cartesian", "real_2d_multichannel_cartesian",
+    "real_2d_multichannel_radial", "real_multislice_multichannel_cartesian",
+    "real_3d_multichannel_cartesian", "real_cine_multichannel_cartesian",
+]
+methods = ["tv", "atv", "tgv", "lowrank", "llr", "ttv"]
+
 # Cases whose data (k-space, maps, reference, mask) were rebuilt: their rows, every section, count
 # from the run timestamp `from` on.
 
