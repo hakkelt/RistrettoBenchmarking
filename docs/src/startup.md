@@ -35,7 +35,7 @@ depot of its own).
 
 Data: [`results/first_solve.csv`](https://github.com/hakkelt/RistrettoBenchmarking/blob/master/results/first_solve.csv).
 
-With the workload, `using Ristretto` takes 1.1-1.5 s longer and the first solve is 5-16 s shorter.
+With the workload, `using Ristretto` takes 0.3-0.6 s longer and the first solve is 5-16 s shorter.
 
 ## Footprint
 

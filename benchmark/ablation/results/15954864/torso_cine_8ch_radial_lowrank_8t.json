@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "benchmarking": {
+      "commit": "041c518ec67af5a8034906f35f589536c53e6110",
+      "branch": "master",
+      "dirty": false
+    },
+    "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+    "case": "torso_cine_8ch_radial",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "date": "2026-12-16T16:24:08.170",
+    "deps_trees": {
+      "AbstractOperators": "b4896f394f1e75d8fa89717519c8d921650ef0e6",
+      "NFFT": "7669c2bb289f7bdd01f230fb2b76749c4197723f",
+      "OperatorCore": "aab1d9d0004044e6336b210310d72ffc2816ccd9",
+      "ProximalAlgorithms": "d585ff50e8d1d0415cf86e8a128e6e90c3483758",
+      "ProximalOperators": "c345c733e841e35a6a5a1e9bde685305f082f73e",
+      "StructuredOptimization": "ab396bfce61df807f957fb1f57a8d23d8524cd0b"
+    },
+    "host": "x1000c2s5b0n1",
+    "image_n": 128,
+    "julia": "1.13.4",
+    "lambda": 42.1452220179225,
+    "maxit": 20,
+    "method": "lowrank",
+    "node_class": "AMD EPYC 7763 64-Core Processor / cpu",
+    "numactl": "policy: bind\npreferred node: 0\nphyscpubind: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 \ncpubind: 0 \nnodebind: 0 \nmembind: 0 \npreferred: 0 \n",
+    "reltol": 0.0,
+    "rho": 2.0000000000000003e-6,
+    "ristretto": {
+      "commit": "92fe12f9dea1a9dc979d1c99f2852c7cd3756685",
+      "branch": "HEAD",
+      "dirty": false
+    },
+    "slurm_job": "15954864",
+    "tasks": 1,
+    "threads": 8
+  },
+  "rows": [
+    {
+      "nrmse_gt": 0.14667132,
+      "nrmse_vs_default": 0.0,
+      "status": "ok",
+      "time_median_s": 4.27240262,
+      "time_min_s": 4.27240262,
+      "variant": "default"
+    },
+    {
+      "note": "the default already runs this case as one task",
+      "nrmse_gt": 0.14662074,
+      "nrmse_vs_default": 0.000103220176,
+      "status": "ok",
+      "time_median_s": 4.229395414,
+      "time_min_s": 4.229395414,
+      "variant": "no_task_splitting"
+    },
+    {
+      "nrmse_gt": 0.14662074,
+      "nrmse_vs_default": 0.000103220176,
+      "status": "ok",
+      "time_median_s": 4.234405045,
+      "time_min_s": 4.234405045,
+      "variant": "no_fusion"
+    },
+    {
+      "note": "one task: threaded = false, so nothing threads",
+      "nrmse_gt": 0.14666165,
+      "nrmse_vs_default": 0.0003558978,
+      "status": "ok",
+      "time_median_s": 17.27983243,
+      "time_min_s": 17.27983243,
+      "variant": "no_inner_threading"
+    },
+    {
+      "note": "the case is non-Cartesian",
+      "status": "not_applicable",
+      "variant": "fftshift"
+    },
+    {
+      "nrmse_gt": 0.14661928,
+      "nrmse_vs_default": 0.0013002828,
+      "status": "ok",
+      "time_median_s": 6.768508082,
+      "time_min_s": 6.768508082,
+      "variant": "no_toeplitz"
+    },
+    {
+      "nrmse_gt": 0.14661852,
+      "nrmse_vs_default": 0.0013661685,
+      "status": "ok",
+      "time_median_s": 4.237925795,
+      "time_min_s": 4.237925795,
+      "variant": "nfft_library_reltol"
+    },
+    {
+      "dft_plan": "cFFTWPlan",
+      "nrmse_gt": 0.14663124,
+      "nrmse_vs_default": 8.560967e-5,
+      "status": "ok",
+      "time_median_s": 5.070199871,
+      "time_min_s": 5.070199871,
+      "variant": "fftw"
+    }
+  ]
+}

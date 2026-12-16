@@ -1,0 +1,18 @@
+{
+  "case": "shepp_logan_2d_8ch_radial",
+  "date": "2026-12-16T16:37:30.568",
+  "depot": [
+    "/scratch/c_mrrecon/julia_depot"
+  ],
+  "first_solve_s": 6.837837598,
+  "host": "x1000c2s5b0n1",
+  "load_s": 3.453126278,
+  "method": "tv",
+  "nrmse_gt": 0.18907261,
+  "precompile_workload": true,
+  "process_s": 22.56468105316162,
+  "project": "/project/c_mrrecon/RistrettoBenchmarking/benchmark/comparison/Project.toml",
+  "second_solve_s": 0.226260145,
+  "slurm_job": "15954864",
+  "threads": 8
+}

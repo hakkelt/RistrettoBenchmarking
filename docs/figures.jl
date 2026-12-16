@@ -414,23 +414,30 @@ const ABL_CASE_LABELS = Dict("shepp_logan_multislice_8ch_cartesian" => "multi-sl
     "real_cine_multichannel_cartesian" => "cardiac cine, low rank")
 
 # Each optimization as the variant that switches it off, with the cases it can change: task splitting
-# only where the default splits the case into tasks, threading inside a task only above 1 thread.
+# only where the default splits the case into tasks, threading inside a task only above 1 thread. The
+# centering applies only to Cartesian cases and the Toeplitz operator and NFFT tolerance only to
+# non-Cartesian ones; ablation.jl records the others as "not_applicable".
 const ABL_OPTS = [
     ("no_inner_threading", "threading inside a task", r -> r.threads > 1),
     ("no_task_splitting", "task splitting", r -> r.tasks > 1),
     ("no_fusion", "operator fusion", r -> true),
     ("fftw", "FFTL instead of FFTW", r -> true),
+    ("fftshift", "centering next to the DFT", r -> true),
+    ("no_toeplitz", "Toeplitz normal operator", r -> true),
+    ("nfft_library_reltol", "Ristretto's NFFT tolerance", r -> true),
 ]
 const GAIN = cgrad([colorant"#d9622b", colorant"#f4f4f4", colorant"#1f8a5b"])
 
 "The ablation rows as the speed-up each optimization gives: time with it switched off ÷ default time."
 function ablation_gains()
-    df = filter(r -> r.status == "ok", study("ablation"))
+    df = filter(r -> r.status in ("ok", "not_applicable"), study("ablation"))
     base = Dict((r.case_id, r.reltol, r.threads) => r.time_ms for r in eachrow(df) if r.variant == "default")
     out = DataFrame(case_id = String[], reltol = Float64[], threads = Int[], opt = String[], gain = Float64[], applies = Bool[])
     for r in eachrow(df), (v, name, applies) in ABL_OPTS
         r.variant == v || continue
-        push!(out, (r.case_id, r.reltol, r.threads, name, r.time_ms / base[(r.case_id, r.reltol, r.threads)], applies(r)))
+        ok = r.status == "ok"
+        gain = ok ? r.time_ms / base[(r.case_id, r.reltol, r.threads)] : NaN
+        push!(out, (r.case_id, r.reltol, r.threads, name, gain, ok && applies(r)))
     end
     return out
 end
