@@ -1,45 +1,45 @@
 threads,placement,kernel,value,unit,job
-1,one domain,axpy_ms_blas1,10.275884000000001,ms,15697553
-4,one domain,axpy_ms_blas1,10.374815,ms,15697553
-16,one domain,axpy_ms_blas1,10.287787,ms,15697553
-16,spread over 4 domains,axpy_ms_blas1,10.784027,ms,15697553
-1,one domain,axpy_ms_blasN,10.276234,ms,15697553
-4,one domain,axpy_ms_blasN,8.572951,ms,15697553
-16,one domain,axpy_ms_blasN,8.856138,ms,15697553
-16,spread over 4 domains,axpy_ms_blasN,1.0097319999999999,ms,15697553
-1,one domain,copy_GBps,14.209862427633368,GB/s,15697553
-4,one domain,copy_GBps,27.84810471164212,GB/s,15697553
-16,one domain,copy_GBps,31.895177109511838,GB/s,15697553
-16,spread over 4 domains,copy_GBps,33.24184645211831,GB/s,15697553
-1,one domain,dot_ms_blas1,6.734665,ms,15697553
-4,one domain,dot_ms_blas1,6.722892,ms,15697553
-16,one domain,dot_ms_blas1,6.573493,ms,15697553
-16,spread over 4 domains,dot_ms_blas1,10.438737999999999,ms,15697553
-1,one domain,dot_ms_blasN,6.71638,ms,15697553
-4,one domain,dot_ms_blasN,7.70425,ms,15697553
-16,one domain,dot_ms_blasN,7.8567849999999995,ms,15697553
-16,spread over 4 domains,dot_ms_blasN,12.117925999999999,ms,15697553
-1,one domain,fft_batched_ms,59.738486,ms,15697553
-4,one domain,fft_batched_ms,19.054702,ms,15697553
-16,one domain,fft_batched_ms,12.781640000000001,ms,15697553
-16,spread over 4 domains,fft_batched_ms,7.698819,ms,15697553
-1,one domain,fft_percoil_serial_ms,60.042303999999994,ms,15697553
-4,one domain,fft_percoil_serial_ms,60.388082000000004,ms,15697553
-16,one domain,fft_percoil_serial_ms,60.545496,ms,15697553
-16,spread over 4 domains,fft_percoil_serial_ms,60.511651,ms,15697553
-1,one domain,fft_percoil_tasks_ms,59.932211,ms,15697553
-4,one domain,fft_percoil_tasks_ms,19.179423,ms,15697553
-16,one domain,fft_percoil_tasks_ms,14.318142,ms,15697553
-16,spread over 4 domains,fft_percoil_tasks_ms,10.440923,ms,15697553
-1,one domain,fftl_batched_ms,39.484564,ms,15697553
-4,one domain,fftl_batched_ms,16.008962,ms,15697553
-16,one domain,fftl_batched_ms,15.021913,ms,15697553
-16,spread over 4 domains,fftl_batched_ms,12.964584,ms,15697553
-1,one domain,fftl_percoil_serial_ms,38.077182,ms,15697553
-4,one domain,fftl_percoil_serial_ms,41.966885000000005,ms,15697553
-16,one domain,fftl_percoil_serial_ms,39.247184999999995,ms,15697553
-16,spread over 4 domains,fftl_percoil_serial_ms,39.923062,ms,15697553
-1,one domain,fftl_percoil_tasks_ms,37.99381,ms,15697553
-4,one domain,fftl_percoil_tasks_ms,15.219014,ms,15697553
-16,one domain,fftl_percoil_tasks_ms,13.754420999999999,ms,15697553
-16,spread over 4 domains,fftl_percoil_tasks_ms,8.226651,ms,15697553
+1,one domain,axpy_ms_blas1,10.319472,ms,15972111
+4,one domain,axpy_ms_blas1,10.317528,ms,15972111
+16,one domain,axpy_ms_blas1,10.381922,ms,15972111
+16,spread over 4 domains,axpy_ms_blas1,10.82672,ms,15972111
+1,one domain,axpy_ms_blasN,10.360381,ms,15972111
+4,one domain,axpy_ms_blasN,8.584087,ms,15972111
+16,one domain,axpy_ms_blasN,8.799702,ms,15972111
+16,spread over 4 domains,axpy_ms_blasN,0.969068,ms,15972111
+1,one domain,copy_GBps,14.21922233669786,GB/s,15972111
+4,one domain,copy_GBps,27.364566954819768,GB/s,15972111
+16,one domain,copy_GBps,31.724705636808846,GB/s,15972111
+16,spread over 4 domains,copy_GBps,33.462351972958416,GB/s,15972111
+1,one domain,dot_ms_blas1,6.837159,ms,15972111
+4,one domain,dot_ms_blas1,6.643315,ms,15972111
+16,one domain,dot_ms_blas1,6.846076,ms,15972111
+16,spread over 4 domains,dot_ms_blas1,10.12629,ms,15972111
+1,one domain,dot_ms_blasN,6.846668,ms,15972111
+4,one domain,dot_ms_blasN,7.769807,ms,15972111
+16,one domain,dot_ms_blasN,8.147896,ms,15972111
+16,spread over 4 domains,dot_ms_blasN,11.607254,ms,15972111
+1,one domain,fft_batched_ms,60.426459,ms,15972111
+4,one domain,fft_batched_ms,16.555653,ms,15972111
+16,one domain,fft_batched_ms,12.611089000000002,ms,15972111
+16,spread over 4 domains,fft_batched_ms,8.365245,ms,15972111
+1,one domain,fft_percoil_serial_ms,58.882763,ms,15972111
+4,one domain,fft_percoil_serial_ms,58.940575,ms,15972111
+16,one domain,fft_percoil_serial_ms,59.417194,ms,15972111
+16,spread over 4 domains,fft_percoil_serial_ms,62.265474000000005,ms,15972111
+1,one domain,fft_percoil_tasks_ms,59.410540999999995,ms,15972111
+4,one domain,fft_percoil_tasks_ms,18.745563999999998,ms,15972111
+16,one domain,fft_percoil_tasks_ms,13.588102,ms,15972111
+16,spread over 4 domains,fft_percoil_tasks_ms,10.337797,ms,15972111
+1,one domain,fftl_batched_ms,39.895924,ms,15972111
+4,one domain,fftl_batched_ms,16.709950000000003,ms,15972111
+16,one domain,fftl_batched_ms,14.725586,ms,15972111
+16,spread over 4 domains,fftl_batched_ms,13.626757,ms,15972111
+1,one domain,fftl_percoil_serial_ms,38.409648999999995,ms,15972111
+4,one domain,fftl_percoil_serial_ms,40.908376000000004,ms,15972111
+16,one domain,fftl_percoil_serial_ms,38.523419000000004,ms,15972111
+16,spread over 4 domains,fftl_percoil_serial_ms,38.828005,ms,15972111
+1,one domain,fftl_percoil_tasks_ms,38.320908,ms,15972111
+4,one domain,fftl_percoil_tasks_ms,15.429131,ms,15972111
+16,one domain,fftl_percoil_tasks_ms,13.652948,ms,15972111
+16,spread over 4 domains,fftl_percoil_tasks_ms,9.315927,ms,15972111

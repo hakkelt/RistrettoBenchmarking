@@ -1,0 +1,324 @@
+{
+  "case": "shepp_logan_3d_8ch_cartesian",
+  "lambda": 0.02064637675342435,
+  "method": "tv",
+  "nrmse": 0.011886016,
+  "profile": {
+    "compute_threads": 5,
+    "delay_s": 0.005,
+    "other_top": {
+      "< @ int.jl": 1378,
+      "+ @ int.jl": 279,
+      "unsafe_store! @ pointer.jl": 71,
+      "== @ Base_compiler.jl": 40,
+      "_atomic_load @ atomics.jl": 30,
+      "ThreadTask @ threadtasks.jl": 23,
+      "macro expansion @ simdloop.jl": 2,
+      "jl_method_compiled_callptr @ gf.c": 2,
+      "xor @ int.jl": 2,
+      "_setindex! @ array.jl": 2,
+      "randn! @ normal.jl": 1,
+      "getindex @ essentials.jl": 1,
+      "jl_lookup_generic_ @ gf.c": 1,
+      "copyto_unaliased! @ abstractarray.jl": 1,
+      " @ ": 1,
+      "__memmove_avx_unaligned_erms @ libc.so.6": 1,
+      "unsafe_load @ pointer.jl": 1,
+      "_jl_mutex_wait @ threading.c": 1
+    },
+    "per_thread": {
+      "1": {
+        "alloc": 44,
+        "blas": 223,
+        "fft": 1309,
+        "finite_diff": 132,
+        "gc": 59,
+        "idle": 534,
+        "operators_other": 3,
+        "other": 9,
+        "pointwise": 114,
+        "prox": 16,
+        "solver_vec": 323
+      },
+      "2": {
+        "fft": 1218,
+        "finite_diff": 70,
+        "idle": 328,
+        "operators_other": 82,
+        "other": 606,
+        "pointwise": 448,
+        "prox": 14
+      },
+      "3": {
+        "alloc": 1,
+        "fft": 812,
+        "finite_diff": 51,
+        "idle": 742,
+        "operators_other": 71,
+        "other": 620,
+        "pointwise": 454,
+        "prox": 15
+      },
+      "4": {
+        "fft": 1209,
+        "finite_diff": 71,
+        "idle": 361,
+        "operators_other": 81,
+        "other": 600,
+        "pointwise": 430,
+        "prox": 14
+      },
+      "5": {
+        "fft": 693,
+        "idle": 1560,
+        "operators_other": 82,
+        "other": 2,
+        "pointwise": 429
+      },
+      "6": {
+        "gc": 52,
+        "idle": 2714
+      },
+      "7": {
+        "gc": 53,
+        "idle": 2713
+      },
+      "8": {
+        "gc": 50,
+        "idle": 2716
+      }
+    },
+    "samples": 13830,
+    "share": {
+      "alloc": 0.0032537960954446853,
+      "blas": 0.016124367317425885,
+      "fft": 0.3789587852494577,
+      "finite_diff": 0.023427331887201735,
+      "gc": 0.004266088214027477,
+      "idle": 0.25488069414316705,
+      "operators_other": 0.023065798987707883,
+      "other": 0.13282718727404194,
+      "pointwise": 0.13557483731019523,
+      "prox": 0.004266088214027477,
+      "solver_vec": 0.023355025307302966
+    },
+    "thread_seconds": {
+      "alloc": 0.3009403412960954,
+      "blas": 1.4913265802006506,
+      "fft": 35.04951841628525,
+      "finite_diff": 2.166770457331887,
+      "gc": 0.3945662252548807,
+      "idle": 23.573660068194147,
+      "operators_other": 2.1333326416323213,
+      "other": 12.285053488020608,
+      "pointwise": 12.539180887337311,
+      "prox": 0.3945662252548807,
+      "solver_vec": 2.1600828941919743
+    },
+    "wall_s": 18.497799645,
+    "where": {
+      "main:alloc": {
+        "_variation_adjoint! @ deps/AbstractOperators/src/linearoperators/Variation.jl:287": 41,
+        "_grants_level1 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:351": 3
+      },
+      "main:blas": {
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:372": 43,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:379": 42,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:382": 42,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:376": 31,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:522": 24,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:521": 16,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:531": 14,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/admm.jl:504": 4,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/admm.jl:490": 3,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:530": 2,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/cg.jl:279": 1,
+        "#_warm_start_scale_proxy##2 @ src/reconstruction/solve_core.jl:425": 1
+      },
+      "main:fft": {
+        "_pw_core! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:422": 667,
+        "mul! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:271": 638,
+        "_pw_core! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:419": 4
+      },
+      "main:finite_diff": {
+        "mul! @ deps/AbstractOperators/src/linearoperators/Variation.jl:142": 33,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:163": 20,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:265": 18,
+        "_variation_adjoint_dim! @ deps/AbstractOperators/src/linearoperators/Variation.jl:313": 13,
+        "mul! @ deps/AbstractOperators/src/linearoperators/Variation.jl:149": 8,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:354": 7,
+        "_variation_adjoint_dim1! @ deps/AbstractOperators/src/linearoperators/Variation.jl:264": 6,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:274": 6,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:268": 4,
+        "_variation_adjoint_dim1! @ deps/AbstractOperators/src/linearoperators/Variation.jl:267": 4,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:344": 3,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:279": 3,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:158": 2,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:280": 2,
+        "_variation_adjoint_slab! @ deps/AbstractOperators/src/linearoperators/Variation.jl:353": 1
+      },
+      "main:operators_other": {
+        "get_normal_op @ deps/AbstractOperators/src/calculus/Compose.jl:252": 2,
+        "_alternate_sign_columns! @ deps/AbstractOperators/FFTWOperators/src/Shift.jl:526": 1
+      },
+      "main:other": {
+        "_fill_unit_noise! @ src/scaling.jl:463": 4,
+        "_zero_unmeasured! @ src/scaling.jl:438": 1,
+        "_grid_radius @ src/scaling.jl:412": 1,
+        "_adjoint_noise_gain @ src/scaling.jl:425": 1,
+        "#_build_model#821 @ src/reconstruction/build_model.jl:206": 1,
+        "_gather @ src/scaling.jl:360": 1
+      },
+      "main:pointwise": {
+        "#mul!##50 @ src/macros.jl:111": 57,
+        "_pw_kernel! @ deps/AbstractOperators/src/calculus/pointwise.jl:264": 55,
+        "_run_guarded @ src/scopes.jl:25": 1,
+        "_inv_scale @ src/reconstruction/solve_core.jl:186": 1
+      },
+      "main:prox": {
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:112": 5,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:109": 4,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:106": 3,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:0": 1,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:113": 1,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:111": 1,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:108": 1
+      },
+      "main:solver_vec": {
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:387": 99,
+        "mul! @ deps/ProximalAlgorithms/src/algorithms/admm.jl:305": 77,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:514": 30,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:528": 24,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:510": 22,
+        "#62 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:481": 20,
+        "#64 @ deps/ProximalAlgorithms/src/algorithms/admm.jl:515": 14,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/cg.jl:277": 7,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/admm.jl:485": 6,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/admm.jl:475": 6,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/cg.jl:271": 5,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/admm.jl:503": 5,
+        "_grants_level1 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:351": 3,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/admm.jl:501": 2,
+        "ADMMState @ deps/ProximalAlgorithms/src/algorithms/admm.jl:338": 1
+      },
+      "workers:alloc": {
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:229": 1
+      },
+      "workers:fft": {
+        "start_task": 3932
+      },
+      "workers:finite_diff": {
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:163": 56,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:265": 54,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:354": 41,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:344": 19,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:268": 14,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:340": 2,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:314": 1,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:158": 1,
+        "_variation_adjoint_slab! @ deps/AbstractOperators/src/linearoperators/Variation.jl:352": 1,
+        "_variation_adjoint_slab! @ deps/AbstractOperators/src/linearoperators/Variation.jl:343": 1,
+        "_variation_adjoint_slab! @ deps/AbstractOperators/src/linearoperators/Variation.jl:337": 1,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/Variation.jl:153": 1
+      },
+      "workers:operators_other": {
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:228": 299,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:155": 7,
+        "macro expansion @ deps/AbstractOperators/FFTWOperators/src/Shift.jl:570": 7,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:229": 2,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:156": 1
+      },
+      "workers:other": {
+        "start_task": 1828
+      },
+      "workers:pointwise": {
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:216": 654,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:229": 274,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:124": 255,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:232": 216,
+        "_pw_coef @ deps/AbstractOperators/src/calculus/pointwise.jl:81": 126,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:98": 117,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:90": 56,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:226": 30,
+        "_pw_segment! @ deps/AbstractOperators/src/calculus/pointwise.jl:215": 10,
+        "_pw_segment! @ deps/AbstractOperators/src/calculus/pointwise.jl:231": 9,
+        "_pw_items! @ deps/AbstractOperators/src/calculus/pointwise.jl:241": 5,
+        "_pw_segment! @ deps/AbstractOperators/src/calculus/pointwise.jl:218": 4,
+        "_pw_segment! @ deps/AbstractOperators/src/calculus/pointwise.jl:225": 3,
+        "_pw_segment! @ deps/AbstractOperators/src/calculus/pointwise.jl:234": 1,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:206": 1
+      },
+      "workers:prox": {
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:112": 12,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:109": 7,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:106": 6,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:111": 6,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:113": 5,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:107": 3,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:110": 2,
+        "macro expansion @ deps/ProximalOperators/src/functions/normL21.jl:0": 2
+      }
+    }
+  },
+  "provenance": {
+    "benchmarking": {
+      "commit": "8b95506a2adcc2b40cd20e94f133f36ef09dfe0e",
+      "branch": "master",
+      "dirty": false
+    },
+    "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+    "blas_threads": 4,
+    "cpus": [
+      0,
+      48,
+      64,
+      80
+    ],
+    "date": "2026-12-22T14:30:31.530",
+    "deps_subtree_split": {
+      "AbstractOperators": "c3f042584b6ea41080291f644b9ee33f7b2c3ecd",
+      "NFFT": "9cd5b9948df96b8f889c5cb2e111ac263f927daf",
+      "OperatorCore": "f78c108b7eb09f6ca3d5137e28fc95f59b034404",
+      "ProximalAlgorithms": "b74436cfc0608ffbc6013f37c9333ffdc6eedaf2",
+      "ProximalOperators": "90989b8004bcf8a1a5f226918968cf03b91b1ae3",
+      "StructuredOptimization": "feb3655c439170b4ed64554d9315d247b21560f2"
+    },
+    "env": {
+      "CMP_CG_ITERS": "",
+      "CMP_OUTER": "",
+      "JULIA_EXCLUSIVE": "",
+      "KMP_BLOCKTIME": "",
+      "MKL_DYNAMIC": "",
+      "OMP_WAIT_POLICY": "",
+      "OPENBLAS_THREAD_TIMEOUT": "",
+      "RISTRETTO_BENCH_PLACEMENT": "",
+      "RISTRETTO_BENCH_SNR_DB": "",
+      "TMPDIR": "/dev/shm"
+    },
+    "fftw_provider": "fftw",
+    "fftw_threads": 4,
+    "host": "x1000c5s2b0n1",
+    "julia": "1.13.4",
+    "node_class": "AMD EPYC 7763 64-Core Processor / cpu",
+    "numactl": "policy: interleave\npreferred node: 0 (interleave next)\ninterleavemask: 0 3 4 5 \ninterleavenode: 0\nphyscpubind: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 \ncpubind: 0 3 4 5 \nnodebind: 0 3 4 5 \nmembind: 0 1 2 3 4 5 6 7 \npreferred: 0 3 4 5",
+    "ristretto": {
+      "commit": "92fe12f9dea1a9dc979d1c99f2852c7cd3756685",
+      "branch": "HEAD",
+      "dirty": false
+    },
+    "slurm_job": "15972111",
+    "small": "",
+    "spread": "1"
+  },
+  "rho": 0.0010267625132285732,
+  "single_run": {
+    "bytes": 2536941424,
+    "compile_s": 0.002653605,
+    "gc_s": 0.241953061,
+    "time_s": 17.12657334
+  },
+  "threads": 4,
+  "time_median_s": 17.169884941,
+  "time_min_s": 17.169884941,
+  "variant": "default"
+}

@@ -1,0 +1,160 @@
+{
+  "case": "shepp_logan_3d_8ch_cartesian",
+  "lambda": 0.0,
+  "method": "cgsense",
+  "nrmse": 0.2935793,
+  "profile": {
+    "compute_threads": 1,
+    "delay_s": 0.005,
+    "other_top": {
+      "< @ int.jl": 2,
+      "_setindex! @ array.jl": 2,
+      "getindex @ essentials.jl": 1,
+      "__memmove_avx_unaligned_erms @ libc.so.6": 1,
+      "setproperty! @ Base_compiler.jl": 1
+    },
+    "per_thread": {
+      "1": {
+        "alloc": 1,
+        "blas": 7,
+        "fft": 190,
+        "gc": 26,
+        "operators_other": 7,
+        "other": 7,
+        "pointwise": 117,
+        "solver_vec": 5
+      }
+    },
+    "samples": 360,
+    "share": {
+      "alloc": 0.002777777777777778,
+      "blas": 0.019444444444444445,
+      "fft": 0.5277777777777778,
+      "gc": 0.07222222222222222,
+      "operators_other": 0.019444444444444445,
+      "other": 0.019444444444444445,
+      "pointwise": 0.325,
+      "solver_vec": 0.013888888888888888
+    },
+    "thread_seconds": {
+      "alloc": 0.005266481763888889,
+      "blas": 0.036865372347222224,
+      "fft": 1.0006315351388888,
+      "gc": 0.1369285258611111,
+      "operators_other": 0.036865372347222224,
+      "other": 0.036865372347222224,
+      "pointwise": 0.616178366375,
+      "solver_vec": 0.02633240881944444
+    },
+    "wall_s": 1.895933435,
+    "where": {
+      "main:alloc": {
+        "_grants_level1 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:351": 1
+      },
+      "main:blas": {
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:379": 3,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:376": 2,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:382": 1,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:372": 1
+      },
+      "main:fft": {
+        "_pw_core! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:422": 98,
+        "mul! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:271": 83,
+        "_pw_core! @ deps/AbstractOperators/FFTWOperators/src/DFT.jl:419": 9
+      },
+      "main:operators_other": {
+        "get_normal_op @ deps/AbstractOperators/src/calculus/Compose.jl:252": 3,
+        "macro expansion @ deps/AbstractOperators/FFTWOperators/src/Shift.jl:570": 3,
+        "_alternate_sign_columns! @ deps/AbstractOperators/FFTWOperators/src/Shift.jl:535": 1
+      },
+      "main:other": {
+        "_fill_unit_noise! @ src/scaling.jl:463": 4,
+        "_fill_unit_noise! @ src/scaling.jl:464": 1,
+        "_grid_radius @ src/scaling.jl:412": 1,
+        "_gather @ src/scaling.jl:360": 1
+      },
+      "main:pointwise": {
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:216": 23,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:228": 19,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:232": 17,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:229": 14,
+        "_pw_coef @ deps/AbstractOperators/src/calculus/pointwise.jl:81": 8,
+        "mul! @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:155": 6,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:98": 6,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:124": 5,
+        "macro expansion @ deps/AbstractOperators/FFTWOperators/src/Shift.jl:570": 5,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:206": 3,
+        "_pw_apply @ deps/AbstractOperators/src/calculus/pointwise.jl:90": 2,
+        "_pw_segment! @ deps/AbstractOperators/src/calculus/pointwise.jl:231": 2,
+        "_scale_x0 @ src/reconstruction/solve_core.jl:183": 2,
+        "macro expansion @ deps/AbstractOperators/src/calculus/pointwise.jl:226": 2,
+        "macro expansion @ deps/AbstractOperators/src/linearoperators/GetIndex.jl:145": 1
+      },
+      "main:solver_vec": {
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/cg.jl:264": 1,
+        "iterate @ deps/ProximalAlgorithms/src/algorithms/cg.jl:277": 1,
+        "prepare @ deps/StructuredOptimization/src/solvers/parse.jl:675": 1,
+        "#41 @ deps/ProximalAlgorithms/src/algorithms/cg.jl:387": 1,
+        "- @ deps/StructuredOptimization/src/syntax/expressions/addition.jl:183": 1
+      }
+    }
+  },
+  "provenance": {
+    "benchmarking": {
+      "commit": "8432b590547ff09bd99cfa62fc1bf92e27d0f837",
+      "branch": "master",
+      "dirty": false
+    },
+    "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+    "blas_threads": 1,
+    "cpus": [
+      0
+    ],
+    "date": "2026-12-22T14:09:00.540",
+    "deps_subtree_split": {
+      "AbstractOperators": "c3f042584b6ea41080291f644b9ee33f7b2c3ecd",
+      "NFFT": "9cd5b9948df96b8f889c5cb2e111ac263f927daf",
+      "OperatorCore": "f78c108b7eb09f6ca3d5137e28fc95f59b034404",
+      "ProximalAlgorithms": "b74436cfc0608ffbc6013f37c9333ffdc6eedaf2",
+      "ProximalOperators": "90989b8004bcf8a1a5f226918968cf03b91b1ae3",
+      "StructuredOptimization": "feb3655c439170b4ed64554d9315d247b21560f2"
+    },
+    "env": {
+      "CMP_CG_ITERS": "",
+      "CMP_OUTER": "",
+      "JULIA_EXCLUSIVE": "",
+      "KMP_BLOCKTIME": "",
+      "MKL_DYNAMIC": "",
+      "OMP_WAIT_POLICY": "",
+      "OPENBLAS_THREAD_TIMEOUT": "",
+      "RISTRETTO_BENCH_PLACEMENT": "",
+      "RISTRETTO_BENCH_SNR_DB": "",
+      "TMPDIR": "/dev/shm"
+    },
+    "fftw_provider": "fftw",
+    "fftw_threads": 1,
+    "host": "x1000c5s2b0n1",
+    "julia": "1.13.4",
+    "node_class": "AMD EPYC 7763 64-Core Processor / cpu",
+    "numactl": "policy: bind\npreferred node: 0\nphyscpubind: 0 \ncpubind: 0 \nnodebind: 0 \nmembind: 0 \npreferred: 0",
+    "ristretto": {
+      "commit": "92fe12f9dea1a9dc979d1c99f2852c7cd3756685",
+      "branch": "HEAD",
+      "dirty": false
+    },
+    "slurm_job": "15972111",
+    "small": "",
+    "spread": "0"
+  },
+  "rho": 0.05,
+  "single_run": {
+    "bytes": 1791772296,
+    "compile_s": 0.002670367,
+    "gc_s": 0.24486979,
+    "time_s": 1.896784926
+  },
+  "threads": 1,
+  "time_median_s": 1.892295102,
+  "time_min_s": 1.892295102,
+  "variant": "default"
+}

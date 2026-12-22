@@ -1,0 +1,20 @@
+{
+  "axpy_ms_blas1": 10.319472,
+  "axpy_ms_blasN": 10.360381,
+  "blas": "LBTConfig([ILP64] libopenblas64_.so)",
+  "copy_GBps": 14.21922233669786,
+  "cpus": [
+    0
+  ],
+  "date": "2026-12-22T14:07:36.413",
+  "dot_ms_blas1": 6.837159,
+  "dot_ms_blasN": 6.846668,
+  "fft_batched_ms": 60.426459,
+  "fft_percoil_serial_ms": 58.882763,
+  "fft_percoil_tasks_ms": 59.410540999999995,
+  "fftl_batched_ms": 39.895924,
+  "fftl_percoil_serial_ms": 38.409648999999995,
+  "fftl_percoil_tasks_ms": 38.320908,
+  "host": "x1000c5s2b0n1",
+  "threads": 1
+}
