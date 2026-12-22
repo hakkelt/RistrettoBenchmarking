@@ -81,8 +81,10 @@ end
 "The merged comparison rows of a machine (results/comparison/<machine>.csv)."
 function comparison(machine = "komondor")
     df = CSV.read(joinpath(RESULTS, "comparison", "$machine.csv"), DataFrame; stringtype = String)
-    # A variant row (Ristretto at MRIReco's NFFT settings) is a series of its own.
-    df.series = [occursin("m=3", f) ? RISTRETTO_VARIANT : t for (f, t) in zip(df.framework, df.toolkit)]
+    # A variant row (Ristretto at MRIReco's NFFT settings, BART with FFTW_MEASURE planning) is a series
+    # of its own.
+    df.series = [occursin("m=3", f) ? RISTRETTO_VARIANT : occursin("MEASURE", f) ? BART_MEASURE : t
+                 for (f, t) in zip(df.framework, df.toolkit)]
     return df
 end
 data_link(machine = "komondor") = "results/comparison/$machine.csv"
@@ -118,6 +120,7 @@ end
 
 # Ristretto at MRIReco.jl's NFFT setting, a column of its own in the gridding rows.
 const RISTRETTO_VARIANT = "Ristretto (m=3, σ=1.25)"
+const BART_MEASURE = "BART (MEASURE)"
 format_time(ms) = ms < 1 ? @sprintf("%.2f ms", ms) : ms < 1000 ? @sprintf("%.3g ms", ms) : @sprintf("%.3g s", ms / 1000)
 format_error(e) = @sprintf("%.3f", e)
 
@@ -644,6 +647,34 @@ function versions_markdown(machine = "komondor")
         d = sort(string.(df.date[df.toolkit .== t]))
         isempty(d) && continue
         push!(lines, "| $t | $(version(t)) | $(first(d) == last(d) ? first(d) : "$(first(d)) to $(last(d))") |")
+    end
+    return join(lines, "\n")
+end
+
+"""
+    bart_measure_markdown(machine = "komondor")
+
+BART with `FFTW_MEASURE` planning against BART's default `FFTW_ESTIMATE`, per section and thread
+count, as a Markdown table: the geometric mean and the range of the time ratio ESTIMATE ÷ MEASURE
+over the CPU rows both series measured (above 1: MEASURE is faster).
+"""
+function bart_measure_markdown(machine = "komondor")
+    df = filter(r -> r.backend == "openblas" && r.toolkit == "BART" && !ismissing(r.time_ms), comparison(machine))
+    key(r) = (r.section, r.case_id, r.method, r.threads)
+    est = Dict(key(r) => r.time_ms for r in eachrow(df) if r.series == "BART")
+    ratios = Dict{Tuple{String, Int}, Vector{Float64}}()
+    for r in eachrow(df)
+        r.series == BART_MEASURE && haskey(est, key(r)) || continue
+        push!(get!(ratios, (r.section, r.threads), Float64[]), est[key(r)] / r.time_ms)
+    end
+    sections = sort(unique(first.(keys(ratios))))
+    threads = sort(unique(last.(keys(ratios))))
+    cell(v) = @sprintf("%.2f× (%.2f-%.2f)", exp(mean(log.(v))), minimum(v), maximum(v))
+    lines = ["| section | rows | " * join(("$t thr." for t in threads), " | ") * " |",
+        "|---|---:|" * repeat("---|", length(threads))]
+    for s in sections
+        n = maximum(length(get(ratios, (s, t), Float64[])) for t in threads)
+        push!(lines, "| $s | $n | " * join((haskey(ratios, (s, t)) ? cell(ratios[(s, t)]) : "–" for t in threads), " | ") * " |")
     end
     return join(lines, "\n")
 end

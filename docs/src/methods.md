@@ -61,12 +61,18 @@ using Markdown; Markdown.parse(Main.Figures.cases_markdown())
     (0.1-0.2 s per 2D transform, 1-1.5 s per 3D one) for a faster plan.
 
     - **BART:** `FFTW_ESTIMATE`; with `BART_USE_FFTW_WISDOM=1` it measures and saves wisdom files. The
-      "BART (MEASURE)" series of [Problem size and memory](sizes.md) runs it that way, files emptied
-      before every run.
+      "BART (MEASURE)" series runs it that way, files emptied before every run, so every timed run
+      pays the measuring. It is in the data next to the default BART series and on
+      [Problem size and memory](sizes.md); the table below compares the two on the CPU (time with
+      `ESTIMATE` ÷ time with `MEASURE`, geometric mean and range over the rows of a section).
     - **MRIReco.jl:** `FFTW_MEASURE`, wisdom kept in memory only, so it measures in every timed run.
     - **Ristretto:** FFTL, an FFT in pure Julia, for its Cartesian transforms and inside its NFFT; it
       does not call FFTW.
     - **SigPy and MRpro:** NumPy's and PyTorch's FFTs, with no measuring step. On the GPU, cuFFT.
+
+    ```@eval
+    using Markdown; Markdown.parse(Main.Figures.bart_measure_markdown())
+    ```
 
 !!! details "Threads and placement"
     Each thread count runs in a process bound to one NUMA domain (16 cores, local memory) of an
