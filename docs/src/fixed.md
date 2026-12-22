@@ -37,7 +37,8 @@ Data: [`results/comparison/komondor.csv`](https://github.com/hakkelt/RistrettoBe
 
 ## Static regularization
 
-TV and anisotropic TV (ADMM, 20 iterations; PDHG, 200), TGV and ℓ₁-wavelet (FISTA, 20) at each toolbox's calibrated λ.
+TV and anisotropic TV (ADMM, 20 iterations; PDHG, 200), TGV (ADMM, 20) and ℓ₁-wavelet (FISTA, 20) at each
+toolbox's calibrated λ.
 
 ![Static regularization, time](assets/figures/budget_static_cpu8_time.svg)
 
